@@ -9,6 +9,8 @@ Reject and revise when:
 - `fullSlidePictures > 0` and the user did not explicitly accept a full-slide fallback.
 - Meaningful source text remains inside a picture while editable text is overlaid above it.
 - The PPTX has no native reconstruction evidence for structured pages.
+- A card/grid/flow page is mostly assembled from textless raster crops instead of native cards, rules, dividers, tables, or simple connectors.
+- A visible local source crop has an effective resolution below 150 PPI at its requested PowerPoint size. Regenerate the source at higher resolution or rebuild the underlying geometry natively.
 - Multiline semantic text is split into many unrelated text boxes.
 - Body, callout, or panel text has been shrunk into tiny font-size outliers compared with the source role.
 - Editable text is made readable by invented pale rectangles, generic backing fills, or non-source-matched text background blocks.

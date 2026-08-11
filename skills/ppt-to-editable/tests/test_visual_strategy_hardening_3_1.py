@@ -63,6 +63,41 @@ def valid_visual_reviews() -> dict:
 
 
 class VisualStrategyHardening31Tests(unittest.TestCase):
+    def test_structured_page_cannot_be_mostly_textless_crops(self) -> None:
+        plan = {
+            "mode": "mixed_reconstruction",
+            "slide_width_in": 13.333333,
+            "slide_height_in": 7.5,
+            "slides": [{"elements": [
+                {"id": "module-a", "type": "picture", "x": 0.2, "y": 1.0, "w": 6.0, "h": 4.6,
+                 "source": {"kind": "source_textless_crop", "source_crop_px": [0, 0, 1200, 920]}},
+                {"id": "module-b", "type": "picture", "x": 6.4, "y": 1.0, "w": 6.4, "h": 4.8,
+                 "source": {"kind": "source_textless_crop", "source_crop_px": [0, 0, 1280, 960]}},
+                *[{"id": f"text-{idx}", "type": "text"} for idx in range(12)],
+            ]}],
+        }
+
+        report = checker.check_plan(plan)
+
+        self.assertEqual(report["status"], "warnings")
+        self.assertIn("structured_layout_rasterized_as_textless_crops", report["summary"]["warnings_by_type"])
+
+    def test_large_crop_with_low_effective_ppi_is_rejected(self) -> None:
+        plan = {
+            "mode": "mixed_reconstruction",
+            "slide_width_in": 13.333333,
+            "slide_height_in": 7.5,
+            "slides": [{"elements": [
+                {"id": "soft-module", "type": "picture", "x": 0.2, "y": 1.2, "w": 6.4, "h": 4.8,
+                 "source": {"kind": "source_textless_crop", "source_crop_px": [0, 0, 640, 480]}},
+            ]}],
+        }
+
+        report = checker.check_plan(plan)
+
+        self.assertEqual(report["status"], "warnings")
+        self.assertIn("local_source_crop_effective_ppi_too_low", report["summary"]["warnings_by_type"])
+
     def test_high_risk_native_reconstruction_is_blocked_even_with_override_reason(self) -> None:
         plan = {
             "strategy_review": {

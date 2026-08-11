@@ -268,6 +268,15 @@ Sequential token-saving is retired and should not be used for release workflows.
 
 For structured business slides, default to `reconstruction` or mixed reconstruction. Reconstruction is plan-driven once a reviewed `source_reconstruction_plan.json` exists: use `scripts/package_reconstruction_deck.py` to mechanically package native shapes, lines, editable text, and tight source crops into PPTX.
 
+### AI-Generated Raster Inputs
+
+An AI-generated slide PNG is a visual reference, not a recoverable vector design file. Do not promise a pixel-identical fully editable result from a 1x raster image. For high-fidelity editable output, require both:
+
+- a source image at least 2560 px wide for a 16:9 slide (3840 px preferred when detailed icons, hairlines, or small charts matter); and
+- native reconstruction of cards, borders, dividers, simple arrows, chart scaffolds, and layout geometry, with source crops limited to decorative artwork and genuinely detailed illustrations.
+
+The visual-strategy gate rejects a structured page when textless raster crops cover most of the slide or a visible local crop falls below 150 effective PPI. In that case mark the output `requires_native_reconstruction` rather than shipping a softened crop-overlay PPTX.
+
 Hard constraints:
 
 - If a slide is dominated by cards, rows, columns, real tables, process steps, funnels, timelines, lanes, badges, simple arrows, or repeated modules, route it to `reconstruction` or mixed reconstruction first.
