@@ -1,0 +1,19 @@
+{
+  "source_image": "source.png",
+  "ocr_results": "ocr_results.json",
+  "ocr_overlap_threshold": 0.2,
+  "crops": [
+    {
+      "id": "top-left-cityline",
+      "plan_element_id": "top-left-cityline-picture",
+      "bbox": [0, 0, 420, 130],
+      "reason": "Source-specific skyline and bridge artwork preserved as a bounded decorative crop."
+    },
+    {
+      "id": "top-right-ai-chip",
+      "plan_element_id": "top-right-ai-chip-picture",
+      "bbox": [1270, 0, 1672, 130],
+      "reason": "Source-specific AI chip and server artwork preserved as a bounded decorative crop."
+    }
+  ]
+}

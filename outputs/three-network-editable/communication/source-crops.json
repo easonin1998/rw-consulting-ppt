@@ -1,0 +1,32 @@
+{
+  "source_image": "source.png",
+  "ocr_results": "ocr_results.json",
+  "crops": [
+    {
+      "id": "top-left-city",
+      "plan_element_id": "top-left-city-picture",
+      "bbox": [
+        0,
+        0,
+        330,
+        133
+      ],
+      "allow_text_overlap": false,
+      "allowed_ocr_ids": []
+    },
+    {
+      "id": "top-right-tech",
+      "plan_element_id": "top-right-tech-picture",
+      "bbox": [
+        1300,
+        0,
+        1672,
+        133
+      ],
+      "allow_text_overlap": true,
+      "allowed_ocr_ids": [
+        "ocr_002"
+      ]
+    }
+  ]
+}

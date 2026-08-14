@@ -1,0 +1,33 @@
+{
+  "status": "generated",
+  "pptx": "outputs\\wechat-image-editable\\futian-computing-network-editable.pptx",
+  "summary": {
+    "slides": 1,
+    "pictures": 11,
+    "fullSlidePictures": 0,
+    "nativeShapes": 28,
+    "nativeLines": 7,
+    "nativeArrowLines": 2,
+    "nativeArrowheads": 2,
+    "nativeDashedLines": 4,
+    "nativeTables": 0,
+    "editableTextBodies": 58,
+    "semanticTextBlocks": 3,
+    "mergedMultilineBlocks": 3,
+    "splitTextBoxesPrevented": 3,
+    "unwantedSplitTextBoxes": 0,
+    "manualTextBodies": 58,
+    "ocrDerivedTextBodies": 0,
+    "lineTraceTextBodies": 55,
+    "paragraphTraceTextBodies": 3,
+    "textOverflowRiskBodies": 0,
+    "croppedPictures": 0,
+    "effectClearedObjects": 35,
+    "effectXmlNodesCleared": 35
+  },
+  "limitations": [
+    "manual_transcript_low_confidence: OCR dependencies were not available, so source text geometry and confidence scores are approximate.",
+    "Some small decorative icon glyphs remain non-editable source crops.",
+    "The donut ring and decorative illustration crops preserve visual fidelity but are not editable chart data."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "sprites": [
+    {
+      "path": "alpha/application-icons.png",
+      "outputs": [
+        {"id": "app-medical-cross", "bbox": [70, 260, 405, 785], "output_name": "app-medical-cross.png"},
+        {"id": "app-graduation-cap", "bbox": [465, 260, 845, 785], "output_name": "app-graduation-cap.png"},
+        {"id": "app-satellite-dish", "bbox": [890, 250, 1275, 795], "output_name": "app-satellite-dish.png"},
+        {"id": "app-metro-train", "bbox": [1300, 250, 1660, 795], "output_name": "app-metro-train.png"}
+      ]
+    },
+    {
+      "path": "alpha/flow-icons.png",
+      "outputs": [
+        {"id": "flow-navigation-strip", "bbox": [260, 250, 995, 1000], "output_name": "flow-navigation-strip.png", "trim": false}
+      ]
+    },
+    {
+      "path": "alpha/status-icons.png",
+      "outputs": [
+        {"id": "status-tower", "bbox": [55, 250, 370, 795], "output_name": "status-tower.png"},
+        {"id": "status-city", "bbox": [405, 250, 735, 795], "output_name": "status-city.png"},
+        {"id": "status-crane", "bbox": [775, 250, 1110, 795], "output_name": "status-crane.png"},
+        {"id": "status-server", "bbox": [1135, 250, 1480, 795], "output_name": "status-server.png"},
+        {"id": "status-shield-wifi", "bbox": [1460, 250, 1770, 670], "output_name": "status-shield-wifi.png"}
+      ]
+    },
+    {
+      "path": "alpha/medal-pair.png",
+      "outputs": [
+        {"id": "award-medal-left", "bbox": [80, 100, 760, 920], "output_name": "award-medal-left.png"},
+        {"id": "award-medal-right", "bbox": [780, 100, 1460, 920], "output_name": "award-medal-right.png"}
+      ]
+    },
+    {
+      "path": "alpha/facility-icons.png",
+      "outputs": [
+        {"id": "facility-school", "bbox": [60, 240, 450, 690], "output_name": "facility-school.png"},
+        {"id": "facility-hospital", "bbox": [480, 240, 900, 690], "output_name": "facility-hospital.png"},
+        {"id": "facility-office", "bbox": [940, 240, 1330, 690], "output_name": "facility-office.png"},
+        {"id": "facility-industry-park", "bbox": [1350, 240, 1770, 690], "output_name": "facility-industry-park.png"}
+      ]
+    },
+    {
+      "path": "alpha/flow-icons-v2.png",
+      "outputs": [
+        {"id": "flow-tower", "bbox": [50, 260, 410, 710], "output_name": "flow-tower.png"},
+        {"id": "flow-smart-cubes", "bbox": [415, 260, 820, 710], "output_name": "flow-smart-cubes.png"},
+        {"id": "flow-fiber", "bbox": [850, 260, 1240, 710], "output_name": "flow-fiber.png"},
+        {"id": "flow-research-emblem", "bbox": [1250, 260, 1650, 710], "output_name": "flow-research-emblem.png"}
+      ]
+    },
+    {
+      "path": "alpha/footer-decorations.png",
+      "outputs": [
+        {"id": "footer-network-city-scene", "bbox": [0, 170, 810, 700], "output_name": "footer-network-city-scene.png"},
+        {"id": "footer-wifi-shield-emblem", "bbox": [820, 200, 1220, 690], "output_name": "footer-wifi-shield-emblem.png"},
+        {"id": "footer-fiber-stream", "bbox": [1280, 160, 2048, 710], "output_name": "footer-fiber-stream.png"}
+      ]
+    }
+  ]
+}

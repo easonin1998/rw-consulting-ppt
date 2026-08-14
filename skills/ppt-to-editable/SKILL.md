@@ -13,6 +13,16 @@ Convert an existing visual slide master into a more editable PowerPoint file. Th
 
 This skill does not generate a new consulting deck from notes, bullets, research, or page outlines. Use the separate deck-generation skill for that. This skill is a conversion layer.
 
+## Default Delivery Mode
+
+For one image or one selected slide, default to **fast PPT-only conversion** unless the user explicitly requests audit artifacts, a material pack, a source-asset bundle, or skill development.
+
+- Deliver only the editable `.pptx`; do not attach manifests, audit reports, evidence bundles, crop packs, or generated-material ZIPs by default.
+- Reuse the installed scripts and existing OCR runtime. Do not write, rewrite, or patch scripts during a normal conversion. Modify the skill only when the user explicitly asks to improve the skill or reports a reproducible skill defect.
+- Do one visual interpretation pass, OCR once, reconstruct the slide, then run only the lightweight structural/editability check needed to avoid a broken PPTX. Keep temporary manifests and intermediate alpha assets inside the run directory.
+- Generate transparent artwork only when it materially improves the PPTX itself. Embed it directly in the PPTX and discard it from the delivery set unless the user asks for the separate files.
+- Run the full source-visual-inventory workflow, render QA, asset package, and evidence reports only for an explicit fidelity audit, a missing-art diagnosis, multi-page quality work, or a user request for those artifacts.
+
 ## Core Rule
 
 Do not ship a visible text-overlay result where the original text-bearing image remains underneath editable text. That is duplicate text, not useful editability.
@@ -28,7 +38,7 @@ For a multi-slide deck, do not run one mode over the whole deck by default. Use 
 
 ## Preflight Gate Sequence
 
-Before a quality conversion run, complete the gate sequence and preserve the user's answers in a `gates.json` file. The controller enforces this file before it creates slide jobs.
+Before a multi-page quality conversion run, complete the gate sequence and preserve the user's answers in a `gates.json` file. The controller enforces this file before it creates slide jobs. A single-image fast PPT-only conversion does not create deck-controller gates.
 
 ### Step 1: Python Runtime Gate
 
@@ -483,9 +493,36 @@ python scripts/make_clean_badge_composites.py path\to\clean-badge-composites.jso
 python scripts/make_textless_crops.py path\to\textless-crops.json --out-dir path\to\textless --report path\to\textless_report.json --debug path\to\textless_debug_sheet.png
 python scripts/build_crop_debug_sheet.py --from-report path\to\crop_report.json --out path\to\crop_debug_sheet.png
 python scripts/apply_crop_report_to_plan.py path\to\source_reconstruction_plan.json --crop-report path\to\crop_report.json --out path\to\source_reconstruction_plan.with-crops.json --report path\to\crop_plan_sync_report.json
+python scripts/package_source_asset_bundle.py path\to\crop_report.json --out-dir path\to\source-asset-bundle --source-image path\to\source.png
+python scripts/package_generated_asset_bundle.py path\to\generated-assets.json --out-dir path\to\generated-asset-bundle
 ```
 
 Read `references/source-crop-tools.md` before creating icon crop manifests, clean badge composite manifests, fixed-center icon grids, or textless source crops.
+
+For a source-specific decorative illustration that should not be embedded in the editable PPTX, use the reviewed crop report to create a source asset bundle. Deliver its `asset_manifest.json` beside the PPTX so the user can decide whether and where to insert the artwork. The manifest records pixel dimensions, source crop coordinates, placement hints, and warnings.
+
+When the user wants new, similar decorative materials rather than source crops, use `imagegen` to generate each asset on a flat chroma-key background, remove that key with the installed `imagegen/scripts/remove_chroma_key.py` helper, inspect the alpha edge, then use `package_generated_asset_bundle.py`. Do not package the chroma-key intermediate. The generated bundle must contain only alpha PNG assets and an `asset_manifest.json` with transparent-background verification.
+
+When the user explicitly requests a visual fidelity audit, a material pack, or diagnosis of missing artwork, run `discover_visual_asset_candidates.py` against the reviewed reconstruction plan. It flags source pictures, icon-like element ids, and placeholder glyphs such as `~`, `#`, or `*` that must not silently stand in for visual anchors. Write `visual_asset_review.json` and route every detected non-geometric visual as exactly one of:
+
+- `native_geometry`: PowerPoint can express it faithfully, such as cards, lines, arrows, circles, basic bars, simple rings, and basic rect/oval/chevron compositions.
+- `generate_transparent`: the asset has illustrative, iconographic, textured, glow-heavy, irregular, or brand-like detail and should be regenerated as a transparent asset. Record its source bbox, intended target size, and the ids of any plan elements it replaces.
+- `skip_decorative`: only for low-importance decoration whose omission does not change the semantic or visual hierarchy.
+
+Run `audit_visual_asset_review.py PLAN.json visual_asset_review.json --source SOURCE.png --candidates visual_asset_candidates.json --out visual_asset_review_report.json`. Treat warnings as a stop condition for a quality run. The audit blocks the run if any high-confidence candidate is not routed. For generated assets, use alpha PNGs only, package them with `package_generated_asset_bundle.py`, and use `apply_generated_asset_placements.py` to insert them at the reviewed x/y/width/height. This step rejects opaque assets, visible chroma-key pixels, and assets below the requested PPI at their target size. Use `fit: "contain"` with explicit anchors when the source artwork's canvas aspect ratio differs from its target box; do not stretch an icon or illustration to fill a box. The placement step rewrites matched `strategy_review` evidence to `generate_transparent`, so subsequent strategy QA verifies the generated object actually present in the final plan.
+
+For an explicit visual fidelity audit or diagnosis of missing source art, plan scanning alone is not enough: an omitted footer illustration, header ornament, or background-side art has no element id to scan. Do one compact source-image visual pass and record only important non-geometric anchors in `source_visual_inventory.json`. Then use the reusable two-gate command below before generation and again after placement. It combines source inventory coverage with plan-candidate coverage:
+
+```powershell
+python scripts/run_visual_asset_workflow.py PLAN.json visual_asset_review.json --inventory source_visual_inventory.json --source SOURCE.png --out-dir visual-asset-workflow
+python scripts/run_visual_asset_workflow.py PLAN.json visual_asset_review.json --inventory source_visual_inventory.json --source SOURCE.png --final-plan FINAL.json --out-dir visual-asset-workflow-final
+```
+
+Read `references/visual-asset-workflow.md` before an image-heavy reconstruction. It defines the small inventory schema and the cost-control sequence. Keep the inventory to high-importance artwork, generate only assets routed by the audit, and group nearby text-free assets into a single sprite sheet before splitting them into individual alpha PNGs.
+
+When one generated image contains multiple deliberately separate icons, use `split_transparent_sprite.py` to create individually insertable transparent PNGs before packaging. Never use an asset with source text inside it when that text should remain editable in the PPT.
+
+For native gradients and editable doughnut charts, read `references/source-reconstruction-plan-schema.md`. Use native gradients for simple bands/pills and native doughnut charts for data-bearing rings. Do not use them as a pretext to redraw high-risk textured artwork or complex connector modules.
 
 For textless crops, prefer `ocr_mask_ids` or `ocr_mask_mode: "intersecting"` when the text to remove already exists in `ocr_results.json`. Use manual `text_masks` only for OCR misses, extra padding, or deliberately adjusted cleanup regions.
 
@@ -537,7 +574,7 @@ For mixed reconstruction visual strategy before packaging:
 python scripts/check_reconstruction_visual_strategy.py path\to\source_reconstruction_plan.json --out path\to\visual_strategy_report.json --require-strategy-review
 ```
 
-Treat `native_redraw_used_for_high_risk_region`, `expected_textless_crop_missing`, and `textless_crop_text_overlay_missing` as review gates. Fix the strategy review or add the missing crop/textless crop before packaging. In v3.1, `override_reason` does not bypass a high-risk native redraw warning.
+Treat `native_redraw_used_for_high_risk_region`, `expected_textless_crop_missing`, `textless_crop_text_overlay_missing`, and `expected_generated_transparent_asset_missing` as review gates. Fix the strategy review or add the missing crop/generated asset before packaging. In v3.1, `override_reason` does not bypass a high-risk native redraw warning.
 
 Before delivery, verify:
 

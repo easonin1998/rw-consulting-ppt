@@ -1,0 +1,829 @@
+{
+  "status": "generated",
+  "plan": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source_reconstruction_plan.transparent-assets.footer.json",
+  "asset_manifest": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\transparent-generated-asset-bundle-v4\\asset_manifest.json",
+  "summary": {
+    "inserted_generated_assets": 26,
+    "minimum_effective_ppi": 475.61
+  },
+  "placements": [
+    {
+      "placement_id": "header-city-wifi",
+      "slide_id": "communication-network",
+      "asset_id": "header-city-wifi",
+      "picture_id": "header-city-wifi",
+      "replaced_element_ids": [
+        "skyline-0",
+        "skyline-1",
+        "skyline-2",
+        "skyline-3",
+        "skyline-4"
+      ],
+      "effective_ppi_at_target_size": 1031.4,
+      "requested_target_size_in": [
+        2.15,
+        0.86
+      ],
+      "final_target_size_in": [
+        1.72,
+        0.86
+      ],
+      "pixel_size": [
+        1774,
+        887
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "header-5g-telecom",
+      "slide_id": "communication-network",
+      "asset_id": "header-5g-telecom",
+      "picture_id": "header-5g-telecom",
+      "replaced_element_ids": [
+        "circuit-0",
+        "circuit-1",
+        "circuit-2",
+        "circuit-3",
+        "top-5g"
+      ],
+      "effective_ppi_at_target_size": 990.53,
+      "requested_target_size_in": [
+        2.35,
+        0.95
+      ],
+      "final_target_size_in": [
+        1.688,
+        0.95
+      ],
+      "pixel_size": [
+        1672,
+        941
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "achievement-trophy",
+      "slide_id": "communication-network",
+      "asset_id": "achievement-trophy",
+      "picture_id": "card-1-achievement-trophy",
+      "replaced_element_ids": [],
+      "effective_ppi_at_target_size": 5700.0,
+      "requested_target_size_in": [
+        0.22,
+        0.22
+      ],
+      "final_target_size_in": [
+        0.22,
+        0.22
+      ],
+      "pixel_size": [
+        1254,
+        1254
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "network-quality-award-callout",
+      "slide_id": "communication-network",
+      "asset_id": "network-quality-award-callout",
+      "picture_id": "network-quality-award-callout",
+      "replaced_element_ids": [
+        "card-2-award",
+        "card-2-left-laurel",
+        "card-2-right-laurel"
+      ],
+      "effective_ppi_at_target_size": 832.86,
+      "requested_target_size_in": [
+        2.13,
+        0.69
+      ],
+      "final_target_size_in": [
+        2.13,
+        0.69
+      ],
+      "pixel_size": [
+        1774,
+        887
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "smart-pole",
+      "slide_id": "communication-network",
+      "asset_id": "smart-pole-generated",
+      "picture_id": "smart-pole-art",
+      "replaced_element_ids": [
+        "smart-pole-art"
+      ],
+      "effective_ppi_at_target_size": 1163.64,
+      "requested_target_size_in": [
+        0.43,
+        1.32
+      ],
+      "final_target_size_in": [
+        0.43,
+        1.32
+      ],
+      "pixel_size": [
+        1024,
+        1536
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "app-medical-cross",
+      "slide_id": "communication-network",
+      "asset_id": "app-medical-cross",
+      "picture_id": "app-0-icon",
+      "replaced_element_ids": [
+        "app-0-symbol"
+      ],
+      "effective_ppi_at_target_size": 793.33,
+      "requested_target_size_in": [
+        0.3,
+        0.3
+      ],
+      "final_target_size_in": [
+        0.3,
+        0.3
+      ],
+      "pixel_size": [
+        247,
+        238
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "app-graduation-cap",
+      "slide_id": "communication-network",
+      "asset_id": "app-graduation-cap",
+      "picture_id": "app-1-icon",
+      "replaced_element_ids": [
+        "app-1-symbol"
+      ],
+      "effective_ppi_at_target_size": 766.67,
+      "requested_target_size_in": [
+        0.3,
+        0.3
+      ],
+      "final_target_size_in": [
+        0.3,
+        0.3
+      ],
+      "pixel_size": [
+        298,
+        230
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "app-satellite-dish",
+      "slide_id": "communication-network",
+      "asset_id": "app-satellite-dish",
+      "picture_id": "app-2-icon",
+      "replaced_element_ids": [
+        "app-2-symbol"
+      ],
+      "effective_ppi_at_target_size": 886.67,
+      "requested_target_size_in": [
+        0.3,
+        0.3
+      ],
+      "final_target_size_in": [
+        0.3,
+        0.3
+      ],
+      "pixel_size": [
+        266,
+        303
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "app-metro-train",
+      "slide_id": "communication-network",
+      "asset_id": "app-metro-train",
+      "picture_id": "app-3-icon",
+      "replaced_element_ids": [
+        "app-3-symbol"
+      ],
+      "effective_ppi_at_target_size": 730.0,
+      "requested_target_size_in": [
+        0.3,
+        0.3
+      ],
+      "final_target_size_in": [
+        0.3,
+        0.3
+      ],
+      "pixel_size": [
+        219,
+        283
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "flow-tower",
+      "slide_id": "communication-network",
+      "asset_id": "flow-tower",
+      "picture_id": "flow-0-icon",
+      "replaced_element_ids": [
+        "flow-0-symbol"
+      ],
+      "effective_ppi_at_target_size": 1079.17,
+      "requested_target_size_in": [
+        0.24,
+        0.24
+      ],
+      "final_target_size_in": [
+        0.24,
+        0.24
+      ],
+      "pixel_size": [
+        259,
+        313
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "flow-smart-cubes",
+      "slide_id": "communication-network",
+      "asset_id": "flow-smart-cubes",
+      "picture_id": "flow-1-icon",
+      "replaced_element_ids": [
+        "flow-1-symbol"
+      ],
+      "effective_ppi_at_target_size": 1145.83,
+      "requested_target_size_in": [
+        0.24,
+        0.24
+      ],
+      "final_target_size_in": [
+        0.24,
+        0.24
+      ],
+      "pixel_size": [
+        277,
+        275
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "flow-fiber",
+      "slide_id": "communication-network",
+      "asset_id": "flow-fiber",
+      "picture_id": "flow-2-icon",
+      "replaced_element_ids": [
+        "flow-2-symbol"
+      ],
+      "effective_ppi_at_target_size": 1204.17,
+      "requested_target_size_in": [
+        0.24,
+        0.24
+      ],
+      "final_target_size_in": [
+        0.24,
+        0.24
+      ],
+      "pixel_size": [
+        316,
+        289
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "flow-research-emblem",
+      "slide_id": "communication-network",
+      "asset_id": "flow-research-emblem",
+      "picture_id": "flow-3-icon",
+      "replaced_element_ids": [
+        "flow-3-symbol"
+      ],
+      "effective_ppi_at_target_size": 1175.0,
+      "requested_target_size_in": [
+        0.24,
+        0.24
+      ],
+      "final_target_size_in": [
+        0.24,
+        0.24
+      ],
+      "pixel_size": [
+        282,
+        289
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "left-header-tower",
+      "slide_id": "communication-network",
+      "asset_id": "status-tower",
+      "picture_id": "left-header-tower-icon",
+      "replaced_element_ids": [
+        "left-header-icon-symbol"
+      ],
+      "effective_ppi_at_target_size": 5452.17,
+      "requested_target_size_in": [
+        0.23,
+        0.23
+      ],
+      "final_target_size_in": [
+        0.23,
+        0.23
+      ],
+      "pixel_size": [
+        1254,
+        1254
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "status-city",
+      "slide_id": "communication-network",
+      "asset_id": "status-city",
+      "picture_id": "right-header-city-icon",
+      "replaced_element_ids": [
+        "right-header-icon-symbol"
+      ],
+      "effective_ppi_at_target_size": 1243.48,
+      "requested_target_size_in": [
+        0.23,
+        0.23
+      ],
+      "final_target_size_in": [
+        0.23,
+        0.23
+      ],
+      "pixel_size": [
+        286,
+        319
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "status-crane",
+      "slide_id": "communication-network",
+      "asset_id": "status-crane",
+      "picture_id": "ongoing-crane-icon",
+      "replaced_element_ids": [
+        "ongoing-symbol"
+      ],
+      "effective_ppi_at_target_size": 953.33,
+      "requested_target_size_in": [
+        0.3,
+        0.3
+      ],
+      "final_target_size_in": [
+        0.3,
+        0.3
+      ],
+      "pixel_size": [
+        286,
+        314
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "status-server",
+      "slide_id": "communication-network",
+      "asset_id": "status-server",
+      "picture_id": "reserve-server-icon",
+      "replaced_element_ids": [
+        "reserve-symbol"
+      ],
+      "effective_ppi_at_target_size": 986.67,
+      "requested_target_size_in": [
+        0.3,
+        0.3
+      ],
+      "final_target_size_in": [
+        0.3,
+        0.3
+      ],
+      "pixel_size": [
+        345,
+        296
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "footer-network-city-scene",
+      "slide_id": "communication-network",
+      "asset_id": "footer-network-city-scene",
+      "picture_id": "footer-network-city-scene",
+      "replaced_element_ids": [
+        "bottom-tower-circle",
+        "bottom-tower-symbol"
+      ],
+      "effective_ppi_at_target_size": 475.61,
+      "requested_target_size_in": [
+        1.72,
+        0.82
+      ],
+      "final_target_size_in": [
+        1.6547,
+        0.82
+      ],
+      "pixel_size": [
+        787,
+        390
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "footer-wifi-shield-emblem",
+      "slide_id": "communication-network",
+      "asset_id": "footer-wifi-shield-emblem",
+      "picture_id": "footer-wifi-shield-emblem",
+      "replaced_element_ids": [
+        "bottom-shield",
+        "bottom-shield-symbol"
+      ],
+      "effective_ppi_at_target_size": 488.57,
+      "requested_target_size_in": [
+        0.62,
+        0.7
+      ],
+      "final_target_size_in": [
+        0.5731,
+        0.7
+      ],
+      "pixel_size": [
+        280,
+        342
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "footer-fiber-stream",
+      "slide_id": "communication-network",
+      "asset_id": "footer-fiber-stream",
+      "picture_id": "footer-fiber-stream",
+      "replaced_element_ids": [],
+      "effective_ppi_at_target_size": 566.67,
+      "requested_target_size_in": [
+        1.42,
+        0.78
+      ],
+      "final_target_size_in": [
+        1.2971,
+        0.78
+      ],
+      "pixel_size": [
+        735,
+        442
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "facility-school",
+      "slide_id": "communication-network",
+      "asset_id": "facility-school",
+      "picture_id": "fiber-0-icon",
+      "replaced_element_ids": [
+        "fiber-0-symbol"
+      ],
+      "effective_ppi_at_target_size": 1580.0,
+      "requested_target_size_in": [
+        0.2,
+        0.2
+      ],
+      "final_target_size_in": [
+        0.2,
+        0.2
+      ],
+      "pixel_size": [
+        342,
+        316
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "facility-hospital",
+      "slide_id": "communication-network",
+      "asset_id": "facility-hospital",
+      "picture_id": "fiber-1-icon",
+      "replaced_element_ids": [
+        "fiber-1-symbol"
+      ],
+      "effective_ppi_at_target_size": 1515.0,
+      "requested_target_size_in": [
+        0.2,
+        0.2
+      ],
+      "final_target_size_in": [
+        0.2,
+        0.2
+      ],
+      "pixel_size": [
+        361,
+        303
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "facility-office",
+      "slide_id": "communication-network",
+      "asset_id": "facility-office",
+      "picture_id": "fiber-2-icon",
+      "replaced_element_ids": [
+        "fiber-2-symbol"
+      ],
+      "effective_ppi_at_target_size": 1595.0,
+      "requested_target_size_in": [
+        0.2,
+        0.2
+      ],
+      "final_target_size_in": [
+        0.2,
+        0.2
+      ],
+      "pixel_size": [
+        319,
+        321
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "facility-industry-park",
+      "slide_id": "communication-network",
+      "asset_id": "facility-industry-park",
+      "picture_id": "fiber-3-icon",
+      "replaced_element_ids": [
+        "fiber-3-symbol"
+      ],
+      "effective_ppi_at_target_size": 1390.0,
+      "requested_target_size_in": [
+        0.2,
+        0.2
+      ],
+      "final_target_size_in": [
+        0.2,
+        0.2
+      ],
+      "pixel_size": [
+        329,
+        278
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "award-medal-left",
+      "slide_id": "communication-network",
+      "asset_id": "award-medal-left",
+      "picture_id": "medal-0-asset",
+      "replaced_element_ids": [
+        "medal-0",
+        "medal-0-inner",
+        "medal-0-ribbon"
+      ],
+      "effective_ppi_at_target_size": 772.16,
+      "requested_target_size_in": [
+        0.7,
+        0.97
+      ],
+      "final_target_size_in": [
+        0.7,
+        0.97
+      ],
+      "pixel_size": [
+        591,
+        749
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "placement_id": "award-medal-right",
+      "slide_id": "communication-network",
+      "asset_id": "award-medal-right",
+      "picture_id": "medal-1-asset",
+      "replaced_element_ids": [
+        "medal-1",
+        "medal-1-inner",
+        "medal-1-ribbon"
+      ],
+      "effective_ppi_at_target_size": 772.16,
+      "requested_target_size_in": [
+        0.7,
+        0.97
+      ],
+      "final_target_size_in": [
+        0.7,
+        0.97
+      ],
+      "pixel_size": [
+        590,
+        749
+      ],
+      "has_alpha": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    }
+  ]
+}

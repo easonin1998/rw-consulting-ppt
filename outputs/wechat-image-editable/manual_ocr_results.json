@@ -1,0 +1,698 @@
+[
+  {
+    "id": "title",
+    "text": "福田区算力网现状情况",
+    "confidence": null,
+    "bbox_px": [
+      420,
+      30,
+      820,
+      74
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "left-header-text",
+    "text": "算力网基础扎实，AI赋能新质产业发展",
+    "confidence": null,
+    "bbox_px": [
+      90,
+      142,
+      520,
+      34
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "right-header-text",
+    "text": "项目建设情况",
+    "confidence": null,
+    "bbox_px": [
+      1035,
+      143,
+      300,
+      34
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "badge-1-num",
+    "text": "1",
+    "confidence": null,
+    "bbox_px": [
+      53,
+      210,
+      16,
+      22
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "badge-2-num",
+    "text": "2",
+    "confidence": null,
+    "bbox_px": [
+      444,
+      210,
+      16,
+      22
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "badge-3-num",
+    "text": "3",
+    "confidence": null,
+    "bbox_px": [
+      678,
+      210,
+      16,
+      22
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "badge-4-num",
+    "text": "4",
+    "confidence": null,
+    "bbox_px": [
+      53,
+      492,
+      16,
+      22
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "badge-5-num",
+    "text": "5",
+    "confidence": null,
+    "bbox_px": [
+      388,
+      492,
+      16,
+      22
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "badge-6-num",
+    "text": "6",
+    "confidence": null,
+    "bbox_px": [
+      658,
+      492,
+      16,
+      22
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c1-title",
+    "text": "算力资源格局",
+    "confidence": null,
+    "bbox_px": [
+      82,
+      213,
+      175,
+      24
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c1-big",
+    "text": "3+2",
+    "confidence": null,
+    "bbox_px": [
+      155,
+      239,
+      130,
+      60
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c1-sub",
+    "text": "3个本地算力资源中心 + 2个算力调度平台",
+    "confidence": null,
+    "bbox_px": [
+      64,
+      304,
+      310,
+      22
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c1-label-a",
+    "text": "本地中心",
+    "confidence": null,
+    "bbox_px": [
+      102,
+      333,
+      92,
+      20
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c1-label-b",
+    "text": "调度平台",
+    "confidence": null,
+    "bbox_px": [
+      292,
+      333,
+      92,
+      20
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c1-note",
+    "text": "• 本地中心：深圳开放智算中心、移动-商汤智算中心、IDBA超算集群\n• 调度平台：市智慧城市算力调度平台、大湾区算力调度平台",
+    "confidence": null,
+    "bbox_px": [
+      38,
+      424,
+      360,
+      34
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c2-title",
+    "text": "本地算力",
+    "confidence": null,
+    "bbox_px": [
+      474,
+      217,
+      120,
+      24
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c2-big",
+    "text": "4000P",
+    "confidence": null,
+    "bbox_px": [
+      458,
+      259,
+      170,
+      54
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c2-sub",
+    "text": "本地算力规模",
+    "confidence": null,
+    "bbox_px": [
+      459,
+      326,
+      150,
+      24
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c2-pill-text",
+    "text": "全市第2",
+    "confidence": null,
+    "bbox_px": [
+      475,
+      365,
+      85,
+      22
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c3-title",
+    "text": "可调度算力",
+    "confidence": null,
+    "bbox_px": [
+      710,
+      217,
+      140,
+      24
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c3-big",
+    "text": ">40000P",
+    "confidence": null,
+    "bbox_px": [
+      674,
+      258,
+      225,
+      55
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c3-sub",
+    "text": "可调度算力规模",
+    "confidence": null,
+    "bbox_px": [
+      675,
+      326,
+      180,
+      24
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c3-pill-text",
+    "text": "调度枢纽突出",
+    "confidence": null,
+    "bbox_px": [
+      684,
+      365,
+      115,
+      22
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c4-title",
+    "text": "算力中心密度",
+    "confidence": null,
+    "bbox_px": [
+      83,
+      497,
+      160,
+      24
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c4-big",
+    "text": "全市第1",
+    "confidence": null,
+    "bbox_px": [
+      122,
+      538,
+      160,
+      40
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c4-sub",
+    "text": "三中心 / 78.66km²",
+    "confidence": null,
+    "bbox_px": [
+      118,
+      589,
+      170,
+      24
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c5-title",
+    "text": "调度平台能级",
+    "confidence": null,
+    "bbox_px": [
+      425,
+      497,
+      155,
+      24
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c5-big",
+    "text": "全市最高",
+    "confidence": null,
+    "bbox_px": [
+      461,
+      538,
+      160,
+      38
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c5-sub",
+    "text": "对接国家算力网络",
+    "confidence": null,
+    "bbox_px": [
+      445,
+      589,
+      165,
+      24
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c6-title",
+    "text": "AI应用与产业",
+    "confidence": null,
+    "bbox_px": [
+      704,
+      497,
+      160,
+      24
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c6-big",
+    "text": "场景密度  全市第1",
+    "confidence": null,
+    "bbox_px": [
+      666,
+      539,
+      225,
+      36
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c6-cat1",
+    "text": "智能终端",
+    "confidence": null,
+    "bbox_px": [
+      657,
+      624,
+      62,
+      28
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c6-cat2",
+    "text": "新能源",
+    "confidence": null,
+    "bbox_px": [
+      760,
+      624,
+      62,
+      28
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c6-cat3",
+    "text": "软件与\n信息服务业",
+    "confidence": null,
+    "bbox_px": [
+      857,
+      612,
+      62,
+      42
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "c6-bottom",
+    "text": "三大千亿级新质产业集群",
+    "confidence": null,
+    "bbox_px": [
+      682,
+      680,
+      220,
+      28
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "process-0",
+    "text": "算力网格局",
+    "confidence": null,
+    "bbox_px": [
+      105,
+      740,
+      130,
+      30
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "process-1t",
+    "text": "本地算力扎实",
+    "confidence": null,
+    "bbox_px": [
+      288,
+      742,
+      125,
+      28
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "process-2t",
+    "text": "调度枢纽突出",
+    "confidence": null,
+    "bbox_px": [
+      520,
+      742,
+      130,
+      28
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "process-3t",
+    "text": "AI应用场景领跑",
+    "confidence": null,
+    "bbox_px": [
+      769,
+      742,
+      140,
+      28
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "right-summary-prefix",
+    "text": "辖区算力网项目共",
+    "confidence": null,
+    "bbox_px": [
+      1018,
+      248,
+      220,
+      34
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "right-summary-13",
+    "text": "13",
+    "confidence": null,
+    "bbox_px": [
+      1233,
+      225,
+      100,
+      62
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "right-summary-middle",
+    "text": "个，总投资",
+    "confidence": null,
+    "bbox_px": [
+      1322,
+      248,
+      120,
+      34
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "right-summary-525",
+    "text": "525",
+    "confidence": null,
+    "bbox_px": [
+      1448,
+      225,
+      118,
+      62
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "right-summary-yuan",
+    "text": "亿元",
+    "confidence": null,
+    "bbox_px": [
+      1560,
+      248,
+      62,
+      34
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "donut-center-a",
+    "text": "项目总数",
+    "confidence": null,
+    "bbox_px": [
+      1085,
+      441,
+      90,
+      24
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "donut-center-b",
+    "text": "13个",
+    "confidence": null,
+    "bbox_px": [
+      1085,
+      473,
+      90,
+      44
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "donut-center-c",
+    "text": "总投资",
+    "confidence": null,
+    "bbox_px": [
+      1085,
+      539,
+      90,
+      23
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "donut-center-d",
+    "text": "525",
+    "confidence": null,
+    "bbox_px": [
+      1074,
+      574,
+      72,
+      50
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "donut-center-d-unit",
+    "text": "亿元",
+    "confidence": null,
+    "bbox_px": [
+      1148,
+      585,
+      46,
+      24
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "build-title",
+    "text": "在建项目",
+    "confidence": null,
+    "bbox_px": [
+      1414,
+      373,
+      130,
+      32
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "build-num",
+    "text": "10",
+    "confidence": null,
+    "bbox_px": [
+      1414,
+      410,
+      52,
+      34
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "build-copy",
+    "text": "个  |  总投资 245亿元",
+    "confidence": null,
+    "bbox_px": [
+      1470,
+      419,
+      150,
+      24
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "build-note",
+    "text": "如分布式计算集群等",
+    "confidence": null,
+    "bbox_px": [
+      1412,
+      464,
+      170,
+      24
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "reserve-title",
+    "text": "储备项目",
+    "confidence": null,
+    "bbox_px": [
+      1414,
+      579,
+      130,
+      32
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "reserve-num",
+    "text": "3",
+    "confidence": null,
+    "bbox_px": [
+      1414,
+      618,
+      36,
+      34
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "reserve-copy",
+    "text": "个  |  总投资 280亿元",
+    "confidence": null,
+    "bbox_px": [
+      1453,
+      625,
+      165,
+      24
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "reserve-note",
+    "text": "如高性能算力体系等",
+    "confidence": null,
+    "bbox_px": [
+      1412,
+      670,
+      170,
+      24
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  },
+  {
+    "id": "bottom-summary",
+    "text": "总体上，福田区初步构建“3+2”算力资源格局，已形成“本地算力扎实、\n调度枢纽突出、AI应用场景领跑”的发展态势，为新质产业发展提供坚实底座，项目建设持续推进。",
+    "confidence": null,
+    "bbox_px": [
+      410,
+      833,
+      980,
+      62
+    ],
+    "review_status": "manual_transcript_low_confidence"
+  }
+]

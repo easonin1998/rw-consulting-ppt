@@ -1,0 +1,1115 @@
+{
+  "title": "福田区算力网现状情况 OCR scaffold review manifest",
+  "source_image": "outputs\\wechat-image-editable-ocr-run\\source.png",
+  "source_ocr": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\ocr_results.json",
+  "status": "needs_human_or_agent_review",
+  "summary": {
+    "ocr_records": 55,
+    "text_elements": 55,
+    "omitted": 0,
+    "min_confidence": 0.5
+  },
+  "records": [
+    {
+      "ocr_id": "ocr_001",
+      "proposed_element_id": "ocr_001_text",
+      "text": "福田区算力网现状情况",
+      "confidence": 0.9883349418640137,
+      "bbox_px": [
+        427,
+        31,
+        818,
+        74
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_002",
+      "proposed_element_id": "ocr_002_text",
+      "text": "算力网基础扎实，AI赋能新质产业发展",
+      "confidence": 0.9673200448354086,
+      "bbox_px": [
+        86,
+        143,
+        502,
+        30
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_003",
+      "proposed_element_id": "ocr_003_text",
+      "text": "项目建设情况",
+      "confidence": 0.9970447321732839,
+      "bbox_px": [
+        1030,
+        143,
+        177,
+        30
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_004",
+      "proposed_element_id": "ocr_004_text",
+      "text": "算力资源格局",
+      "confidence": 0.9992754856745402,
+      "bbox_px": [
+        81,
+        210,
+        122,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_005",
+      "proposed_element_id": "ocr_005_text",
+      "text": "本地算力",
+      "confidence": 0.9999313652515411,
+      "bbox_px": [
+        471,
+        215,
+        85,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_006",
+      "proposed_element_id": "ocr_006_text",
+      "text": "可调度算力",
+      "confidence": 0.9998205423355102,
+      "bbox_px": [
+        709,
+        215,
+        103,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_007",
+      "proposed_element_id": "ocr_007_text",
+      "text": "13个，总投资",
+      "confidence": 0.9994340283530099,
+      "bbox_px": [
+        1226,
+        218,
+        224,
+        71
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_008",
+      "proposed_element_id": "ocr_008_text",
+      "text": "525",
+      "confidence": 0.9989510973294576,
+      "bbox_px": [
+        1443,
+        221,
+        112,
+        62
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_009",
+      "proposed_element_id": "ocr_009_text",
+      "text": "3+2",
+      "confidence": 0.9881055951118469,
+      "bbox_px": [
+        153,
+        240,
+        104,
+        51
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_010",
+      "proposed_element_id": "ocr_010_text",
+      "text": "辖区算力网项目共",
+      "confidence": 0.9996203184127808,
+      "bbox_px": [
+        1017,
+        244,
+        208,
+        37
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_011",
+      "proposed_element_id": "ocr_011_text",
+      "text": "亿元",
+      "confidence": 0.999649703502655,
+      "bbox_px": [
+        1547,
+        241,
+        53,
+        40
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_012",
+      "proposed_element_id": "ocr_012_text",
+      "text": "4000P",
+      "confidence": 0.9584776163101196,
+      "bbox_px": [
+        456,
+        256,
+        151,
+        54
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_013",
+      "proposed_element_id": "ocr_013_text",
+      "text": ">40000P",
+      "confidence": 0.9546566946165902,
+      "bbox_px": [
+        671,
+        256,
+        208,
+        51
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_014",
+      "proposed_element_id": "ocr_014_text",
+      "text": "3个本地算力资源中心+2个算力调度平台",
+      "confidence": 0.9970924603311639,
+      "bbox_px": [
+        62,
+        298,
+        288,
+        20
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_015",
+      "proposed_element_id": "ocr_015_text",
+      "text": "本地中心",
+      "confidence": 0.9996530562639236,
+      "bbox_px": [
+        101,
+        331,
+        57,
+        17
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_016",
+      "proposed_element_id": "ocr_016_text",
+      "text": "调度平台",
+      "confidence": 0.9997074604034424,
+      "bbox_px": [
+        290,
+        331,
+        58,
+        18
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_017",
+      "proposed_element_id": "ocr_017_text",
+      "text": "本地算力规模",
+      "confidence": 0.9995191593964895,
+      "bbox_px": [
+        457,
+        322,
+        118,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_018",
+      "proposed_element_id": "ocr_018_text",
+      "text": "可调度算力规模",
+      "confidence": 0.9994469881057739,
+      "bbox_px": [
+        672,
+        322,
+        133,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_019",
+      "proposed_element_id": "ocr_019_text",
+      "text": "全市第2",
+      "confidence": 0.9992950409650803,
+      "bbox_px": [
+        474,
+        363,
+        86,
+        28
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_020",
+      "proposed_element_id": "ocr_020_text",
+      "text": "调度枢纽突出",
+      "confidence": 0.9983514348665873,
+      "bbox_px": [
+        681,
+        364,
+        116,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_021",
+      "proposed_element_id": "ocr_021_text",
+      "text": "在建项目",
+      "confidence": 0.9994296878576279,
+      "bbox_px": [
+        1412,
+        370,
+        95,
+        27
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_022",
+      "proposed_element_id": "ocr_022_text",
+      "text": "10个丨总投资 245亿元",
+      "confidence": 0.9385910492676955,
+      "bbox_px": [
+        1411,
+        407,
+        221,
+        36
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_023",
+      "proposed_element_id": "ocr_023_text",
+      "text": "·本地中心：深圳开故智算中心、移动一商汤智算中心、IDBA超算集群",
+      "confidence": 0.9505631282474055,
+      "bbox_px": [
+        39,
+        427,
+        369,
+        17
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_024",
+      "proposed_element_id": "ocr_024_text",
+      "text": "·调度平台：市智慧城市算力调度平台、大湾区算力调度平台",
+      "confidence": 0.9703307107642845,
+      "bbox_px": [
+        37,
+        442,
+        340,
+        22
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_025",
+      "proposed_element_id": "ocr_025_text",
+      "text": "项目总数",
+      "confidence": 0.9997834861278534,
+      "bbox_px": [
+        1082,
+        440,
+        77,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_026",
+      "proposed_element_id": "ocr_026_text",
+      "text": "13个",
+      "confidence": 0.9098759293556213,
+      "bbox_px": [
+        1080,
+        465,
+        83,
+        53
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_027",
+      "proposed_element_id": "ocr_027_text",
+      "text": "如分布式计算集群等",
+      "confidence": 0.9994567765129937,
+      "bbox_px": [
+        1412,
+        460,
+        160,
+        21
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_028",
+      "proposed_element_id": "ocr_028_text",
+      "text": "算力中心密度",
+      "confidence": 0.9995812674363455,
+      "bbox_px": [
+        84,
+        491,
+        121,
+        27
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_029",
+      "proposed_element_id": "ocr_029_text",
+      "text": "调度平台能级",
+      "confidence": 0.9988762140274048,
+      "bbox_px": [
+        421,
+        493,
+        121,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_030",
+      "proposed_element_id": "ocr_030_text",
+      "text": "AI应用与产业",
+      "confidence": 0.9867792555264064,
+      "bbox_px": [
+        687,
+        493,
+        121,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_031",
+      "proposed_element_id": "ocr_031_text",
+      "text": "全市第",
+      "confidence": 0.9991720716158549,
+      "bbox_px": [
+        119,
+        532,
+        99,
+        40
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_032",
+      "proposed_element_id": "ocr_032_text",
+      "text": "全市最高",
+      "confidence": 0.9995967447757721,
+      "bbox_px": [
+        458,
+        534,
+        124,
+        35
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_033",
+      "proposed_element_id": "ocr_033_text",
+      "text": "场景密度",
+      "confidence": 0.9997080415487289,
+      "bbox_px": [
+        665,
+        532,
+        98,
+        31
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_034",
+      "proposed_element_id": "ocr_034_text",
+      "text": "全市第1",
+      "confidence": 0.9991578310728073,
+      "bbox_px": [
+        769,
+        526,
+        117,
+        36
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_035",
+      "proposed_element_id": "ocr_035_text",
+      "text": "总投资",
+      "confidence": 0.9997117519378662,
+      "bbox_px": [
+        1089,
+        536,
+        58,
+        26
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_036",
+      "proposed_element_id": "ocr_036_text",
+      "text": "525亿元",
+      "confidence": 0.9997587680816651,
+      "bbox_px": [
+        1060,
+        561,
+        126,
+        51
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_037",
+      "proposed_element_id": "ocr_037_text",
+      "text": "对接国家算力网络",
+      "confidence": 0.9990681931376457,
+      "bbox_px": [
+        443,
+        581,
+        138,
+        20
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_038",
+      "proposed_element_id": "ocr_038_text",
+      "text": "储备项目",
+      "confidence": 0.9995409548282623,
+      "bbox_px": [
+        1410,
+        574,
+        93,
+        28
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_039",
+      "proposed_element_id": "ocr_039_text",
+      "text": "三中心/78.66km²",
+      "confidence": 0.9749036133289337,
+      "bbox_px": [
+        117,
+        586,
+        149,
+        20
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_040",
+      "proposed_element_id": "ocr_040_text",
+      "text": "司",
+      "confidence": 0.5419743657112122,
+      "bbox_px": [
+        1342,
+        603,
+        10,
+        9
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_041",
+      "proposed_element_id": "ocr_041_text",
+      "text": "软件与",
+      "confidence": 0.9991156856218973,
+      "bbox_px": [
+        852,
+        618,
+        48,
+        21
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_042",
+      "proposed_element_id": "ocr_042_text",
+      "text": "3个|总投资",
+      "confidence": 0.865174583026341,
+      "bbox_px": [
+        1409,
+        614,
+        130,
+        33
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_043",
+      "proposed_element_id": "ocr_043_text",
+      "text": "280亿元",
+      "confidence": 0.9996006727218628,
+      "bbox_px": [
+        1532,
+        612,
+        96,
+        36
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_044",
+      "proposed_element_id": "ocr_044_text",
+      "text": "智能终端",
+      "confidence": 0.9958090633153915,
+      "bbox_px": [
+        659,
+        632,
+        63,
+        21
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_045",
+      "proposed_element_id": "ocr_045_text",
+      "text": "新能源",
+      "confidence": 0.9994208614031473,
+      "bbox_px": [
+        757,
+        632,
+        51,
+        22
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_046",
+      "proposed_element_id": "ocr_046_text",
+      "text": "信息服务业",
+      "confidence": 0.9990757465362549,
+      "bbox_px": [
+        839,
+        638,
+        75,
+        21
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_047",
+      "proposed_element_id": "ocr_047_text",
+      "text": "如高性能算力体系等",
+      "confidence": 0.9991034004423354,
+      "bbox_px": [
+        1410,
+        665,
+        161,
+        20
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_048",
+      "proposed_element_id": "ocr_048_text",
+      "text": "三大千亿级新质产业集群",
+      "confidence": 0.9980686523697593,
+      "bbox_px": [
+        682,
+        676,
+        189,
+        21
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_049",
+      "proposed_element_id": "ocr_049_text",
+      "text": "算力网格局",
+      "confidence": 0.9998354196548462,
+      "bbox_px": [
+        102,
+        735,
+        112,
+        31
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_050",
+      "proposed_element_id": "ocr_050_text",
+      "text": "本地算力扎实",
+      "confidence": 0.9980262517929077,
+      "bbox_px": [
+        304,
+        744,
+        114,
+        25
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_051",
+      "proposed_element_id": "ocr_051_text",
+      "text": "调度枢纽突出",
+      "confidence": 0.9976001381874084,
+      "bbox_px": [
+        540,
+        744,
+        112,
+        25
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_052",
+      "proposed_element_id": "ocr_052_text",
+      "text": "AI应用场景领跑",
+      "confidence": 0.986896388232708,
+      "bbox_px": [
+        778,
+        743,
+        131,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_053",
+      "proposed_element_id": "ocr_053_text",
+      "text": "总体上，福田区初步构建“3+2”算力资源格局，已形成“本地算力扎实、",
+      "confidence": 0.9973594143110163,
+      "bbox_px": [
+        415,
+        837,
+        834,
+        29
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_054",
+      "proposed_element_id": "ocr_054_text",
+      "text": "S",
+      "confidence": 0.5763040781021118,
+      "bbox_px": [
+        59,
+        864,
+        68,
+        52
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_055",
+      "proposed_element_id": "ocr_055_text",
+      "text": "调度枢纽突出、A应用场景领跑”的发展态势，为新质产业发展提供坚实底座，项目建设持续推进。",
+      "confidence": 0.9877533005042509,
+      "bbox_px": [
+        289,
+        880,
+        1087,
+        27
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    }
+  ],
+  "omitted_records": []
+}

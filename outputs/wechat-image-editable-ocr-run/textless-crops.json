@@ -1,0 +1,82 @@
+{
+  "source_image": "source.png",
+  "ocr_results": "ocr_results.json",
+  "crops": [
+    {
+      "id": "left-header-bg",
+      "plan_element_id": "left-header-bg-picture",
+      "bbox": [23, 129, 946, 184],
+      "strategy": "horizontal-inpaint",
+      "ocr_mask_ids": ["ocr_002"],
+      "ocr_mask_padding": 5,
+      "sample_margin": 18,
+      "blend_radius": 4,
+      "blend_blur": 1.2,
+      "reason": "Left section header uses source-specific icon and gradient bar; remove the title and overlay editable text."
+    },
+    {
+      "id": "right-header-bg",
+      "plan_element_id": "right-header-bg-picture",
+      "bbox": [962, 130, 1654, 184],
+      "strategy": "horizontal-inpaint",
+      "ocr_mask_ids": ["ocr_003"],
+      "ocr_mask_padding": 5,
+      "sample_margin": 18,
+      "blend_radius": 4,
+      "blend_blur": 1.2,
+      "reason": "Right section header uses source-specific icon and gradient bar; remove the title and overlay editable text."
+    },
+    {
+      "id": "left-cards-bg",
+      "plan_element_id": "left-cards-bg-picture",
+      "bbox": [31, 196, 937, 709],
+      "strategy": "sample-fill",
+      "ocr_mask_mode": "intersecting",
+      "ocr_mask_padding": 4,
+      "sample_margin": 18,
+      "blend_radius": 5,
+      "blend_blur": 1.4,
+      "text_masks": [
+        {"bbox": [212, 524, 250, 574], "padding": 4}
+      ],
+      "reason": "Six metric cards contain dense icons, charts, mini donut graphics, and source-specific decorative styling; keep the visual module as a local textless crop and overlay reviewed editable text."
+    },
+    {
+      "id": "left-process-bg",
+      "plan_element_id": "left-process-bg-picture",
+      "bbox": [24, 713, 936, 799],
+      "strategy": "horizontal-inpaint",
+      "ocr_mask_mode": "intersecting",
+      "ocr_mask_padding": 4,
+      "sample_margin": 18,
+      "blend_radius": 4,
+      "blend_blur": 1.2,
+      "reason": "Bottom left process strip uses icon cards, arrows, gradients, and source-specific symbols; preserve it as a textless crop with editable labels."
+    },
+    {
+      "id": "right-project-bg",
+      "plan_element_id": "right-project-bg-picture",
+      "bbox": [962, 184, 1646, 802],
+      "strategy": "sample-fill",
+      "ocr_mask_mode": "intersecting",
+      "ocr_mask_padding": 5,
+      "sample_margin": 20,
+      "blend_radius": 6,
+      "blend_blur": 1.5,
+      "reason": "Project panel combines donut chart, connector path, cards, icons, and gradients; preserve the visual system as a local textless crop and overlay all project figures/text."
+    },
+    {
+      "id": "bottom-summary-bg",
+      "plan_element_id": "bottom-summary-bg-picture",
+      "bbox": [24, 818, 1648, 923],
+      "strategy": "horizontal-inpaint",
+      "ocr_mask_ids": ["ocr_053", "ocr_055"],
+      "ocr_mask_padding": 5,
+      "sample_margin": 24,
+      "blend_radius": 4,
+      "blend_blur": 1.4,
+      "exclude_ocr_ids": ["ocr_054"],
+      "reason": "Bottom conclusion band includes source-specific chip/server artwork and a gradient frame; remove text but preserve decorative anchors."
+    }
+  ]
+}

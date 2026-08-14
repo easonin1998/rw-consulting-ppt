@@ -1,0 +1,539 @@
+{
+  "status": "generated",
+  "sprite_manifest": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\sprites.json",
+  "output_dir": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split",
+  "summary": {
+    "asset_count": 23
+  },
+  "outputs": [
+    {
+      "id": "app-medical-cross",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\app-medical-cross.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\application-icons.png",
+      "source_bbox_px": [
+        70,
+        260,
+        405,
+        785
+      ],
+      "pixel_size": [
+        247,
+        238
+      ],
+      "transparent_pixels": 7583,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "app-graduation-cap",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\app-graduation-cap.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\application-icons.png",
+      "source_bbox_px": [
+        465,
+        260,
+        845,
+        785
+      ],
+      "pixel_size": [
+        298,
+        230
+      ],
+      "transparent_pixels": 31580,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "app-satellite-dish",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\app-satellite-dish.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\application-icons.png",
+      "source_bbox_px": [
+        890,
+        250,
+        1275,
+        795
+      ],
+      "pixel_size": [
+        266,
+        303
+      ],
+      "transparent_pixels": 49720,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "app-metro-train",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\app-metro-train.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\application-icons.png",
+      "source_bbox_px": [
+        1300,
+        250,
+        1660,
+        795
+      ],
+      "pixel_size": [
+        219,
+        283
+      ],
+      "transparent_pixels": 16644,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "flow-navigation-strip",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\flow-navigation-strip.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\flow-icons.png",
+      "source_bbox_px": [
+        260,
+        250,
+        995,
+        1000
+      ],
+      "pixel_size": [
+        735,
+        750
+      ],
+      "transparent_pixels": 264109,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "status-tower",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\status-tower.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\status-icons.png",
+      "source_bbox_px": [
+        55,
+        250,
+        370,
+        795
+      ],
+      "pixel_size": [
+        234,
+        306
+      ],
+      "transparent_pixels": 56522,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "status-city",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\status-city.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\status-icons.png",
+      "source_bbox_px": [
+        405,
+        250,
+        735,
+        795
+      ],
+      "pixel_size": [
+        286,
+        319
+      ],
+      "transparent_pixels": 71420,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "status-crane",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\status-crane.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\status-icons.png",
+      "source_bbox_px": [
+        775,
+        250,
+        1110,
+        795
+      ],
+      "pixel_size": [
+        286,
+        314
+      ],
+      "transparent_pixels": 71579,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "status-server",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\status-server.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\status-icons.png",
+      "source_bbox_px": [
+        1135,
+        250,
+        1480,
+        795
+      ],
+      "pixel_size": [
+        345,
+        296
+      ],
+      "transparent_pixels": 86752,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "status-shield-wifi",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\status-shield-wifi.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\status-icons.png",
+      "source_bbox_px": [
+        1460,
+        250,
+        1770,
+        670
+      ],
+      "pixel_size": [
+        238,
+        295
+      ],
+      "transparent_pixels": 59399,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "award-medal-left",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\award-medal-left.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\medal-pair.png",
+      "source_bbox_px": [
+        80,
+        100,
+        760,
+        920
+      ],
+      "pixel_size": [
+        591,
+        749
+      ],
+      "transparent_pixels": 132134,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "award-medal-right",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\award-medal-right.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\medal-pair.png",
+      "source_bbox_px": [
+        780,
+        100,
+        1460,
+        920
+      ],
+      "pixel_size": [
+        590,
+        749
+      ],
+      "transparent_pixels": 131573,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "facility-school",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\facility-school.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\facility-icons.png",
+      "source_bbox_px": [
+        60,
+        240,
+        450,
+        690
+      ],
+      "pixel_size": [
+        342,
+        316
+      ],
+      "transparent_pixels": 48405,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "facility-hospital",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\facility-hospital.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\facility-icons.png",
+      "source_bbox_px": [
+        480,
+        240,
+        900,
+        690
+      ],
+      "pixel_size": [
+        361,
+        303
+      ],
+      "transparent_pixels": 34210,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "facility-office",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\facility-office.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\facility-icons.png",
+      "source_bbox_px": [
+        940,
+        240,
+        1330,
+        690
+      ],
+      "pixel_size": [
+        319,
+        321
+      ],
+      "transparent_pixels": 40494,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "facility-industry-park",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\facility-industry-park.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\facility-icons.png",
+      "source_bbox_px": [
+        1350,
+        240,
+        1770,
+        690
+      ],
+      "pixel_size": [
+        329,
+        278
+      ],
+      "transparent_pixels": 57353,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "flow-tower",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\flow-tower.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\flow-icons-v2.png",
+      "source_bbox_px": [
+        50,
+        260,
+        410,
+        710
+      ],
+      "pixel_size": [
+        259,
+        313
+      ],
+      "transparent_pixels": 58717,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "flow-smart-cubes",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\flow-smart-cubes.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\flow-icons-v2.png",
+      "source_bbox_px": [
+        415,
+        260,
+        820,
+        710
+      ],
+      "pixel_size": [
+        277,
+        275
+      ],
+      "transparent_pixels": 33445,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "flow-fiber",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\flow-fiber.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\flow-icons-v2.png",
+      "source_bbox_px": [
+        850,
+        260,
+        1240,
+        710
+      ],
+      "pixel_size": [
+        316,
+        289
+      ],
+      "transparent_pixels": 73066,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "flow-research-emblem",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\flow-research-emblem.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\flow-icons-v2.png",
+      "source_bbox_px": [
+        1250,
+        260,
+        1650,
+        710
+      ],
+      "pixel_size": [
+        282,
+        289
+      ],
+      "transparent_pixels": 66992,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "footer-network-city-scene",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\footer-network-city-scene.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\footer-decorations.png",
+      "source_bbox_px": [
+        0,
+        170,
+        810,
+        700
+      ],
+      "pixel_size": [
+        787,
+        390
+      ],
+      "transparent_pixels": 190224,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "footer-wifi-shield-emblem",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\footer-wifi-shield-emblem.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\footer-decorations.png",
+      "source_bbox_px": [
+        820,
+        200,
+        1220,
+        690
+      ],
+      "pixel_size": [
+        280,
+        342
+      ],
+      "transparent_pixels": 33015,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    },
+    {
+      "id": "footer-fiber-stream",
+      "file": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\split\\footer-fiber-stream.png",
+      "source_sprite": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\alpha\\footer-decorations.png",
+      "source_bbox_px": [
+        1280,
+        160,
+        2048,
+        710
+      ],
+      "pixel_size": [
+        735,
+        442
+      ],
+      "transparent_pixels": 211873,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_background_verified": true
+    }
+  ]
+}

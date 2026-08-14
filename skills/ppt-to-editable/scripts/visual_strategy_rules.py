@@ -44,6 +44,12 @@ TEXTLESS_STRATEGIES = {
 
 SOURCE_CROP_STRATEGIES = CROP_FIRST_STRATEGIES
 
+GENERATED_TRANSPARENT_STRATEGIES = {
+    "generate_transparent",
+    "generated_transparent",
+    "generated_transparent_asset",
+}
+
 NATIVE_STRATEGIES = {
     "native_redraw",
     "native_lines",
@@ -79,6 +85,10 @@ def is_native_strategy(value: Any) -> bool:
 
 def is_crop_first_strategy(value: Any) -> bool:
     return normalized(value) in CROP_FIRST_STRATEGIES
+
+
+def is_generated_transparent_strategy(value: Any) -> bool:
+    return normalized(value) in GENERATED_TRANSPARENT_STRATEGIES
 
 
 def is_not_reported_strategy(value: Any) -> bool:

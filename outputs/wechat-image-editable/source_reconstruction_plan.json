@@ -1,0 +1,2845 @@
+{
+  "title": "福田区算力网现状情况",
+  "mode": "mixed_reconstruction",
+  "slide_width_in": 13.575,
+  "slide_height_in": 7.5,
+  "source_image": "source.png",
+  "source_ocr": "manual_ocr_results.json",
+  "notes": [
+    "OCR runtime was unavailable; readable text was manually transcribed from the supplied image.",
+    "Structured cards, panels, badges, arrows, and main text are native editable objects.",
+    "Complex decorative illustrations, icon artwork, maps, buildings, and donut rings are bounded source crops."
+  ],
+  "limitations": [
+    "manual_transcript_low_confidence: OCR dependencies were not available, so source text geometry and confidence scores are approximate.",
+    "Some small decorative icon glyphs remain non-editable source crops.",
+    "The donut ring and decorative illustration crops preserve visual fidelity but are not editable chart data."
+  ],
+  "strategy_review": {
+    "regions": [
+      {
+        "id": "decorative-illustration-regions",
+        "visual_type": "product_photo_or_detailed_icon_group",
+        "source_bbox_px": [
+          0,
+          0,
+          1660,
+          917
+        ],
+        "expected_strategy": "source_crop",
+        "actual_strategy": "source_crop",
+        "evidence_element_ids": [
+          "top-left-skyline",
+          "top-right-ai",
+          "bottom-left-chip",
+          "bottom-right-server",
+          "buildings",
+          "map-cn",
+          "category-icons"
+        ],
+        "text_overlay_element_ids": [],
+        "reason": "Detailed decorative artwork and icons would drift if approximated as native PowerPoint shapes."
+      },
+      {
+        "id": "donut-chart-rings",
+        "visual_type": "complex_process_card_group",
+        "source_bbox_px": [
+          960,
+          350,
+          300,
+          330
+        ],
+        "expected_strategy": "source_textless_crop",
+        "actual_strategy": "source_textless_crop",
+        "evidence_element_ids": [
+          "main-donut",
+          "mini-donut"
+        ],
+        "text_overlay_element_ids": [
+          "donut-center-a",
+          "donut-center-b",
+          "donut-center-c",
+          "donut-center-d"
+        ],
+        "reason": "Arc geometry and gradients are preserved as textless crops while center labels are editable."
+      }
+    ]
+  },
+  "slides": [
+    {
+      "id": "slide-01",
+      "elements": [
+        {
+          "id": "page-bg",
+          "type": "shape",
+          "shape": "rect",
+          "x": 0.0,
+          "y": 0.0,
+          "w": 13.575,
+          "h": 7.500000000000001,
+          "fill": "#F7FBFF",
+          "stroke": "none",
+          "stroke_width": 0,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              0,
+              0,
+              1672,
+              941
+            ]
+          }
+        },
+        {
+          "id": "left-panel",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 0.17861842105263157,
+          "y": 1.012221041445271,
+          "w": 7.510092703349282,
+          "h": 5.3002125398512225,
+          "fill": "#FFFFFF",
+          "stroke": "#B7D3F6",
+          "stroke_width": 1.2,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              22,
+              127,
+              925,
+              665
+            ]
+          }
+        },
+        {
+          "id": "left-header",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 0.17861842105263157,
+          "y": 1.012221041445271,
+          "w": 7.510092703349282,
+          "h": 0.4463336875664187,
+          "fill": "#0759C8",
+          "stroke": "#0759C8",
+          "stroke_width": 0.0,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              22,
+              127,
+              925,
+              56
+            ]
+          }
+        },
+        {
+          "id": "right-panel",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 7.810496411483253,
+          "y": 1.012221041445271,
+          "w": 5.602123205741626,
+          "h": 5.3002125398512225,
+          "fill": "#FFFFFF",
+          "stroke": "#B7D3F6",
+          "stroke_width": 1.2,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              962,
+              127,
+              690,
+              665
+            ]
+          }
+        },
+        {
+          "id": "right-header",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 7.810496411483253,
+          "y": 1.012221041445271,
+          "w": 5.602123205741626,
+          "h": 0.4463336875664187,
+          "fill": "#0759C8",
+          "stroke": "#0759C8",
+          "stroke_width": 0.0,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              962,
+              127,
+              690,
+              56
+            ]
+          }
+        },
+        {
+          "id": "card1",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 0.2598086124401914,
+          "y": 1.5541976620616367,
+          "w": 3.1095843301435404,
+          "h": 2.1838469713071205,
+          "fill": "#FFFFFF",
+          "stroke": "#D7E5F6",
+          "stroke_width": 0.8,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              32,
+              195,
+              383,
+              274
+            ]
+          }
+        },
+        {
+          "id": "card2",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 3.426226076555024,
+          "y": 1.5541976620616367,
+          "w": 1.8348983253588516,
+          "h": 2.1838469713071205,
+          "fill": "#FFFFFF",
+          "stroke": "#D7E5F6",
+          "stroke_width": 0.8,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              422,
+              195,
+              226,
+              274
+            ]
+          }
+        },
+        {
+          "id": "card3",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 5.317957535885167,
+          "y": 1.5541976620616367,
+          "w": 2.2733253588516744,
+          "h": 2.1838469713071205,
+          "fill": "#FFFFFF",
+          "stroke": "#D7E5F6",
+          "stroke_width": 0.8,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              655,
+              195,
+              280,
+              274
+            ]
+          }
+        },
+        {
+          "id": "card4",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 0.2598086124401914,
+          "y": 3.801806588735388,
+          "w": 2.6549192583732055,
+          "h": 1.8411264612114773,
+          "fill": "#FFFFFF",
+          "stroke": "#D7E5F6",
+          "stroke_width": 0.8,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              32,
+              477,
+              327,
+              231
+            ]
+          }
+        },
+        {
+          "id": "card5",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 2.963441985645933,
+          "y": 3.801806588735388,
+          "w": 2.135302033492823,
+          "h": 1.8411264612114773,
+          "fill": "#FFFFFF",
+          "stroke": "#D7E5F6",
+          "stroke_width": 0.8,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              365,
+              477,
+              263,
+              231
+            ]
+          }
+        },
+        {
+          "id": "card6",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 5.17181519138756,
+          "y": 3.801806588735388,
+          "w": 2.4194677033492824,
+          "h": 1.8411264612114773,
+          "fill": "#FFFFFF",
+          "stroke": "#D7E5F6",
+          "stroke_width": 0.8,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              637,
+              477,
+              298,
+              231
+            ]
+          }
+        },
+        {
+          "id": "badge-1",
+          "type": "shape",
+          "shape": "oval",
+          "x": 0.36535586124401914,
+          "y": 1.6498405951115835,
+          "w": 0.2435705741626794,
+          "h": 0.2391073326248672,
+          "fill": "#0759C8",
+          "stroke": "#0759C8",
+          "stroke_width": 0,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              45,
+              207,
+              30,
+              30
+            ]
+          }
+        },
+        {
+          "id": "badge-2",
+          "type": "shape",
+          "shape": "oval",
+          "x": 3.5398923444976074,
+          "y": 1.6498405951115835,
+          "w": 0.2435705741626794,
+          "h": 0.2391073326248672,
+          "fill": "#0759C8",
+          "stroke": "#0759C8",
+          "stroke_width": 0,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              436,
+              207,
+              30,
+              30
+            ]
+          }
+        },
+        {
+          "id": "badge-3",
+          "type": "shape",
+          "shape": "oval",
+          "x": 5.439742822966507,
+          "y": 1.6498405951115835,
+          "w": 0.2435705741626794,
+          "h": 0.2391073326248672,
+          "fill": "#0759C8",
+          "stroke": "#0759C8",
+          "stroke_width": 0,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              670,
+              207,
+              30,
+              30
+            ]
+          }
+        },
+        {
+          "id": "badge-4",
+          "type": "shape",
+          "shape": "oval",
+          "x": 0.36535586124401914,
+          "y": 3.897449521785335,
+          "w": 0.2435705741626794,
+          "h": 0.2391073326248672,
+          "fill": "#0759C8",
+          "stroke": "#0759C8",
+          "stroke_width": 0,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              45,
+              489,
+              30,
+              30
+            ]
+          }
+        },
+        {
+          "id": "badge-5",
+          "type": "shape",
+          "shape": "oval",
+          "x": 3.0852272727272725,
+          "y": 3.897449521785335,
+          "w": 0.2435705741626794,
+          "h": 0.2391073326248672,
+          "fill": "#0759C8",
+          "stroke": "#0759C8",
+          "stroke_width": 0,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              380,
+              489,
+              30,
+              30
+            ]
+          }
+        },
+        {
+          "id": "badge-6",
+          "type": "shape",
+          "shape": "oval",
+          "x": 5.2773624401913874,
+          "y": 3.897449521785335,
+          "w": 0.2435705741626794,
+          "h": 0.2391073326248672,
+          "fill": "#0759C8",
+          "stroke": "#0759C8",
+          "stroke_width": 0,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              650,
+              489,
+              30,
+              30
+            ]
+          }
+        },
+        {
+          "id": "c2-pill",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 3.718510765550239,
+          "y": 2.8453772582359194,
+          "w": 0.9418062200956937,
+          "h": 0.3028692879914984,
+          "fill": "#0759C8",
+          "stroke": "#0759C8",
+          "stroke_width": 0.0,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              458,
+              357,
+              116,
+              38
+            ]
+          }
+        },
+        {
+          "id": "c3-pill",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 5.480337918660287,
+          "y": 2.8374070138150906,
+          "w": 1.0717105263157893,
+          "h": 0.3028692879914984,
+          "fill": "#008D8E",
+          "stroke": "#008D8E",
+          "stroke_width": 0.0,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              675,
+              356,
+              132,
+              38
+            ]
+          }
+        },
+        {
+          "id": "process-bg",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 0.2516895933014354,
+          "y": 5.738575982996812,
+          "w": 7.307117224880383,
+          "h": 0.5579171094580234,
+          "fill": "#FFFFFF",
+          "stroke": "#D7E5F6",
+          "stroke_width": 0.8,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              31,
+              720,
+              900,
+              70
+            ]
+          }
+        },
+        {
+          "id": "process-1",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 1.9323265550239235,
+          "y": 5.778427205100957,
+          "w": 1.5426136363636362,
+          "h": 0.4463336875664187,
+          "fill": "#0759C8",
+          "stroke": "#0759C8",
+          "stroke_width": 0,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              238,
+              725,
+              190,
+              56
+            ]
+          }
+        },
+        {
+          "id": "process-2",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 3.832177033492823,
+          "y": 5.778427205100957,
+          "w": 1.6075657894736841,
+          "h": 0.4463336875664187,
+          "fill": "#008D8E",
+          "stroke": "#008D8E",
+          "stroke_width": 0,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              472,
+              725,
+              198,
+              56
+            ]
+          }
+        },
+        {
+          "id": "process-3",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 5.805098684210526,
+          "y": 5.778427205100957,
+          "w": 1.672517942583732,
+          "h": 0.4463336875664187,
+          "fill": "#0759C8",
+          "stroke": "#0759C8",
+          "stroke_width": 0,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              715,
+              725,
+              206,
+              56
+            ]
+          }
+        },
+        {
+          "id": "build-card",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 10.692748205741626,
+          "y": 2.7656748140276304,
+          "w": 2.598086124401914,
+          "h": 1.2592986184909671,
+          "fill": "#FFFFFF",
+          "stroke": "#15A3A0",
+          "stroke_width": 1.0,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              1317,
+              347,
+              320,
+              158
+            ]
+          }
+        },
+        {
+          "id": "reserve-card",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 10.692748205741626,
+          "y": 4.391604675876727,
+          "w": 2.598086124401914,
+          "h": 1.2592986184909671,
+          "fill": "#FFFFFF",
+          "stroke": "#1B66E6",
+          "stroke_width": 1.0,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              1317,
+              551,
+              320,
+              158
+            ]
+          }
+        },
+        {
+          "id": "build-icon-circle",
+          "type": "shape",
+          "shape": "oval",
+          "x": 10.814533492822965,
+          "y": 2.9330499468650375,
+          "w": 0.6089264354066986,
+          "h": 0.5977683315621679,
+          "fill": "#0EA7A5",
+          "stroke": "#0EA7A5",
+          "stroke_width": 0,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              1332,
+              368,
+              75,
+              75
+            ]
+          }
+        },
+        {
+          "id": "reserve-icon-circle",
+          "type": "shape",
+          "shape": "oval",
+          "x": 10.814533492822965,
+          "y": 4.574920297555792,
+          "w": 0.6089264354066986,
+          "h": 0.5977683315621679,
+          "fill": "#0759C8",
+          "stroke": "#0759C8",
+          "stroke_width": 0,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              1332,
+              574,
+              75,
+              75
+            ]
+          }
+        },
+        {
+          "id": "bottom-band",
+          "type": "shape",
+          "shape": "roundRect",
+          "x": 0.19485645933014353,
+          "y": 6.5116896918172165,
+          "w": 13.193406100478468,
+          "h": 0.7731137088204039,
+          "fill": "#EEF7FF",
+          "stroke": "#7AB6F4",
+          "stroke_width": 1.2,
+          "radius": 0.06,
+          "source": {
+            "kind": "native_shape",
+            "source_bbox_px": [
+              24,
+              817,
+              1625,
+              97
+            ]
+          }
+        },
+        {
+          "id": "top-left-skyline",
+          "type": "picture",
+          "path": "crops/top-left-skyline.png",
+          "x": 0.0,
+          "y": 0.0,
+          "w": 2.922846889952153,
+          "h": 0.9723698193411265,
+          "source": {
+            "kind": "source_crop",
+            "source_crop_px": [
+              0,
+              0,
+              360,
+              122
+            ],
+            "reason": "decorative skyline crop without business text"
+          }
+        },
+        {
+          "id": "top-right-ai",
+          "type": "picture",
+          "path": "crops/top-right-ai.png",
+          "x": 10.392344497607656,
+          "y": 0.0,
+          "w": 3.0852272727272725,
+          "h": 0.9723698193411265,
+          "source": {
+            "kind": "source_crop",
+            "source_crop_px": [
+              1280,
+              0,
+              380,
+              122
+            ],
+            "reason": "decorative AI chip/server crop"
+          }
+        },
+        {
+          "id": "server-row",
+          "type": "picture",
+          "path": "crops/server-row-textless.png",
+          "x": 0.4465460526315789,
+          "y": 2.534537725823592,
+          "w": 2.7604665071770333,
+          "h": 0.6535600425079703,
+          "source": {
+            "kind": "source_textless_crop",
+            "source_crop_px": [
+              55,
+              318,
+              340,
+              82
+            ],
+            "reason": "server/network icons preserved as textless source crop"
+          }
+        },
+        {
+          "id": "bar-chart",
+          "type": "picture",
+          "path": "crops/bar-chart.png",
+          "x": 4.506055622009569,
+          "y": 2.789585547290117,
+          "w": 0.5845693779904306,
+          "h": 0.7810839532412328,
+          "source": {
+            "kind": "source_crop",
+            "source_crop_px": [
+              555,
+              350,
+              72,
+              98
+            ],
+            "reason": "small bar chart crop"
+          }
+        },
+        {
+          "id": "mini-donut",
+          "type": "picture",
+          "path": "crops/mini-donut-textless.png",
+          "x": 6.535810406698564,
+          "y": 2.526567481402763,
+          "w": 1.0717105263157893,
+          "h": 1.1158342189160468,
+          "source": {
+            "kind": "source_textless_crop",
+            "source_crop_px": [
+              805,
+              317,
+              132,
+              140
+            ],
+            "reason": "mini donut chart kept as textless crop"
+          }
+        },
+        {
+          "id": "buildings",
+          "type": "picture",
+          "path": "crops/building-icons.png",
+          "x": 0.4465460526315789,
+          "y": 4.861849096705632,
+          "w": 2.435705741626794,
+          "h": 0.5579171094580234,
+          "source": {
+            "kind": "source_crop",
+            "source_crop_px": [
+              55,
+              610,
+              300,
+              70
+            ],
+            "reason": "building icons crop"
+          }
+        },
+        {
+          "id": "map-cn",
+          "type": "picture",
+          "path": "crops/china-network-map.png",
+          "x": 3.1258223684210527,
+          "y": 4.798087141339002,
+          "w": 1.9891596889952152,
+          "h": 0.6854410201912859,
+          "source": {
+            "kind": "source_crop",
+            "source_crop_px": [
+              385,
+              602,
+              245,
+              86
+            ],
+            "reason": "China network map crop"
+          }
+        },
+        {
+          "id": "category-icons",
+          "type": "picture",
+          "path": "crops/category-icons-textless.png",
+          "x": 5.244886363636364,
+          "y": 4.543039319872476,
+          "w": 2.2895633971291867,
+          "h": 0.7013815090329437,
+          "source": {
+            "kind": "source_textless_crop",
+            "source_crop_px": [
+              646,
+              570,
+              282,
+              88
+            ],
+            "reason": "three category icon boxes preserved as textless crop"
+          }
+        },
+        {
+          "id": "main-donut",
+          "type": "picture",
+          "path": "crops/donut-textless.png",
+          "x": 7.794258373205741,
+          "y": 2.789585547290117,
+          "w": 2.435705741626794,
+          "h": 2.630180658873539,
+          "source": {
+            "kind": "source_textless_crop",
+            "source_crop_px": [
+              960,
+              350,
+              300,
+              330
+            ],
+            "reason": "main donut chart preserved as textless crop"
+          }
+        },
+        {
+          "id": "bottom-left-chip",
+          "type": "picture",
+          "path": "crops/bottom-left-chip.png",
+          "x": 0.19485645933014353,
+          "y": 6.5116896918172165,
+          "w": 1.9891596889952152,
+          "h": 0.7173219978746015,
+          "source": {
+            "kind": "source_crop",
+            "source_crop_px": [
+              24,
+              817,
+              245,
+              90
+            ],
+            "reason": "bottom decorative chip crop; caption area rebuilt as native text"
+          }
+        },
+        {
+          "id": "bottom-right-server",
+          "type": "picture",
+          "path": "crops/bottom-right-server.png",
+          "x": 11.691387559808613,
+          "y": 6.471838469713072,
+          "w": 1.664398923444976,
+          "h": 0.7651434643995749,
+          "source": {
+            "kind": "source_crop",
+            "source_crop_px": [
+              1440,
+              812,
+              205,
+              96
+            ],
+            "reason": "bottom decorative server crop"
+          }
+        },
+        {
+          "id": "arrow-1",
+          "type": "line",
+          "x1": 3.4992972488038276,
+          "y1": 6.0095642933049955,
+          "x2": 3.767224880382775,
+          "y2": 6.0095642933049955,
+          "color": "#0759C8",
+          "width": 3,
+          "dash": false,
+          "end_arrow": true,
+          "source": {
+            "kind": "native_line",
+            "source_bbox_px": [
+              431,
+              754,
+              464,
+              754
+            ]
+          }
+        },
+        {
+          "id": "arrow-2",
+          "type": "line",
+          "x1": 5.464099880382775,
+          "y1": 6.0095642933049955,
+          "x2": 5.732027511961722,
+          "y2": 6.0095642933049955,
+          "color": "#0759C8",
+          "width": 3,
+          "dash": false,
+          "end_arrow": true,
+          "source": {
+            "kind": "native_line",
+            "source_bbox_px": [
+              673,
+              754,
+              706,
+              754
+            ]
+          }
+        },
+        {
+          "id": "donut-sep",
+          "type": "line",
+          "x1": 8.52497009569378,
+          "y1": 4.176408076514347,
+          "x2": 9.661632775119617,
+          "y2": 4.176408076514347,
+          "color": "#9FB9E8",
+          "width": 1,
+          "dash": false,
+          "end_arrow": false,
+          "source": {
+            "kind": "native_line",
+            "source_bbox_px": [
+              1050,
+              524,
+              1190,
+              524
+            ]
+          }
+        },
+        {
+          "id": "conn-build-1",
+          "type": "line",
+          "x1": 10.083821770334929,
+          "y1": 3.1243358129649312,
+          "x2": 10.554724880382775,
+          "y2": 3.1243358129649312,
+          "color": "#008D8E",
+          "width": 1.2,
+          "dash": true,
+          "end_arrow": false,
+          "source": {
+            "kind": "native_line",
+            "source_bbox_px": [
+              1242,
+              392,
+              1300,
+              392
+            ]
+          }
+        },
+        {
+          "id": "conn-build-2",
+          "type": "line",
+          "x1": 10.051345693779904,
+          "y1": 3.4272051009564297,
+          "x2": 10.165011961722488,
+          "y2": 3.1243358129649312,
+          "color": "#008D8E",
+          "width": 1.2,
+          "dash": true,
+          "end_arrow": false,
+          "source": {
+            "kind": "native_line",
+            "source_bbox_px": [
+              1238,
+              430,
+              1252,
+              392
+            ]
+          }
+        },
+        {
+          "id": "conn-reserve-1",
+          "type": "line",
+          "x1": 10.083821770334929,
+          "y1": 4.885759829968119,
+          "x2": 10.554724880382775,
+          "y2": 4.989373007438895,
+          "color": "#0759C8",
+          "width": 1.2,
+          "dash": true,
+          "end_arrow": false,
+          "source": {
+            "kind": "native_line",
+            "source_bbox_px": [
+              1242,
+              613,
+              1300,
+              626
+            ]
+          }
+        },
+        {
+          "id": "conn-reserve-2",
+          "type": "line",
+          "x1": 10.05946471291866,
+          "y1": 4.654622741764081,
+          "x2": 10.165011961722488,
+          "y2": 4.885759829968119,
+          "color": "#0759C8",
+          "width": 1.2,
+          "dash": true,
+          "end_arrow": false,
+          "source": {
+            "kind": "native_line",
+            "source_bbox_px": [
+              1239,
+              584,
+              1252,
+              613
+            ]
+          }
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "x": 3.4099880382775116,
+          "y": 0.2391073326248672,
+          "w": 6.657595693779904,
+          "h": 0.6622222222222223,
+          "text": "福田区算力网现状情况",
+          "font_size": 35,
+          "font_face": "Microsoft YaHei",
+          "color": "#082061",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              420,
+              30,
+              820,
+              74
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "left-header-text",
+          "type": "text",
+          "x": 0.7307117224880383,
+          "y": 1.1317747077577047,
+          "w": 4.22188995215311,
+          "h": 0.39555555555555555,
+          "text": "算力网基础扎实，AI赋能新质产业发展",
+          "font_size": 17,
+          "font_face": "Microsoft YaHei",
+          "color": "#FFFFFF",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              90,
+              142,
+              520,
+              34
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "right-header-text",
+          "type": "text",
+          "x": 8.40318480861244,
+          "y": 1.1397449521785337,
+          "w": 2.435705741626794,
+          "h": 0.39555555555555555,
+          "text": "项目建设情况",
+          "font_size": 17,
+          "font_face": "Microsoft YaHei",
+          "color": "#FFFFFF",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1035,
+              143,
+              300,
+              34
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "badge-1-num",
+          "type": "text",
+          "x": 0.43030801435406696,
+          "y": 1.6737513283740704,
+          "w": 0.1299043062200957,
+          "h": 0.27111111111111114,
+          "text": "1",
+          "font_size": 13,
+          "font_face": "Microsoft YaHei",
+          "color": "#FFFFFF",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              53,
+              210,
+              16,
+              22
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "badge-2-num",
+          "type": "text",
+          "x": 3.6048444976076555,
+          "y": 1.6737513283740704,
+          "w": 0.1299043062200957,
+          "h": 0.27111111111111114,
+          "text": "2",
+          "font_size": 13,
+          "font_face": "Microsoft YaHei",
+          "color": "#FFFFFF",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              444,
+              210,
+              16,
+              22
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "badge-3-num",
+          "type": "text",
+          "x": 5.5046949760765544,
+          "y": 1.6737513283740704,
+          "w": 0.1299043062200957,
+          "h": 0.27111111111111114,
+          "text": "3",
+          "font_size": 13,
+          "font_face": "Microsoft YaHei",
+          "color": "#FFFFFF",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              678,
+              210,
+              16,
+              22
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "badge-4-num",
+          "type": "text",
+          "x": 0.43030801435406696,
+          "y": 3.921360255047822,
+          "w": 0.1299043062200957,
+          "h": 0.27111111111111114,
+          "text": "4",
+          "font_size": 13,
+          "font_face": "Microsoft YaHei",
+          "color": "#FFFFFF",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              53,
+              492,
+              16,
+              22
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "badge-5-num",
+          "type": "text",
+          "x": 3.1501794258373206,
+          "y": 3.921360255047822,
+          "w": 0.1299043062200957,
+          "h": 0.27111111111111114,
+          "text": "5",
+          "font_size": 13,
+          "font_face": "Microsoft YaHei",
+          "color": "#FFFFFF",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              388,
+              492,
+              16,
+              22
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "badge-6-num",
+          "type": "text",
+          "x": 5.3423145933014355,
+          "y": 3.921360255047822,
+          "w": 0.1299043062200957,
+          "h": 0.27111111111111114,
+          "text": "6",
+          "font_size": 13,
+          "font_face": "Microsoft YaHei",
+          "color": "#FFFFFF",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              658,
+              492,
+              16,
+              22
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c1-title",
+          "type": "text",
+          "x": 0.6657595693779904,
+          "y": 1.697662061636557,
+          "w": 1.4208283492822966,
+          "h": 0.2888888888888889,
+          "text": "算力资源格局",
+          "font_size": 14,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              82,
+              213,
+              175,
+              24
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c1-big",
+          "type": "text",
+          "x": 1.258447966507177,
+          "y": 1.9048884165781086,
+          "w": 1.0554724880382775,
+          "h": 0.5733333333333334,
+          "text": "3+2",
+          "font_size": 30,
+          "font_face": "Microsoft YaHei",
+          "color": "#0759C8",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              155,
+              239,
+              130,
+              60
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c1-sub",
+          "type": "text",
+          "x": 0.5196172248803828,
+          "y": 2.4229543039319874,
+          "w": 2.516895933014354,
+          "h": 0.22666666666666666,
+          "text": "3个本地算力资源中心 + 2个算力调度平台",
+          "font_size": 8.8,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              64,
+              304,
+              310,
+              22
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c1-label-a",
+          "type": "text",
+          "x": 0.82813995215311,
+          "y": 2.6540913921360256,
+          "w": 0.7469497607655502,
+          "h": 0.2,
+          "text": "本地中心",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#0759C8",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              102,
+              333,
+              92,
+              20
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c1-label-b",
+          "type": "text",
+          "x": 2.370753588516746,
+          "y": 2.6540913921360256,
+          "w": 0.7469497607655502,
+          "h": 0.2,
+          "text": "调度平台",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#008D91",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              292,
+              333,
+              92,
+              20
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c1-note",
+          "type": "text",
+          "x": 0.3085227272727273,
+          "y": 3.379383634431456,
+          "w": 2.922846889952153,
+          "h": 0.2817777777777778,
+          "text": "• 本地中心：深圳开放智算中心、移动-商汤智算中心、IDBA超算集群\n• 调度平台：市智慧城市算力调度平台、大湾区算力调度平台",
+          "font_size": 6.2,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": false,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": true,
+          "trace_level": "paragraph",
+          "semantic_block": true,
+          "line_level_trace_required": false,
+          "do_not_merge": false,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              38,
+              424,
+              360,
+              34
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c2-title",
+          "type": "text",
+          "x": 3.8484150717703347,
+          "y": 1.7295430393198725,
+          "w": 0.9742822966507176,
+          "h": 0.2888888888888889,
+          "text": "本地算力",
+          "font_size": 14,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              474,
+              217,
+              120,
+              24
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c2-big",
+          "type": "text",
+          "x": 3.718510765550239,
+          "y": 2.0642933049946866,
+          "w": 1.3802332535885167,
+          "h": 0.5555555555555556,
+          "text": "4000P",
+          "font_size": 24,
+          "font_face": "Microsoft YaHei",
+          "color": "#0759C8",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              458,
+              259,
+              170,
+              54
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c2-sub",
+          "type": "text",
+          "x": 3.726629784688995,
+          "y": 2.5982996811902233,
+          "w": 1.217852870813397,
+          "h": 0.27111111111111114,
+          "text": "本地算力规模",
+          "font_size": 13,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              459,
+              326,
+              150,
+              24
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c2-pill-text",
+          "type": "text",
+          "x": 3.856534090909091,
+          "y": 2.909139213602551,
+          "w": 0.6901166267942583,
+          "h": 0.2888888888888889,
+          "text": "全市第2",
+          "font_size": 14,
+          "font_face": "Microsoft YaHei",
+          "color": "#FFFFFF",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              475,
+              365,
+              85,
+              22
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c3-title",
+          "type": "text",
+          "x": 5.764503588516746,
+          "y": 1.7295430393198725,
+          "w": 1.1366626794258372,
+          "h": 0.2888888888888889,
+          "text": "可调度算力",
+          "font_size": 14,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              710,
+              217,
+              140,
+              24
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c3-big",
+          "type": "text",
+          "x": 5.472218899521531,
+          "y": 2.056323060573858,
+          "w": 1.8267793062200957,
+          "h": 0.5555555555555556,
+          "text": ">40000P",
+          "font_size": 24,
+          "font_face": "Microsoft YaHei",
+          "color": "#008D8E",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              674,
+              258,
+              225,
+              55
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c3-sub",
+          "type": "text",
+          "x": 5.480337918660287,
+          "y": 2.5982996811902233,
+          "w": 1.4614234449760766,
+          "h": 0.27111111111111114,
+          "text": "可调度算力规模",
+          "font_size": 13,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              675,
+              326,
+              180,
+              24
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c3-pill-text",
+          "type": "text",
+          "x": 5.55340909090909,
+          "y": 2.909139213602551,
+          "w": 0.9336872009569378,
+          "h": 0.2533333333333333,
+          "text": "调度枢纽突出",
+          "font_size": 12,
+          "font_face": "Microsoft YaHei",
+          "color": "#FFFFFF",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              684,
+              365,
+              115,
+              22
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c4-title",
+          "type": "text",
+          "x": 0.6738785885167464,
+          "y": 3.9612114771519664,
+          "w": 1.299043062200957,
+          "h": 0.2888888888888889,
+          "text": "算力中心密度",
+          "font_size": 14,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              83,
+              497,
+              160,
+              24
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c4-big",
+          "type": "text",
+          "x": 0.9905203349282297,
+          "y": 4.287991498405951,
+          "w": 1.299043062200957,
+          "h": 0.4488888888888889,
+          "text": "全市第1",
+          "font_size": 19,
+          "font_face": "Microsoft YaHei",
+          "color": "#0759C8",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              122,
+              538,
+              160,
+              40
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c4-sub",
+          "type": "text",
+          "x": 0.9580442583732057,
+          "y": 4.694473963868226,
+          "w": 1.3802332535885167,
+          "h": 0.24444444444444446,
+          "text": "三中心 / 78.66km²",
+          "font_size": 11.5,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              118,
+              589,
+              170,
+              24
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c5-title",
+          "type": "text",
+          "x": 3.450583133971292,
+          "y": 3.9612114771519664,
+          "w": 1.258447966507177,
+          "h": 0.2888888888888889,
+          "text": "调度平台能级",
+          "font_size": 14,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              425,
+              497,
+              155,
+              24
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c5-big",
+          "type": "text",
+          "x": 3.742867822966507,
+          "y": 4.287991498405951,
+          "w": 1.299043062200957,
+          "h": 0.4133333333333333,
+          "text": "全市最高",
+          "font_size": 18,
+          "font_face": "Microsoft YaHei",
+          "color": "#0759C8",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              461,
+              538,
+              160,
+              38
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c5-sub",
+          "type": "text",
+          "x": 3.612963516746411,
+          "y": 4.694473963868226,
+          "w": 1.3396381578947367,
+          "h": 0.23555555555555557,
+          "text": "对接国家算力网络",
+          "font_size": 11,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              445,
+              589,
+              165,
+              24
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c6-title",
+          "type": "text",
+          "x": 5.71578947368421,
+          "y": 3.9612114771519664,
+          "w": 1.299043062200957,
+          "h": 0.2888888888888889,
+          "text": "AI应用与产业",
+          "font_size": 14,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              704,
+              497,
+              160,
+              24
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c6-big",
+          "type": "text",
+          "x": 5.407266746411483,
+          "y": 4.295961742826781,
+          "w": 1.8267793062200957,
+          "h": 0.36,
+          "text": "场景密度  全市第1",
+          "font_size": 15,
+          "font_face": "Microsoft YaHei",
+          "color": "#0759C8",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              666,
+              539,
+              225,
+              36
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c6-cat1",
+          "type": "text",
+          "x": 5.334195574162679,
+          "y": 4.973432518597237,
+          "w": 0.5033791866028708,
+          "h": 0.22316684378320936,
+          "text": "智能终端",
+          "font_size": 7.8,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              657,
+              624,
+              62,
+              28
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c6-cat2",
+          "type": "text",
+          "x": 6.170454545454545,
+          "y": 4.973432518597237,
+          "w": 0.5033791866028708,
+          "h": 0.22316684378320936,
+          "text": "新能源",
+          "font_size": 7.8,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              760,
+              624,
+              62,
+              28
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c6-cat3",
+          "type": "text",
+          "x": 6.957999401913876,
+          "y": 4.877789585547291,
+          "w": 0.5033791866028708,
+          "h": 0.33475026567481403,
+          "text": "软件与\n信息服务业",
+          "font_size": 7.3,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": true,
+          "trace_level": "paragraph",
+          "semantic_block": true,
+          "line_level_trace_required": false,
+          "do_not_merge": false,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              857,
+              612,
+              62,
+              42
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "c6-bottom",
+          "type": "text",
+          "x": 5.537171052631579,
+          "y": 5.419766206163656,
+          "w": 1.7861842105263157,
+          "h": 0.27111111111111114,
+          "text": "三大千亿级新质产业集群",
+          "font_size": 10.5,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              682,
+              680,
+              220,
+              28
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "process-0",
+          "type": "text",
+          "x": 0.8524970095693779,
+          "y": 5.897980871413391,
+          "w": 1.0554724880382775,
+          "h": 0.3244444444444444,
+          "text": "算力网格局",
+          "font_size": 16,
+          "font_face": "Microsoft YaHei",
+          "color": "#0759C8",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              105,
+              740,
+              130,
+              30
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "process-1t",
+          "type": "text",
+          "x": 2.3382775119617225,
+          "y": 5.913921360255048,
+          "w": 1.0148773923444976,
+          "h": 0.2888888888888889,
+          "text": "本地算力扎实",
+          "font_size": 14,
+          "font_face": "Microsoft YaHei",
+          "color": "#FFFFFF",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              288,
+              742,
+              125,
+              28
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "process-2t",
+          "type": "text",
+          "x": 4.22188995215311,
+          "y": 5.913921360255048,
+          "w": 1.0554724880382775,
+          "h": 0.2888888888888889,
+          "text": "调度枢纽突出",
+          "font_size": 14,
+          "font_face": "Microsoft YaHei",
+          "color": "#FFFFFF",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              520,
+              742,
+              130,
+              28
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "process-3t",
+          "type": "text",
+          "x": 6.243525717703349,
+          "y": 5.913921360255048,
+          "w": 1.1366626794258372,
+          "h": 0.2622222222222222,
+          "text": "AI应用场景领跑",
+          "font_size": 12.5,
+          "font_face": "Microsoft YaHei",
+          "color": "#FFFFFF",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              769,
+              742,
+              140,
+              28
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "right-summary-prefix",
+          "type": "text",
+          "x": 8.265161483253587,
+          "y": 1.9766206163655686,
+          "w": 1.7861842105263157,
+          "h": 0.3422222222222222,
+          "text": "辖区算力网项目共",
+          "font_size": 17,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1018,
+              248,
+              220,
+              34
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "right-summary-13",
+          "type": "text",
+          "x": 10.010750598086124,
+          "y": 1.7933049946865038,
+          "w": 0.8119019138755981,
+          "h": 0.6444444444444445,
+          "text": "13",
+          "font_size": 29,
+          "font_face": "Microsoft YaHei",
+          "color": "#0759C8",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1233,
+              225,
+              100,
+              62
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "right-summary-middle",
+          "type": "text",
+          "x": 10.733343301435406,
+          "y": 1.9766206163655686,
+          "w": 0.9742822966507176,
+          "h": 0.3422222222222222,
+          "text": "个，总投资",
+          "font_size": 17,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1322,
+              248,
+              120,
+              34
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "right-summary-525",
+          "type": "text",
+          "x": 11.75633971291866,
+          "y": 1.7933049946865038,
+          "w": 0.9580442583732057,
+          "h": 0.6444444444444445,
+          "text": "525",
+          "font_size": 29,
+          "font_face": "Microsoft YaHei",
+          "color": "#008D8E",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1448,
+              225,
+              118,
+              62
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "right-summary-yuan",
+          "type": "text",
+          "x": 12.66566985645933,
+          "y": 1.9766206163655686,
+          "w": 0.5033791866028708,
+          "h": 0.3422222222222222,
+          "text": "亿元",
+          "font_size": 17,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1560,
+              248,
+              62,
+              34
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "donut-center-a",
+          "type": "text",
+          "x": 8.80913576555024,
+          "y": 3.5148777895855474,
+          "w": 0.7307117224880383,
+          "h": 0.2533333333333333,
+          "text": "项目总数",
+          "font_size": 12,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1085,
+              441,
+              90,
+              24
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "donut-center-b",
+          "type": "text",
+          "x": 8.80913576555024,
+          "y": 3.7699256110520727,
+          "w": 0.7307117224880383,
+          "h": 0.4844444444444444,
+          "text": "13个",
+          "font_size": 22,
+          "font_face": "Microsoft YaHei",
+          "color": "#0759C8",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1085,
+              473,
+              90,
+              44
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "donut-center-c",
+          "type": "text",
+          "x": 8.82537380382775,
+          "y": 4.391604675876727,
+          "w": 0.7144736842105263,
+          "h": 0.20722635494155156,
+          "text": "总投资",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1085,
+              539,
+              90,
+              23
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "donut-center-d",
+          "type": "text",
+          "x": 8.719826555023923,
+          "y": 4.574920297555792,
+          "w": 0.5845693779904306,
+          "h": 0.3985122210414453,
+          "text": "525",
+          "font_size": 18,
+          "font_face": "Microsoft YaHei",
+          "color": "#0759C8",
+          "bold": true,
+          "align": "right",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1074,
+              574,
+              72,
+              50
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "donut-center-d-unit",
+          "type": "text",
+          "x": 9.320633971291866,
+          "y": 4.66259298618491,
+          "w": 0.3734748803827751,
+          "h": 0.19128586609989373,
+          "text": "亿元",
+          "font_size": 10,
+          "font_face": "Microsoft YaHei",
+          "color": "#0759C8",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1148,
+              585,
+              46,
+              24
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "build-title",
+          "type": "text",
+          "x": 11.480293062200957,
+          "y": 2.972901168969182,
+          "w": 1.0554724880382775,
+          "h": 0.3422222222222222,
+          "text": "在建项目",
+          "font_size": 17,
+          "font_face": "Microsoft YaHei",
+          "color": "#008D8E",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1414,
+              373,
+              130,
+              32
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "build-num",
+          "type": "text",
+          "x": 11.480293062200957,
+          "y": 3.2678002125398513,
+          "w": 0.422188995215311,
+          "h": 0.39555555555555555,
+          "text": "10",
+          "font_size": 20,
+          "font_face": "Microsoft YaHei",
+          "color": "#008D8E",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1414,
+              410,
+              52,
+              34
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "build-copy",
+          "type": "text",
+          "x": 11.934958133971291,
+          "y": 3.3395324123273116,
+          "w": 1.217852870813397,
+          "h": 0.22666666666666666,
+          "text": "个  |  总投资 245亿元",
+          "font_size": 9.6,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1470,
+              419,
+              150,
+              24
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "build-note",
+          "type": "text",
+          "x": 11.464055023923445,
+          "y": 3.6981934112646124,
+          "w": 1.3802332535885167,
+          "h": 0.23555555555555557,
+          "text": "如分布式计算集群等",
+          "font_size": 11,
+          "font_face": "Microsoft YaHei",
+          "color": "#111827",
+          "bold": false,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1412,
+              464,
+              170,
+              24
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "reserve-title",
+          "type": "text",
+          "x": 11.480293062200957,
+          "y": 4.614771519659937,
+          "w": 1.0554724880382775,
+          "h": 0.3422222222222222,
+          "text": "储备项目",
+          "font_size": 17,
+          "font_face": "Microsoft YaHei",
+          "color": "#0759C8",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1414,
+              579,
+              130,
+              32
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "reserve-num",
+          "type": "text",
+          "x": 11.480293062200957,
+          "y": 4.925611052072264,
+          "w": 0.2922846889952153,
+          "h": 0.39555555555555555,
+          "text": "3",
+          "font_size": 20,
+          "font_face": "Microsoft YaHei",
+          "color": "#0759C8",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1414,
+              618,
+              36,
+              34
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "reserve-copy",
+          "type": "text",
+          "x": 11.79693480861244,
+          "y": 4.981402763018067,
+          "w": 1.3396381578947367,
+          "h": 0.22666666666666666,
+          "text": "个  |  总投资 280亿元",
+          "font_size": 9.6,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1453,
+              625,
+              165,
+              24
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "reserve-note",
+          "type": "text",
+          "x": 11.464055023923445,
+          "y": 5.340063761955367,
+          "w": 1.3802332535885167,
+          "h": 0.23555555555555557,
+          "text": "如高性能算力体系等",
+          "font_size": 11,
+          "font_face": "Microsoft YaHei",
+          "color": "#111827",
+          "bold": false,
+          "align": "left",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": false,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              1412,
+              670,
+              170,
+              24
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        },
+        {
+          "id": "bottom-summary",
+          "type": "text",
+          "x": 3.4099880382775116,
+          "y": 6.647183846971307,
+          "w": 7.794258373205741,
+          "h": 0.43836344314558984,
+          "text": "总体上，福田区初步构建“3+2”算力资源格局，已形成“本地算力扎实、\n调度枢纽突出、AI应用场景领跑”的发展态势，为新质产业发展提供坚实底座，项目建设持续推进。",
+          "font_size": 12,
+          "font_face": "Microsoft YaHei",
+          "color": "#09246B",
+          "bold": true,
+          "align": "center",
+          "valign": "top",
+          "margin": 0.01,
+          "word_wrap": true,
+          "trace_level": "paragraph",
+          "semantic_block": true,
+          "line_level_trace_required": false,
+          "do_not_merge": false,
+          "source": {
+            "kind": "manual_reviewed_text",
+            "source_bbox_px": [
+              410,
+              833,
+              980,
+              62
+            ],
+            "review_status": "manual_transcript_low_confidence"
+          }
+        }
+      ]
+    }
+  ]
+}

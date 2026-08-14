@@ -1,0 +1,41 @@
+{
+  "pptx": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\futian-communication-editable.pptx",
+  "summary": {
+    "slides": 1,
+    "pictures": 8,
+    "fullSlidePictures": 0,
+    "editableTextBodies": 58,
+    "textShapes": 58,
+    "nativeShapes": 0,
+    "nativeTables": 0,
+    "nativeTableCells": 0,
+    "nativeTableTextCells": 0,
+    "noWrapTextBodies": 57,
+    "autoWrapTextBodies": 1,
+    "noAutofitTextBodies": 58,
+    "autofitTextBodies": 0,
+    "nativeArrowLines": 0,
+    "nativeArrowheads": 0,
+    "nativeDashedLines": 0
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "pictures": 8,
+      "fullSlidePictures": 0,
+      "editableTextBodies": 58,
+      "textShapes": 58,
+      "nativeShapes": 0,
+      "nativeTables": 0,
+      "nativeTableCells": 0,
+      "nativeTableTextCells": 0,
+      "noWrapTextBodies": 57,
+      "autoWrapTextBodies": 1,
+      "noAutofitTextBodies": 58,
+      "autofitTextBodies": 0,
+      "nativeArrowLines": 0,
+      "nativeArrowheads": 0,
+      "nativeDashedLines": 0
+    }
+  ]
+}

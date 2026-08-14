@@ -1,0 +1,32 @@
+{
+  "status": "generated",
+  "pptx": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\futian-computing-network-editable.pptx",
+  "summary": {
+    "slides": 1,
+    "pictures": 8,
+    "fullSlidePictures": 0,
+    "nativeShapes": 5,
+    "nativeLines": 0,
+    "nativeArrowLines": 0,
+    "nativeArrowheads": 0,
+    "nativeDashedLines": 0,
+    "nativeTables": 0,
+    "editableTextBodies": 54,
+    "semanticTextBlocks": 3,
+    "mergedMultilineBlocks": 3,
+    "splitTextBoxesPrevented": 3,
+    "unwantedSplitTextBoxes": 0,
+    "manualTextBodies": 1,
+    "ocrDerivedTextBodies": 53,
+    "lineTraceTextBodies": 51,
+    "paragraphTraceTextBodies": 3,
+    "textOverflowRiskBodies": 0,
+    "croppedPictures": 0,
+    "effectClearedObjects": 5,
+    "effectXmlNodesCleared": 5
+  },
+  "limitations": [
+    "Detailed icons, skyline artwork, server illustrations, connector paths, and ring charts remain source-derived picture crops for visual fidelity.",
+    "The deck is more editable for text and main layout, but not a full vector re-creation of every icon/chart primitive."
+  ]
+}

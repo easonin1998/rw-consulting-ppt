@@ -1,0 +1,24 @@
+﻿{
+    "status":  "rendered",
+    "date":  "2026-08-11",
+    "pptx":  "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\futian-communication-editable.pptx",
+    "out_dir":  "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\qa\\render",
+    "source_image":  "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\source.png",
+    "renderer":  "powerpoint",
+    "backend":  "powershell-com",
+    "dpi":  150,
+    "powerpoint_version":  "16.0",
+    "slide_px":  [
+                     2000,
+                     1125
+                 ],
+    "slide_count":  1,
+    "slides":  [
+                   {
+                       "index":  1,
+                       "png":  "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\qa\\render\\slide_01.png",
+                       "exists":  true,
+                       "bytes":  2146312
+                   }
+               ]
+}

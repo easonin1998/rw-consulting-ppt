@@ -29,6 +29,12 @@ def rgb(value: str):
     return RGBColor(int(value[0:2], 16), int(value[2:4], 16), int(value[4:6], 16))
 
 
+def hex_color(value: Any) -> str:
+    """Return a six-digit RGB token suitable for DrawingML XML."""
+    value = str(value or "000000").strip().lstrip("#")
+    return value.upper() if len(value) == 6 else "000000"
+
+
 def inches(value: float):
     from pptx.util import Inches
 
@@ -70,6 +76,91 @@ def clear_inherited_effects(shape, counts: dict[str, int]) -> None:
     if removed:
         counts["effectClearedObjects"] += 1
         counts["effectXmlNodesCleared"] += removed
+
+
+def gradient_spec(element: dict[str, Any]) -> dict[str, Any] | None:
+    """Read a native linear-gradient definition from a reconstruction element."""
+    gradient = element.get("gradient")
+    if isinstance(gradient, dict):
+        return gradient
+    fill = element.get("fill")
+    if isinstance(fill, dict) and str(fill.get("type", "")).lower() == "gradient":
+        return fill
+    return None
+
+
+def gradient_stops(spec: dict[str, Any]) -> list[dict[str, Any]]:
+    raw_stops = spec.get("stops") if isinstance(spec.get("stops"), list) else []
+    stops: list[dict[str, Any]] = []
+    for index, raw in enumerate(raw_stops):
+        if not isinstance(raw, dict) or not raw.get("color"):
+            continue
+        position = raw.get("position", index / max(len(raw_stops) - 1, 1))
+        try:
+            position = max(0.0, min(1.0, float(position)))
+        except (TypeError, ValueError):
+            position = index / max(len(raw_stops) - 1, 1)
+        stops.append({"position": position, "color": hex_color(raw.get("color")), "transparency": raw.get("transparency")})
+    if len(stops) == 1:
+        stops.append({**stops[0], "position": 1.0})
+    if len(stops) >= 2:
+        return sorted(stops, key=lambda item: float(item["position"]))
+
+    start = hex_color(spec.get("start_color") or spec.get("from") or "0B62CC")
+    end = hex_color(spec.get("end_color") or spec.get("to") or "08A99E")
+    return [
+        {"position": 0.0, "color": start, "transparency": None},
+        {"position": 1.0, "color": end, "transparency": None},
+    ]
+
+
+def set_native_gradient(sp_pr, spec: dict[str, Any]) -> None:
+    """Write a native DrawingML linear gradient to a shape or chart point."""
+    from pptx.oxml.xmlchemy import OxmlElement
+
+    grad_fill = sp_pr.get_or_change_to_gradFill()
+    for child in list(grad_fill):
+        grad_fill.remove(child)
+
+    stop_list = OxmlElement("a:gsLst")
+    for stop in gradient_stops(spec):
+        gs = OxmlElement("a:gs")
+        gs.set("pos", str(round(float(stop["position"]) * 100000)))
+        color = OxmlElement("a:srgbClr")
+        color.set("val", str(stop["color"]))
+        transparency = stop.get("transparency")
+        if transparency is not None:
+            try:
+                alpha = max(0.0, min(1.0, 1.0 - float(transparency)))
+                alpha_element = OxmlElement("a:alpha")
+                alpha_element.set("val", str(round(alpha * 100000)))
+                color.append(alpha_element)
+            except (TypeError, ValueError):
+                pass
+        gs.append(color)
+        stop_list.append(gs)
+    grad_fill.append(stop_list)
+
+    linear = OxmlElement("a:lin")
+    try:
+        angle = float(spec.get("angle", 0)) % 360
+    except (TypeError, ValueError):
+        angle = 0.0
+    linear.set("ang", str(round(angle * 60000)))
+    linear.set("scaled", "0")
+    grad_fill.append(linear)
+
+
+def set_gradient_fill(shape_or_sp_pr, element: dict[str, Any], counts: dict[str, int]) -> bool:
+    spec = gradient_spec(element)
+    if not spec:
+        return False
+    sp_pr = getattr(shape_or_sp_pr, "spPr", None)
+    if sp_pr is None:
+        sp_pr = getattr(shape_or_sp_pr, "_element", shape_or_sp_pr).spPr
+    set_native_gradient(sp_pr, spec)
+    counts["nativeGradientFills"] += 1
+    return True
 
 
 def source_kind(element: dict[str, Any]) -> str:
@@ -128,10 +219,14 @@ def shape_type(name: str):
         return MSO_SHAPE.OVAL
     if normalized in {"chevron"}:
         return MSO_SHAPE.CHEVRON
+    if normalized in {"blockarc", "block_arc", "ring_segment", "arc_segment"}:
+        return MSO_SHAPE.BLOCK_ARC
     return MSO_SHAPE.RECTANGLE
 
 
-def set_fill(shape, element: dict[str, Any]) -> None:
+def set_fill(shape, element: dict[str, Any], counts: dict[str, int]) -> None:
+    if set_gradient_fill(shape, element, counts):
+        return
     fill_color = element.get("fill")
     if not fill_color or str(fill_color).lower() == "none":
         shape.fill.background()
@@ -223,7 +318,7 @@ def add_shape(slide, element: dict[str, Any], counts: dict[str, int]) -> None:
     if "radius" in element and hasattr(shape, "adjustments") and len(shape.adjustments) > 0:
         shape.adjustments[0] = float(element["radius"])
     clear_inherited_effects(shape, counts)
-    set_fill(shape, element)
+    set_fill(shape, element, counts)
     set_line(shape.line, element)
     counts["nativeShapes"] += 1
 
@@ -379,6 +474,207 @@ def add_table(slide, element: dict[str, Any], counts: dict[str, int]) -> None:
     counts["nativeTables"] += 1
 
 
+def chart_point_shape_properties(point):
+    """Return the sole dPt/spPr for a native chart point, creating it if needed."""
+    from pptx.oxml.xmlchemy import OxmlElement
+
+    series = point._element
+    index = str(point._idx)
+    for candidate in series.findall("{http://schemas.openxmlformats.org/drawingml/2006/chart}dPt"):
+        item_index = candidate.find("{http://schemas.openxmlformats.org/drawingml/2006/chart}idx")
+        if item_index is not None and item_index.get("val") == index:
+            return candidate.get_or_add_spPr()
+    point_xml = OxmlElement("c:dPt")
+    index_xml = OxmlElement("c:idx")
+    index_xml.set("val", index)
+    point_xml.append(index_xml)
+    series.insert(2, point_xml)
+    return point_xml.get_or_add_spPr()
+
+
+def set_chart_point_line(sp_pr, color: Any, width: Any) -> None:
+    """Set chart-point line XML without creating a duplicate dPt node."""
+    from pptx.oxml.xmlchemy import OxmlElement
+
+    for child in list(sp_pr):
+        if xml_local_name(child.tag) == "ln":
+            sp_pr.remove(child)
+    if not color or str(color).lower() == "none":
+        return
+    line = OxmlElement("a:ln")
+    line.set("w", str(round(float(width) * 12700)))
+    fill = OxmlElement("a:solidFill")
+    srgb = OxmlElement("a:srgbClr")
+    srgb.set("val", hex_color(color))
+    fill.append(srgb)
+    line.append(fill)
+    sp_pr.append(line)
+
+
+def color_chart_point(point, color: Any, counts: dict[str, int]):
+    """Apply a solid or native gradient fill to an editable chart data point."""
+    sp_pr = chart_point_shape_properties(point)
+    if isinstance(color, dict):
+        set_native_gradient(sp_pr, color)
+        counts["nativeGradientFills"] += 1
+        return sp_pr
+    from pptx.oxml.xmlchemy import OxmlElement
+
+    for child in list(sp_pr):
+        if xml_local_name(child.tag) in {"solidFill", "gradFill", "noFill", "pattFill"}:
+            sp_pr.remove(child)
+    solid = OxmlElement("a:solidFill")
+    srgb = OxmlElement("a:srgbClr")
+    srgb.set("val", hex_color(color or "#0B62CC"))
+    solid.append(srgb)
+    sp_pr.append(solid)
+    return sp_pr
+
+
+def set_chart_hole_size(chart, hole_size: Any) -> None:
+    """python-pptx lacks a public doughnut hole-size API; retain a native chart."""
+    from pptx.oxml.ns import qn
+
+    try:
+        value = max(10, min(90, int(hole_size)))
+    except (TypeError, ValueError):
+        value = 58
+    doughnut = chart._element.find(".//" + qn("c:doughnutChart"))
+    if doughnut is None:
+        return
+    hole = doughnut.find(qn("c:holeSize"))
+    if hole is None:
+        from pptx.oxml.xmlchemy import OxmlElement
+        hole = OxmlElement("c:holeSize")
+        doughnut.append(hole)
+    hole.set("val", str(value))
+
+
+def set_chart_first_slice_angle(chart, angle: Any) -> None:
+    from pptx.oxml.ns import qn
+
+    try:
+        value = int(float(angle)) % 360
+    except (TypeError, ValueError):
+        value = 0
+    doughnut = chart._element.find(".//" + qn("c:doughnutChart"))
+    if doughnut is None:
+        return
+    first_slice = doughnut.find(qn("c:firstSliceAng"))
+    if first_slice is not None:
+        first_slice.set("val", str(value))
+
+
+def add_doughnut_chart(slide, element: dict[str, Any], counts: dict[str, int]) -> None:
+    """Add a genuinely editable PowerPoint doughnut chart with native fills."""
+    from pptx.chart.data import ChartData
+    from pptx.enum.chart import XL_CHART_TYPE
+
+    raw_segments = element.get("segments") or element.get("data") or []
+    segments = [item for item in raw_segments if isinstance(item, dict) and item.get("value") is not None]
+    if len(segments) < 2:
+        raise ValueError(f"Doughnut chart requires at least two numeric segments: {element.get('id')}")
+    categories = [str(item.get("label", f"Segment {index + 1}")) for index, item in enumerate(segments)]
+    values: list[float] = []
+    for item in segments:
+        try:
+            values.append(float(item["value"]))
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"Doughnut segment has non-numeric value: {item!r}") from exc
+    data = ChartData()
+    data.categories = categories
+    data.add_series(str(element.get("series_name", "Series 1")), values)
+    chart_shape = slide.shapes.add_chart(
+        XL_CHART_TYPE.DOUGHNUT,
+        inches(element["x"]),
+        inches(element["y"]),
+        inches(element["w"]),
+        inches(element["h"]),
+        data,
+    )
+    chart_shape.name = str(element.get("id", "native_doughnut_chart"))
+    clear_inherited_effects(chart_shape, counts)
+    chart = chart_shape.chart
+    chart.has_legend = False
+    set_chart_hole_size(chart, element.get("hole_size", 58))
+    set_chart_first_slice_angle(chart, element.get("first_slice_angle", 0))
+    series = chart.series[0]
+    for index, segment in enumerate(segments):
+        sp_pr = color_chart_point(series.points[index], segment.get("fill") or segment.get("color"), counts)
+        border = segment.get("stroke") or element.get("segment_stroke")
+        set_chart_point_line(sp_pr, border, segment.get("stroke_width", element.get("segment_stroke_width", 0.8)))
+    counts["nativeCharts"] += 1
+    counts["nativeDoughnutCharts"] += 1
+
+
+def add_ring_chart(slide, element: dict[str, Any], counts: dict[str, int]) -> None:
+    """Build a fidelity-first editable doughnut ring from native Block Arc shapes.
+
+    Unlike Office chart canvases, Block Arc has no plot-area margins, no theme
+    chart styling, and no chart-level rendering quirks. Each segment is an
+    independently editable native PowerPoint shape.
+    """
+    from pptx.enum.shapes import MSO_SHAPE
+
+    raw_segments = element.get("segments") or element.get("data") or []
+    segments = [item for item in raw_segments if isinstance(item, dict) and item.get("value") is not None]
+    if len(segments) < 2:
+        raise ValueError(f"Ring chart requires at least two numeric segments: {element.get('id')}")
+    values: list[float] = []
+    for item in segments:
+        try:
+            value = float(item["value"])
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"Ring segment has non-numeric value: {item!r}") from exc
+        if value <= 0:
+            raise ValueError(f"Ring segment must have a positive value: {item!r}")
+        values.append(value)
+    total = sum(values)
+    try:
+        gap = max(0.0, min(12.0, float(element.get("gap_degrees", 1.5))))
+    except (TypeError, ValueError):
+        gap = 1.5
+    try:
+        thickness = max(0.05, min(0.9, float(element.get("thickness", 0.34))))
+    except (TypeError, ValueError):
+        thickness = 0.34
+    try:
+        rotation = float(element.get("rotation", 270.0)) % 360
+    except (TypeError, ValueError):
+        rotation = 270.0
+
+    cursor = 0.0
+    for index, (segment, value) in enumerate(zip(segments, values), start=1):
+        sweep = value / total * 360.0
+        local_gap = min(gap, max(0.0, sweep - 0.1))
+        start = cursor + local_gap / 2.0
+        end = cursor + sweep - local_gap / 2.0
+        arc = slide.shapes.add_shape(
+            MSO_SHAPE.BLOCK_ARC,
+            inches(element["x"]),
+            inches(element["y"]),
+            inches(element["w"]),
+            inches(element["h"]),
+        )
+        arc.name = f"{element.get('id', 'native_ring')}-segment-{index:02d}"
+        arc.rotation = rotation
+        # Block Arc stores angles in 1/60,000-degree units. python-pptx
+        # exposes adjustment values on a 100,000-unit basis, so passing a
+        # visual degree directly silently creates arcs that wrap past 360deg.
+        arc.adjustments[0] = end * 0.6
+        arc.adjustments[1] = start * 0.6
+        arc.adjustments[2] = thickness
+        clear_inherited_effects(arc, counts)
+        fill_element = {"fill": segment.get("fill") or segment.get("color") or "#0B62CC"}
+        if isinstance(fill_element["fill"], dict):
+            fill_element = {"gradient": fill_element["fill"]}
+        set_fill(arc, fill_element, counts)
+        set_line(arc.line, {"stroke": segment.get("stroke") or element.get("segment_stroke", "#FFFFFF"), "stroke_width": segment.get("stroke_width", element.get("segment_stroke_width", 0.6))})
+        cursor += sweep
+        counts["nativeRingSegments"] += 1
+    counts["nativeRingCharts"] += 1
+
+
 def load_plan(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
@@ -401,6 +697,11 @@ def build(plan: dict[str, Any], out: Path, plan_dir: Path) -> dict[str, Any]:
         "nativeArrowheads": 0,
         "nativeDashedLines": 0,
         "nativeTables": 0,
+        "nativeCharts": 0,
+        "nativeDoughnutCharts": 0,
+        "nativeRingCharts": 0,
+        "nativeRingSegments": 0,
+        "nativeGradientFills": 0,
         "editableTextBodies": 0,
         "semanticTextBlocks": 0,
         "mergedMultilineBlocks": 0,
@@ -431,6 +732,13 @@ def build(plan: dict[str, Any], out: Path, plan_dir: Path) -> dict[str, Any]:
                 add_picture(slide, element, counts, plan_dir)
             elif kind == "table":
                 add_table(slide, element, counts)
+            elif kind in {"doughnut_chart", "doughnut", "chart"}:
+                chart_type = str(element.get("chart_type", "doughnut")).lower()
+                if kind == "chart" and chart_type not in {"doughnut", "donut"}:
+                    raise ValueError(f"Unsupported chart type: {chart_type}")
+                add_doughnut_chart(slide, element, counts)
+            elif kind in {"ring_chart", "ring", "doughnut_ring"}:
+                add_ring_chart(slide, element, counts)
             else:
                 raise ValueError(f"Unsupported element type: {kind}")
 

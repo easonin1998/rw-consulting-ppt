@@ -1,0 +1,480 @@
+{
+  "records": [
+    {
+      "ocr_id": "ocr_001",
+      "text": "福田区新型电网现状情况",
+      "decision": "accepted",
+      "final_text": "福田区新型电网现状情况",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_002",
+      "text": "新型电网布局均衡，供电质量安全可靠",
+      "decision": "accepted",
+      "final_text": "新型电网布局均衡，供电质量安全可靠",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_003",
+      "text": "项目建设情况",
+      "decision": "accepted",
+      "final_text": "项目建设情况",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_004",
+      "text": "捷",
+      "decision": "omit",
+      "final_text": "捷",
+      "reason": "Decorative icon/OCR fragment"
+    },
+    {
+      "ocr_id": "ocr_005",
+      "text": "变电站",
+      "decision": "accepted",
+      "final_text": "变电站",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_006",
+      "text": "10千伏线路",
+      "decision": "accepted",
+      "final_text": "10千伏线路",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_007",
+      "text": "绿色电力",
+      "decision": "accepted",
+      "final_text": "绿色电力",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_008",
+      "text": "26",
+      "decision": "accepted",
+      "final_text": "26",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_009",
+      "text": "198",
+      "decision": "accepted",
+      "final_text": "198",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_010",
+      "text": "个，总投资",
+      "decision": "accepted",
+      "final_text": "个，总投资",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_011",
+      "text": "35",
+      "decision": "corrected",
+      "final_text": "35座",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_012",
+      "text": "88座",
+      "decision": "accepted",
+      "final_text": "88座",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_013",
+      "text": "辖区新型电网项目共",
+      "decision": "accepted",
+      "final_text": "辖区新型电网项目共",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_014",
+      "text": "亿元",
+      "decision": "accepted",
+      "final_text": "亿元",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_015",
+      "text": "1007条",
+      "decision": "accepted",
+      "final_text": "1007条",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_016",
+      "text": "座",
+      "decision": "omit",
+      "final_text": "座",
+      "reason": "Decorative icon/OCR fragment"
+    },
+    {
+      "ocr_id": "ocr_017",
+      "text": "电缆化率",
+      "decision": "accepted",
+      "final_text": "电缆化率",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_018",
+      "text": "220千伏7座|110千伏28座",
+      "decision": "accepted",
+      "final_text": "220千伏7座|110千伏28座",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_019",
+      "text": "装机37.1兆瓦",
+      "decision": "accepted",
+      "final_text": "装机37.1兆瓦",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_020",
+      "text": "总长3539公里",
+      "decision": "accepted",
+      "final_text": "总长3539公里",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_021",
+      "text": "100%",
+      "decision": "accepted",
+      "final_text": "100%",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_022",
+      "text": "绿电消纳35.4亿千瓦时",
+      "decision": "accepted",
+      "final_text": "绿电消纳35.4亿千瓦时",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_023",
+      "text": "28",
+      "decision": "keep_in_background",
+      "final_text": "28",
+      "reason": "Small colored label retained in the local source crop to avoid an inpaint patch."
+    },
+    {
+      "ocr_id": "ocr_024",
+      "text": "在建项目",
+      "decision": "accepted",
+      "final_text": "在建项目",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_025",
+      "text": "占全市8.3%",
+      "decision": "accepted",
+      "final_text": "占全市8.3%",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_026",
+      "text": "15个丨总投资 91亿元",
+      "decision": "accepted",
+      "final_text": "15个丨总投资 91亿元",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_027",
+      "text": "充电设施",
+      "decision": "accepted",
+      "final_text": "充电设施",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_028",
+      "text": "供电可靠性",
+      "decision": "accepted",
+      "final_text": "供电可靠性",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_029",
+      "text": "项目总数",
+      "decision": "accepted",
+      "final_text": "项目总数",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_030",
+      "text": "虚拟电厂",
+      "decision": "accepted",
+      "final_text": "虚拟电厂",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_031",
+      "text": "26个",
+      "decision": "accepted",
+      "final_text": "26个",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_032",
+      "text": "如智慧电网建设工程等",
+      "decision": "accepted",
+      "final_text": "如智慧电网建设工程等",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_033",
+      "text": "1365座",
+      "decision": "accepted",
+      "final_text": "1365座",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_034",
+      "text": "37户重要保供电用户",
+      "decision": "accepted",
+      "final_text": "37户重要保供电用户",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_035",
+      "text": "1023",
+      "decision": "accepted",
+      "final_text": "1023",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_036",
+      "text": "个聚合资源",
+      "decision": "accepted",
+      "final_text": "个聚合资源",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_037",
+      "text": "充电桩6.5万个",
+      "decision": "accepted",
+      "final_text": "充电桩6.5万个",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_038",
+      "text": "占深圳18%|全市最多",
+      "decision": "accepted",
+      "final_text": "占深圳18%|全市最多",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_039",
+      "text": "总投资",
+      "decision": "accepted",
+      "final_text": "总投资",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_040",
+      "text": "可调功率13.5万千瓦",
+      "decision": "accepted",
+      "final_text": "可调功率13.5万千瓦",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_041",
+      "text": "超充站135座",
+      "decision": "accepted",
+      "final_text": "超充站135座",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_042",
+      "text": "198亿元",
+      "decision": "accepted",
+      "final_text": "198亿元",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_043",
+      "text": "平均停电时间",
+      "decision": "accepted",
+      "final_text": "平均停电时间",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_044",
+      "text": "供电可靠率",
+      "decision": "accepted",
+      "final_text": "供电可靠率",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_045",
+      "text": "储备项目",
+      "decision": "accepted",
+      "final_text": "储备项目",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_046",
+      "text": "占全市",
+      "decision": "accepted",
+      "final_text": "占全市",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_047",
+      "text": "超充站占全市",
+      "decision": "accepted",
+      "final_text": "超充站占全市",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_048",
+      "text": "<2.5",
+      "decision": "accepted",
+      "final_text": "<2.5",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_049",
+      "text": "占全市11%",
+      "decision": "accepted",
+      "final_text": "占全市11%",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_050",
+      "text": "13%",
+      "decision": "accepted",
+      "final_text": "13%",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_051",
+      "text": "12%",
+      "decision": "accepted",
+      "final_text": "12%",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_052",
+      "text": "%666'66<",
+      "decision": "corrected",
+      "final_text": ">99.999%",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_053",
+      "text": "11个丨总投资107亿元",
+      "decision": "accepted",
+      "final_text": "11个丨总投资107亿元",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_054",
+      "text": "分钟/户",
+      "decision": "accepted",
+      "final_text": "分钟/户",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_055",
+      "text": "密度全市第一",
+      "decision": "accepted",
+      "final_text": "密度全市第一",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_056",
+      "text": "客户满意度全市第一",
+      "decision": "accepted",
+      "final_text": "客户满意度全市第一",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_057",
+      "text": "如粤东送深第三通道等",
+      "decision": "accepted",
+      "final_text": "如粤东送深第三通道等",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_058",
+      "text": "新型电力",
+      "decision": "accepted",
+      "final_text": "新型电力",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_059",
+      "text": "鑫",
+      "decision": "omit",
+      "final_text": "鑫",
+      "reason": "Decorative icon/OCR fragment"
+    },
+    {
+      "ocr_id": "ocr_060",
+      "text": "主干电网",
+      "decision": "accepted",
+      "final_text": "主干电网",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_061",
+      "text": "配电网",
+      "decision": "accepted",
+      "final_text": "配电网",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_062",
+      "text": "智能微电网",
+      "decision": "accepted",
+      "final_text": "智能微电网",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_063",
+      "text": "系统架构",
+      "decision": "accepted",
+      "final_text": "系统架构",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_064",
+      "text": "图可",
+      "decision": "omit",
+      "final_text": "图可",
+      "reason": "Decorative icon/OCR fragment"
+    },
+    {
+      "ocr_id": "ocr_065",
+      "text": "强力支撑",
+      "decision": "accepted",
+      "final_text": "强力支撑",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_066",
+      "text": "高效联通",
+      "decision": "accepted",
+      "final_text": "高效联通",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_067",
+      "text": "有效补充",
+      "decision": "accepted",
+      "final_text": "有效补充",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_068",
+      "text": "总体上，福田区已基本形成“主干输电强支撑、配电联通高效率、智能微电网有效补充”的新型电力体系，",
+      "decision": "accepted",
+      "final_text": "总体上，福田区已基本形成“主干输电强支撑、配电联通高效率、智能微电网有效补充”的新型电力体系，",
+      "reason": "Human-reviewed OCR text"
+    }
+  ]
+}

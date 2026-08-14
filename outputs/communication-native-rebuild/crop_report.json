@@ -1,0 +1,119 @@
+{
+  "tool": "extract_source_crops.py",
+  "manifest": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source-crops.json",
+  "source_image": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source.png",
+  "source_size_px": [
+    1672,
+    941
+  ],
+  "out_dir": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\crops",
+  "outputs": [
+    {
+      "id": "smart-pole",
+      "plan_element_id": "smart-pole-art",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\crops\\smart-pole.png",
+      "requested_bbox_px": [
+        842,
+        212,
+        920,
+        452
+      ],
+      "source_crop_px": [
+        842,
+        212,
+        920,
+        452
+      ],
+      "width": 78,
+      "height": 240,
+      "alpha_mode": "plain",
+      "alpha_inset_px": null,
+      "source_kind": "detailed_illustration",
+      "reason": "Fine smart-pole, camera and antenna linework is not reliable to redraw from this raster source.",
+      "placement_hint": "Left main panel, card 3, original placement about 0.43 x 1.32 in.",
+      "target_width_emu": 393192,
+      "target_height_emu": 1207008,
+      "target_width_in": null,
+      "target_height_in": null,
+      "warnings": [],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_px": 0,
+      "opaque_px": 18720,
+      "nontransparent_px": 18720,
+      "edge_nontransparent_fraction": 1.0
+    },
+    {
+      "id": "header-5g-decoration",
+      "plan_element_id": null,
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\crops\\header-5g-decoration.png",
+      "requested_bbox_px": [
+        1278,
+        0,
+        1672,
+        132
+      ],
+      "source_crop_px": [
+        1278,
+        0,
+        1672,
+        132
+      ],
+      "width": 394,
+      "height": 132,
+      "alpha_mode": "plain",
+      "alpha_inset_px": null,
+      "source_kind": "decorative_artwork",
+      "reason": "AI-generated 5G globe, radio tower and light trails are source-specific decorative artwork.",
+      "placement_hint": "Top-right header decoration, original placement about 3.15 x 1.05 in.",
+      "target_width_emu": 2880360,
+      "target_height_emu": 960120,
+      "target_width_in": null,
+      "target_height_in": null,
+      "warnings": [],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_px": 0,
+      "opaque_px": 52008,
+      "nontransparent_px": 52008,
+      "edge_nontransparent_fraction": 1.0
+    },
+    {
+      "id": "bottom-network-decoration",
+      "plan_element_id": null,
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\crops\\bottom-network-decoration.png",
+      "requested_bbox_px": [
+        0,
+        799,
+        1672,
+        941
+      ],
+      "source_crop_px": [
+        0,
+        799,
+        1672,
+        941
+      ],
+      "width": 1672,
+      "height": 142,
+      "alpha_mode": "plain",
+      "alpha_inset_px": null,
+      "source_kind": "decorative_artwork",
+      "reason": "The lower network-city light trails are decorative source artwork, not semantic slide structure.",
+      "placement_hint": "Bottom conclusion strip backdrop, original placement about 13.33 x 1.13 in.",
+      "target_width_emu": 12191695,
+      "target_height_emu": 1033272,
+      "target_width_in": null,
+      "target_height_in": null,
+      "warnings": [],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_px": 0,
+      "opaque_px": 237424,
+      "nontransparent_px": 237424,
+      "edge_nontransparent_fraction": 1.0
+    }
+  ],
+  "warnings": [],
+  "debug_sheet": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\crop_debug_sheet.png"
+}

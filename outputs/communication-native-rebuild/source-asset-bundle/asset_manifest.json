@@ -1,0 +1,82 @@
+{
+  "tool": "package_source_asset_bundle.py",
+  "bundle_type": "non_native_source_artwork",
+  "crop_report": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\crop_report.json",
+  "source_reference": "source_reference/source.png",
+  "asset_count": 3,
+  "assets": [
+    {
+      "id": "smart-pole",
+      "file": "smart-pole.png",
+      "relative_file": "assets/smart-pole.png",
+      "pixel_size": [
+        78,
+        240
+      ],
+      "source_crop_px": [
+        842,
+        212,
+        920,
+        452
+      ],
+      "placement_hint": "Left main panel, card 3, original placement about 0.43 x 1.32 in.",
+      "target_size_in": [
+        0.43,
+        1.32
+      ],
+      "effective_ppi_at_target_size": 181.4,
+      "source_kind": "detailed_illustration",
+      "reason": "Fine smart-pole, camera and antenna linework is not reliable to redraw from this raster source.",
+      "warnings": []
+    },
+    {
+      "id": "header-5g-decoration",
+      "file": "header-5g-decoration.png",
+      "relative_file": "assets/header-5g-decoration.png",
+      "pixel_size": [
+        394,
+        132
+      ],
+      "source_crop_px": [
+        1278,
+        0,
+        1672,
+        132
+      ],
+      "placement_hint": "Top-right header decoration, original placement about 3.15 x 1.05 in.",
+      "target_size_in": [
+        3.15,
+        1.05
+      ],
+      "effective_ppi_at_target_size": 125.1,
+      "source_kind": "decorative_artwork",
+      "reason": "AI-generated 5G globe, radio tower and light trails are source-specific decorative artwork.",
+      "warnings": []
+    },
+    {
+      "id": "bottom-network-decoration",
+      "file": "bottom-network-decoration.png",
+      "relative_file": "assets/bottom-network-decoration.png",
+      "pixel_size": [
+        1672,
+        142
+      ],
+      "source_crop_px": [
+        0,
+        799,
+        1672,
+        941
+      ],
+      "placement_hint": "Bottom conclusion strip backdrop, original placement about 13.33 x 1.13 in.",
+      "target_size_in": [
+        13.333,
+        1.13
+      ],
+      "effective_ppi_at_target_size": 125.4,
+      "source_kind": "decorative_artwork",
+      "reason": "The lower network-city light trails are decorative source artwork, not semantic slide structure.",
+      "warnings": []
+    }
+  ],
+  "usage": "Place these assets manually when source-specific decorative illustrations are preferred over native reconstruction."
+}

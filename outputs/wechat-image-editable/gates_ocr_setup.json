@@ -1,0 +1,35 @@
+{
+  "schema_version": "ppt-to-editable-gates-v3",
+  "conversion_mode_gate": {
+    "user_choice": "single-page-token-saving",
+    "user_response_quote": "请使用 ppt-to-editable，把这个图片转成更可编辑的 PowerPoint"
+  },
+  "python_runtime_gate": {
+    "probe_python_status": "passed",
+    "setup_required": false,
+    "auto_passed_existing_runtime": true,
+    "explained_to_user": false,
+    "user_confirmed_dependency_install": false,
+    "user_accepted_diagnostic_only_run": false,
+    "user_response_quote": ""
+  },
+  "ocr_runtime_gate": {
+    "probe_ocr_runtime_status": "failed",
+    "setup_required": true,
+    "auto_passed_existing_runtime": false,
+    "explained_to_user": true,
+    "user_confirmed_setup": true,
+    "user_accepted_limited_run": false,
+    "user_response_quote": "再仔细阅读原项目文件，必须按原skill的要求来安装OCR依赖，避免你重新写代码重复造轮子"
+  },
+  "scope_and_worker_gate": {
+    "user_choice": "sample",
+    "slides": [1],
+    "worker_mode": "app-native",
+    "worker_execution_approved": true,
+    "external_codex_worker_approved": false,
+    "token_cost_acknowledged": true,
+    "content_sharing_acknowledged": false,
+    "user_response_quote": "single image conversion"
+  }
+}

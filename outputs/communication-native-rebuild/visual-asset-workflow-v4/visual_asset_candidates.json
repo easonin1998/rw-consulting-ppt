@@ -1,0 +1,1793 @@
+{
+  "status": "generated",
+  "plan": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source_reconstruction_plan.ring-native.json",
+  "summary": {
+    "candidate_count": 80,
+    "high_confidence_candidates": 22,
+    "glyph_placeholders": 21,
+    "source_pictures": 1
+  },
+  "candidates": [
+    {
+      "slide_id": "communication-network",
+      "element_id": "skyline-0",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        0.28,
+        0.51,
+        0.09,
+        0.24
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "skyline-1",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        0.44000000000000006,
+        0.35,
+        0.09,
+        0.4
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "skyline-2",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        0.6000000000000001,
+        0.20999999999999996,
+        0.09,
+        0.54
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "skyline-3",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        0.76,
+        0.44,
+        0.09,
+        0.31
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "skyline-4",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        0.92,
+        0.3,
+        0.09,
+        0.45
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "circuit-0",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        12.35,
+        0.48,
+        0.07,
+        0.28
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "circuit-1",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        12.5,
+        0.33,
+        0.07,
+        0.43
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "circuit-2",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        12.65,
+        0.42,
+        0.07,
+        0.34
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "circuit-3",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        12.799999999999999,
+        0.19999999999999996,
+        0.07,
+        0.56
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "left-header-icon-circle",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        0.37,
+        1.12,
+        0.32,
+        0.32
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "left-header-icon-symbol",
+      "element_type": "text",
+      "text": "~",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        0.37,
+        1.1300000000000001,
+        0.32,
+        0.26
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "right-header-icon-circle",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        7.77,
+        1.12,
+        0.32,
+        0.32
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "right-header-icon-symbol",
+      "element_type": "text",
+      "text": "#",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        7.77,
+        1.1300000000000001,
+        0.32,
+        0.26
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "chart-left-0",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        0.52,
+        3.04,
+        0.105,
+        0.15
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "chart-left-1",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        0.68,
+        2.9699999999999998,
+        0.105,
+        0.22
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "chart-left-2",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        0.8400000000000001,
+        2.9,
+        0.105,
+        0.29
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "chart-left-3",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        1.0,
+        2.83,
+        0.105,
+        0.36
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "chart-left-4",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        1.1600000000000001,
+        2.75,
+        0.105,
+        0.44
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "chart-left-5",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        1.32,
+        2.6799999999999997,
+        0.105,
+        0.51
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "chart-right-0",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        1.84,
+        3.06,
+        0.1,
+        0.13
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "chart-right-1",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        1.99,
+        2.9899999999999998,
+        0.1,
+        0.2
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "chart-right-2",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        2.14,
+        2.9,
+        0.1,
+        0.29
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "chart-right-3",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        2.29,
+        2.83,
+        0.1,
+        0.36
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "chart-right-4",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        2.44,
+        2.75,
+        0.1,
+        0.44
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "card-1-pill-text",
+      "element_type": "text",
+      "text": "★  密度全市第一",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        0.53,
+        3.26,
+        1.98,
+        0.24
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "card-2-award",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        3.34,
+        2.83,
+        1.55,
+        0.56
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "card-2-award-text",
+      "element_type": "text",
+      "text": "中国信通院实测：\n5G密度最大、覆盖最高、\n体验最优",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        3.44,
+        2.86,
+        1.36,
+        0.5
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "card-2-left-laurel",
+      "element_type": "text",
+      "text": "<",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        3.05,
+        2.86,
+        0.22,
+        0.48
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "card-2-right-laurel",
+      "element_type": "text",
+      "text": ">",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        4.95,
+        2.86,
+        0.22,
+        0.48
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "smart-pole-art",
+      "element_type": "picture",
+      "text": null,
+      "source_kind": "source_icon_crop",
+      "bbox_in": [
+        6.87,
+        1.73,
+        0.43,
+        1.32
+      ],
+      "confidence": "high",
+      "reasons": [
+        "source_or_unclassified_picture",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "app-0-symbol",
+      "element_type": "text",
+      "text": "+",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        0.43,
+        4.27,
+        0.46,
+        0.2986111111111111
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "app-1-symbol",
+      "element_type": "text",
+      "text": "*",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        0.98,
+        4.27,
+        0.46,
+        0.2986111111111111
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "app-2-symbol",
+      "element_type": "text",
+      "text": "o",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        1.53,
+        4.27,
+        0.46,
+        0.2986111111111111
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "app-3-symbol",
+      "element_type": "text",
+      "text": "#",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        2.08,
+        4.27,
+        0.46,
+        0.2986111111111111
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "medal-0",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        3.13,
+        4.27,
+        0.7,
+        0.7
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "medal-0-inner",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        3.19,
+        4.33,
+        0.58,
+        0.58
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "medal-0-name",
+      "element_type": "text",
+      "text": "绽放杯",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        3.21,
+        4.42,
+        0.54,
+        0.16
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "medal-0-award",
+      "element_type": "text",
+      "text": "全国一等奖",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        3.21,
+        4.59,
+        0.54,
+        0.18
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "medal-0-ribbon",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        3.4,
+        4.96,
+        0.16,
+        0.28
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "medal-1",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        4.21,
+        4.27,
+        0.7,
+        0.7
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "medal-1-inner",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        4.27,
+        4.33,
+        0.58,
+        0.58
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "medal-1-name",
+      "element_type": "text",
+      "text": "光华杯",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        4.29,
+        4.42,
+        0.54,
+        0.16
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "medal-1-award",
+      "element_type": "text",
+      "text": "全国一等奖",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        4.29,
+        4.59,
+        0.54,
+        0.18
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "medal-1-ribbon",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        4.48,
+        4.96,
+        0.16,
+        0.28
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "fiber-0",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        5.48,
+        4.82,
+        0.36,
+        0.44
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "fiber-0-symbol",
+      "element_type": "text",
+      "text": "#",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        5.48,
+        4.85,
+        0.36,
+        0.2
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "fiber-0-label",
+      "element_type": "text",
+      "text": "学校",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        5.48,
+        5.06,
+        0.36,
+        0.13
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "fiber-1",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        5.91,
+        4.82,
+        0.36,
+        0.44
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "fiber-1-symbol",
+      "element_type": "text",
+      "text": "#",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        5.91,
+        4.85,
+        0.36,
+        0.2
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "fiber-1-label",
+      "element_type": "text",
+      "text": "三甲医院",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        5.91,
+        5.06,
+        0.36,
+        0.13
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "fiber-2",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        6.340000000000001,
+        4.82,
+        0.36,
+        0.44
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "fiber-2-symbol",
+      "element_type": "text",
+      "text": "#",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        6.340000000000001,
+        4.85,
+        0.36,
+        0.2
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "fiber-2-label",
+      "element_type": "text",
+      "text": "高端楼宇",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        6.340000000000001,
+        5.06,
+        0.36,
+        0.13
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "fiber-3",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        6.7700000000000005,
+        4.82,
+        0.36,
+        0.44
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "fiber-3-symbol",
+      "element_type": "text",
+      "text": "#",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        6.7700000000000005,
+        4.85,
+        0.36,
+        0.2
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "fiber-3-label",
+      "element_type": "text",
+      "text": "产业社区",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        6.7700000000000005,
+        5.06,
+        0.36,
+        0.13
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "left-flow",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        0.27,
+        5.72,
+        7.08,
+        0.42
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "flow-0-circle",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        0.52,
+        5.77,
+        0.32,
+        0.32
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "flow-0-symbol",
+      "element_type": "text",
+      "text": "*",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        0.52,
+        5.779999999999999,
+        0.32,
+        0.26
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "flow-0-label",
+      "element_type": "text",
+      "text": "5G全域覆盖",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        0.87,
+        5.78,
+        1.16,
+        0.22
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "flow-arrow-0",
+      "element_type": "line",
+      "text": null,
+      "source_kind": "native_line",
+      "bbox_in": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "flow-1-circle",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        2.19,
+        5.77,
+        0.32,
+        0.32
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "flow-1-symbol",
+      "element_type": "text",
+      "text": "*",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        2.19,
+        5.779999999999999,
+        0.32,
+        0.26
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "flow-1-label",
+      "element_type": "text",
+      "text": "智慧场景丰富",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        2.54,
+        5.78,
+        1.16,
+        0.22
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "flow-arrow-1",
+      "element_type": "line",
+      "text": null,
+      "source_kind": "native_line",
+      "bbox_in": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "flow-2-circle",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        3.86,
+        5.77,
+        0.32,
+        0.32
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "flow-2-symbol",
+      "element_type": "text",
+      "text": "~",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        3.86,
+        5.779999999999999,
+        0.32,
+        0.26
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "flow-2-label",
+      "element_type": "text",
+      "text": "万兆光网升级",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        4.21,
+        5.78,
+        1.16,
+        0.22
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "flow-arrow-2",
+      "element_type": "line",
+      "text": null,
+      "source_kind": "native_line",
+      "bbox_in": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "flow-3-circle",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        5.529999999999999,
+        5.77,
+        0.32,
+        0.32
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "flow-3-symbol",
+      "element_type": "text",
+      "text": "*",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        5.529999999999999,
+        5.779999999999999,
+        0.32,
+        0.26
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "flow-3-label",
+      "element_type": "text",
+      "text": "6G预研布局",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        5.879999999999999,
+        5.78,
+        1.16,
+        0.22
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "ongoing-icon",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        10.76,
+        2.95,
+        0.5,
+        0.5
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "ongoing-symbol",
+      "element_type": "text",
+      "text": "~",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        10.76,
+        3.0300000000000002,
+        0.5,
+        0.2658333333333333
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "reserve-icon",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        10.76,
+        4.609999999999999,
+        0.5,
+        0.5
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "reserve-symbol",
+      "element_type": "text",
+      "text": "#",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        10.76,
+        4.6899999999999995,
+        0.5,
+        0.2658333333333333
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "bottom-tower-circle",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        0.47,
+        6.66,
+        0.32,
+        0.32
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "bottom-tower-symbol",
+      "element_type": "text",
+      "text": "~",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        0.47,
+        6.67,
+        0.32,
+        0.26
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "bottom-shield",
+      "element_type": "shape",
+      "text": null,
+      "source_kind": "native_shape",
+      "bbox_in": [
+        1.92,
+        6.57,
+        0.45,
+        0.45
+      ],
+      "confidence": "medium",
+      "reasons": [
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    },
+    {
+      "slide_id": "communication-network",
+      "element_id": "bottom-shield-symbol",
+      "element_type": "text",
+      "text": "*",
+      "source_kind": "manual_reviewed_text",
+      "bbox_in": [
+        1.92,
+        6.67,
+        0.45,
+        0.23305555555555554
+      ],
+      "confidence": "high",
+      "reasons": [
+        "glyph_placeholder_text",
+        "visual_semantic_id"
+      ],
+      "suggested_strategies": [
+        "native_geometry",
+        "generate_transparent",
+        "skip_decorative"
+      ]
+    }
+  ]
+}

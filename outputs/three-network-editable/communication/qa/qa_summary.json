@@ -1,0 +1,154 @@
+{
+  "status": "pass",
+  "plan": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\source_reconstruction_plan.json",
+  "source": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\source.png",
+  "steps": [
+    {
+      "name": "visual_strategy",
+      "command": [
+        "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Scripts\\python.exe",
+        "F:\\codex_project\\rw-consulting-ppt\\skills\\ppt-to-editable\\scripts\\check_reconstruction_visual_strategy.py",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\source_reconstruction_plan.json",
+        "--out",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\qa\\visual_strategy_report.json",
+        "--require-strategy-review"
+      ],
+      "returncode": 0,
+      "stdout": "{\"status\": \"pass\", \"regions\": 4, \"warning_count\": 0, \"warnings_by_type\": {}}",
+      "stderr": ""
+    },
+    {
+      "name": "text_fit",
+      "command": [
+        "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Scripts\\python.exe",
+        "F:\\codex_project\\rw-consulting-ppt\\skills\\ppt-to-editable\\scripts\\check_reconstruction_plan_text_fit.py",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\source_reconstruction_plan.json",
+        "--out",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\qa\\text_fit_report.json"
+      ],
+      "returncode": 0,
+      "stdout": "{\"status\": \"pass\", \"text_elements\": 58, \"warning_count\": 0, \"warnings_by_type\": {}}",
+      "stderr": ""
+    },
+    {
+      "name": "package",
+      "command": [
+        "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Scripts\\python.exe",
+        "F:\\codex_project\\rw-consulting-ppt\\skills\\ppt-to-editable\\scripts\\package_reconstruction_deck.py",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\source_reconstruction_plan.json",
+        "--out",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\futian-communication-editable.pptx",
+        "--report",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\qa\\packaging_report.json",
+        "--pptx-deps",
+        ".venv-ocr-3-0\\Lib\\site-packages"
+      ],
+      "returncode": 0,
+      "stdout": "{\"slides\": 1, \"pictures\": 8, \"fullSlidePictures\": 0, \"nativeShapes\": 0, \"nativeLines\": 0, \"nativeArrowLines\": 0, \"nativeArrowheads\": 0, \"nativeDashedLines\": 0, \"nativeTables\": 0, \"editableTextBodies\": 58, \"semanticTextBlocks\": 1, \"mergedMultilineBlocks\": 1, \"splitTextBoxesPrevented\": 1, \"unwantedSplitTextBoxes\": 0, \"manualTextBodies\": 0, \"ocrDerivedTextBodies\": 58, \"lineTraceTextBodies\": 57, \"paragraphTraceTextBodies\": 1, \"textOverflowRiskBodies\": 0, \"croppedPictures\": 0, \"effectClearedObjects\": 0, \"effectXmlNodesCleared\": 0}",
+      "stderr": ""
+    },
+    {
+      "name": "inspect_editability",
+      "command": [
+        "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Scripts\\python.exe",
+        "F:\\codex_project\\rw-consulting-ppt\\skills\\ppt-to-editable\\scripts\\inspect_pptx_editability.py",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\futian-communication-editable.pptx",
+        "--out",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\qa\\editability_report.json"
+      ],
+      "returncode": 0,
+      "stdout": "slides=1\npictures=8\nfullSlidePictures=0\neditableTextBodies=58\ntextShapes=58\nnativeShapes=0\nnativeTables=0\nnativeTableCells=0\nnativeTableTextCells=0\nnoWrapTextBodies=57\nautoWrapTextBodies=1\nnoAutofitTextBodies=58\nautofitTextBodies=0\nnativeArrowLines=0\nnativeArrowheads=0\nnativeDashedLines=0",
+      "stderr": ""
+    },
+    {
+      "name": "powerpoint_render",
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "F:\\codex_project\\rw-consulting-ppt\\skills\\ppt-to-editable\\scripts\\render_pptx_qa.ps1",
+        "-Pptx",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\futian-communication-editable.pptx",
+        "-OutDir",
+        "..\\..\\..\\outputs\\three-network-editable\\communication\\qa\\render",
+        "-Report",
+        "..\\..\\..\\outputs\\three-network-editable\\communication\\qa\\render_report.json",
+        "-Source",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\source.png"
+      ],
+      "returncode": 0,
+      "stdout": "{\"report\":\"F:\\\\codex_project\\\\rw-consulting-ppt\\\\outputs\\\\three-network-editable\\\\communication\\\\qa\\\\render_report.json\",\"status\":\"rendered\"}",
+      "stderr": ""
+    }
+  ],
+  "total_warning_count": 0,
+  "visual_strategy": {
+    "status": "pass",
+    "regions": 4,
+    "warning_count": 0,
+    "warnings_by_type": {}
+  },
+  "text_fit": {
+    "status": "pass",
+    "text_elements": 58,
+    "warning_count": 0,
+    "warnings_by_type": {}
+  },
+  "packaging": {
+    "slides": 1,
+    "pictures": 8,
+    "fullSlidePictures": 0,
+    "nativeShapes": 0,
+    "nativeLines": 0,
+    "nativeArrowLines": 0,
+    "nativeArrowheads": 0,
+    "nativeDashedLines": 0,
+    "nativeTables": 0,
+    "editableTextBodies": 58,
+    "semanticTextBlocks": 1,
+    "mergedMultilineBlocks": 1,
+    "splitTextBoxesPrevented": 1,
+    "unwantedSplitTextBoxes": 0,
+    "manualTextBodies": 0,
+    "ocrDerivedTextBodies": 58,
+    "lineTraceTextBodies": 57,
+    "paragraphTraceTextBodies": 1,
+    "textOverflowRiskBodies": 0,
+    "croppedPictures": 0,
+    "effectClearedObjects": 0,
+    "effectXmlNodesCleared": 0
+  },
+  "editability": {
+    "slides": 1,
+    "pictures": 8,
+    "fullSlidePictures": 0,
+    "editableTextBodies": 58,
+    "textShapes": 58,
+    "nativeShapes": 0,
+    "nativeTables": 0,
+    "nativeTableCells": 0,
+    "nativeTableTextCells": 0,
+    "noWrapTextBodies": 57,
+    "autoWrapTextBodies": 1,
+    "noAutofitTextBodies": 58,
+    "autofitTextBodies": 0,
+    "nativeArrowLines": 0,
+    "nativeArrowheads": 0,
+    "nativeDashedLines": 0
+  },
+  "render": {
+    "status": "rendered"
+  },
+  "artifacts": {
+    "pptx": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\futian-communication-editable.pptx",
+    "visual_strategy_report": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\qa\\visual_strategy_report.json",
+    "text_fit_report": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\qa\\text_fit_report.json",
+    "packaging_report": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\qa\\packaging_report.json",
+    "editability_report": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\qa\\editability_report.json",
+    "render_report": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\qa\\render_report.json",
+    "comparison_html": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\qa\\visual-qa-comparison.html",
+    "qa_summary_md": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\qa\\qa_summary.md"
+  }
+}

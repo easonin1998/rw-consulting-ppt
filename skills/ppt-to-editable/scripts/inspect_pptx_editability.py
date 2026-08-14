@@ -39,6 +39,11 @@ def inspect_pptx(path: Path) -> dict[str, Any]:
             "textShapes": 0,
             "nativeShapes": 0,
             "nativeTables": 0,
+            "nativeCharts": 0,
+            "nativeDoughnutCharts": 0,
+            "nativeRingCharts": 0,
+            "nativeRingSegments": 0,
+            "nativeGradientFills": 0,
             "nativeTableCells": 0,
             "nativeTableTextCells": 0,
             "noWrapTextBodies": 0,
@@ -54,6 +59,21 @@ def inspect_pptx(path: Path) -> dict[str, Any]:
             pictures = xml.count("<p:pic>")
             sp_blocks = re.findall(r"<p:sp>.*?</p:sp>", xml, flags=re.DOTALL)
             table_blocks = re.findall(r"<a:tbl>.*?</a:tbl>", xml, flags=re.DOTALL)
+            chart_frames = re.findall(r"<p:graphicFrame>.*?</p:graphicFrame>", xml, flags=re.DOTALL)
+            chart_refs = re.findall(r'<c:chart\b[^>]*r:id="([^"]+)"', xml)
+            chart_xml = ""
+            for rel_id in chart_refs:
+                rels_path = f"ppt/slides/_rels/slide{idx}.xml.rels"
+                if rels_path not in z.namelist():
+                    continue
+                rels = z.read(rels_path).decode("utf-8", errors="ignore")
+                target = re.search(rf'Id="{re.escape(rel_id)}"[^>]*Target="\.\./charts/([^\"]+)"', rels)
+                if target:
+                    chart_path = f"ppt/charts/{target.group(1)}"
+                    if chart_path in z.namelist():
+                        chart_xml += z.read(chart_path).decode("utf-8", errors="ignore")
+            doughnut_charts = chart_xml.count("<c:doughnutChart")
+            gradient_fills = xml.count("<a:gradFill") + chart_xml.count("<a:gradFill")
             table_cell_blocks = re.findall(r"<a:tc>.*?</a:tc>", xml, flags=re.DOTALL)
             text_body_blocks = re.findall(r"<p:txBody>.*?</p:txBody>", xml, flags=re.DOTALL)
             text_bodies = sum(1 for block in text_body_blocks if re.search(r"<a:t>.+?</a:t>", block, flags=re.DOTALL))
@@ -76,6 +96,7 @@ def inspect_pptx(path: Path) -> dict[str, Any]:
                 1 for block in pic_blocks if f'<a:ext cx="{FULL_W}" cy="{FULL_H}"/>' in block
             )
             native_shapes = max(0, text_shapes - text_bodies)
+            ring_segments = len(re.findall(r'name="[^\"]*-segment-\d+"', xml))
             slide_report = {
                 "slide": idx,
                 "pictures": pictures,
@@ -84,6 +105,11 @@ def inspect_pptx(path: Path) -> dict[str, Any]:
                 "textShapes": text_shapes,
                 "nativeShapes": native_shapes,
                 "nativeTables": native_tables,
+                "nativeCharts": len(chart_frames),
+                "nativeDoughnutCharts": doughnut_charts,
+                "nativeRingCharts": 1 if ring_segments >= 2 else 0,
+                "nativeRingSegments": ring_segments,
+                "nativeGradientFills": gradient_fills,
                 "nativeTableCells": len(table_cell_blocks),
                 "nativeTableTextCells": table_text_cells,
                 "noWrapTextBodies": no_wrap,

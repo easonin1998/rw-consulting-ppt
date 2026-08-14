@@ -1,0 +1,473 @@
+{
+  "records": [
+    {
+      "ocr_id": "ocr_001",
+      "text": "福田区水网现状情况",
+      "decision": "accepted",
+      "final_text": "福田区水网现状情况",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_002",
+      "text": "水网运行平稳，供水优质充裕",
+      "decision": "accepted",
+      "final_text": "水网运行平稳，供水优质充裕",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_003",
+      "text": "项目建设情况",
+      "decision": "accepted",
+      "final_text": "项目建设情况",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_004",
+      "text": "水厂",
+      "decision": "accepted",
+      "final_text": "水厂",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_005",
+      "text": "水库",
+      "decision": "accepted",
+      "final_text": "水库",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_006",
+      "text": "给水加压泵站",
+      "decision": "accepted",
+      "final_text": "给水加压泵站",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_007",
+      "text": "103",
+      "decision": "accepted",
+      "final_text": "103",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_008",
+      "text": "械",
+      "decision": "omit",
+      "final_text": "械",
+      "reason": "Decorative icon/OCR fragment"
+    },
+    {
+      "ocr_id": "ocr_009",
+      "text": "9",
+      "decision": "accepted",
+      "final_text": "9",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_010",
+      "text": "辖区水网项目共",
+      "decision": "accepted",
+      "final_text": "辖区水网项目共",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_011",
+      "text": "个，总投资",
+      "decision": "accepted",
+      "final_text": "个，总投资",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_012",
+      "text": "亿元",
+      "decision": "accepted",
+      "final_text": "亿元",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_013",
+      "text": "2",
+      "decision": "corrected",
+      "final_text": "2座",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_014",
+      "text": "5",
+      "decision": "corrected",
+      "final_text": "5座",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_015",
+      "text": "座",
+      "decision": "omit",
+      "final_text": "座",
+      "reason": "Decorative icon/OCR fragment"
+    },
+    {
+      "ocr_id": "ocr_016",
+      "text": "座",
+      "decision": "omit",
+      "final_text": "座",
+      "reason": "Decorative icon/OCR fragment"
+    },
+    {
+      "ocr_id": "ocr_017",
+      "text": "梅林水厂丨笔架山水厂",
+      "decision": "accepted",
+      "final_text": "梅林水厂丨笔架山水厂",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_018",
+      "text": "梅林|香蜜湖|禾镰坑|莲塘尾",
+      "decision": "corrected",
+      "final_text": "梅林丨香蜜湖丨禾镰坑丨莲塘尾",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_019",
+      "text": "已运行3座|在建2座",
+      "decision": "accepted",
+      "final_text": "已运行3座|在建2座",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_020",
+      "text": "设计日供水规模",
+      "decision": "accepted",
+      "final_text": "设计日供水规模",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_021",
+      "text": "总库容",
+      "decision": "accepted",
+      "final_text": "总库容",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_022",
+      "text": "梅林、梅龙、莲塘尾已运行",
+      "decision": "accepted",
+      "final_text": "梅林、梅龙、莲塘尾已运行",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_023",
+      "text": "在建项目",
+      "decision": "accepted",
+      "final_text": "在建项目",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_024",
+      "text": "112万立方米",
+      "decision": "accepted",
+      "final_text": "112万立方米",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_025",
+      "text": "1437万立方米",
+      "decision": "accepted",
+      "final_text": "1437万立方米",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_026",
+      "text": "库容率",
+      "decision": "accepted",
+      "final_text": "库容率",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_027",
+      "text": "梅林坳、安托山在建",
+      "decision": "accepted",
+      "final_text": "梅林坳、安托山在建",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_028",
+      "text": "78%",
+      "decision": "accepted",
+      "final_text": "78%",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_029",
+      "text": "6个丨总投资 65亿元",
+      "decision": "accepted",
+      "final_text": "6个丨总投资 65亿元",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_030",
+      "text": "全市第3",
+      "decision": "keep_in_background",
+      "final_text": "全市第3",
+      "reason": "Small colored label retained in the local source crop to avoid an inpaint patch."
+    },
+    {
+      "ocr_id": "ocr_031",
+      "text": "深度处理改造",
+      "decision": "accepted",
+      "final_text": "深度处理改造",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_032",
+      "text": "3",
+      "decision": "accepted",
+      "final_text": "3",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_033",
+      "text": "2",
+      "decision": "accepted",
+      "final_text": "2",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_034",
+      "text": "项目总数",
+      "decision": "accepted",
+      "final_text": "项目总数",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_035",
+      "text": "已完成",
+      "decision": "accepted",
+      "final_text": "已完成",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_036",
+      "text": "9个",
+      "decision": "accepted",
+      "final_text": "9个",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_037",
+      "text": "如福田水质净化厂二期等",
+      "decision": "accepted",
+      "final_text": "如福田水质净化厂二期等",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_038",
+      "text": "污水泵站",
+      "decision": "accepted",
+      "final_text": "污水泵站",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_039",
+      "text": "水质净化厂",
+      "decision": "accepted",
+      "final_text": "水质净化厂",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_040",
+      "text": "水网格局",
+      "decision": "accepted",
+      "final_text": "水网格局",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_041",
+      "text": "国",
+      "decision": "omit",
+      "final_text": "国",
+      "reason": "Decorative icon/OCR fragment"
+    },
+    {
+      "ocr_id": "ocr_042",
+      "text": "18座",
+      "decision": "accepted",
+      "final_text": "18座",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_043",
+      "text": "总投资",
+      "decision": "accepted",
+      "final_text": "总投资",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_044",
+      "text": "2",
+      "decision": "corrected",
+      "final_text": "2座",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_045",
+      "text": "103亿元",
+      "decision": "accepted",
+      "final_text": "103亿元",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_046",
+      "text": "座",
+      "decision": "omit",
+      "final_text": "座",
+      "reason": "Decorative icon/OCR fragment"
+    },
+    {
+      "ocr_id": "ocr_047",
+      "text": "储备项目",
+      "decision": "accepted",
+      "final_text": "储备项目",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_048",
+      "text": "械",
+      "decision": "omit",
+      "final_text": "械",
+      "reason": "Decorative icon/OCR fragment"
+    },
+    {
+      "ocr_id": "ocr_049",
+      "text": "省",
+      "decision": "omit",
+      "final_text": "省",
+      "reason": "Decorative icon/OCR fragment"
+    },
+    {
+      "ocr_id": "ocr_050",
+      "text": "提升能力",
+      "decision": "accepted",
+      "final_text": "提升能力",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_051",
+      "text": "福田丨滨河",
+      "decision": "accepted",
+      "final_text": "福田丨滨河",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_052",
+      "text": "3个 1 总投资 ",
+      "decision": "corrected",
+      "final_text": "3个丨总投资",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_053",
+      "text": "38亿元",
+      "decision": "accepted",
+      "final_text": "38亿元",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_054",
+      "text": "110万立方米/日",
+      "decision": "accepted",
+      "final_text": "110万立方米/日",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_055",
+      "text": "水厂",
+      "decision": "accepted",
+      "final_text": "水厂",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_056",
+      "text": "水库",
+      "decision": "accepted",
+      "final_text": "水库",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_057",
+      "text": "泵站",
+      "decision": "accepted",
+      "final_text": "泵站",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_058",
+      "text": "扩建改造推进中",
+      "decision": "keep_in_background",
+      "final_text": "扩建改造推进中",
+      "reason": "Small colored label retained in the local source crop to avoid an inpaint patch."
+    },
+    {
+      "ocr_id": "ocr_059",
+      "text": "出水达到",
+      "decision": "accepted",
+      "final_text": "出水达到",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_060",
+      "text": "深度处理",
+      "decision": "accepted",
+      "final_text": "深度处理",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_061",
+      "text": "应急调蓄",
+      "decision": "accepted",
+      "final_text": "应急调蓄",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_062",
+      "text": "加压净化",
+      "decision": "accepted",
+      "final_text": "加压净化",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_063",
+      "text": "如深圳河流域EOD等",
+      "decision": "accepted",
+      "final_text": "如深圳河流域EOD等",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_064",
+      "text": "一级A标准",
+      "decision": "accepted",
+      "final_text": "一级A标准",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_065",
+      "text": "一体化格局基本形成",
+      "decision": "accepted",
+      "final_text": "一体化格局基本形成",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_066",
+      "text": "总体上，福田区已基本形成覆盖供水、调蓄、加压、净化、污水提升等环节的",
+      "decision": "accepted",
+      "final_text": "总体上，福田区已基本形成覆盖供水、调蓄、加压、净化、污水提升等环节的",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_067",
+      "text": "一体化水网体系，水网运行平稳，供水优质充裕，项目建设持续推进。",
+      "decision": "accepted",
+      "final_text": "一体化水网体系，水网运行平稳，供水优质充裕，项目建设持续推进。",
+      "reason": "Human-reviewed OCR text"
+    }
+  ]
+}

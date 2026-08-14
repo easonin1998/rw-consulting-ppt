@@ -1,0 +1,74 @@
+{
+  "tool": "extract_source_crops.py",
+  "manifest": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\source-crops.json",
+  "source_image": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\source.png",
+  "source_size_px": [
+    1672,
+    941
+  ],
+  "out_dir": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\crops",
+  "outputs": [
+    {
+      "id": "top-left-cityline",
+      "plan_element_id": "top-left-cityline-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\crops\\top-left-cityline.png",
+      "requested_bbox_px": [
+        0,
+        0,
+        420,
+        130
+      ],
+      "source_crop_px": [
+        0,
+        0,
+        420,
+        130
+      ],
+      "width": 420,
+      "height": 130,
+      "alpha_mode": "plain",
+      "alpha_inset_px": null,
+      "source_kind": null,
+      "reason": "Source-specific skyline and bridge artwork preserved as a bounded decorative crop.",
+      "warnings": [],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_px": 0,
+      "opaque_px": 54600,
+      "nontransparent_px": 54600,
+      "edge_nontransparent_fraction": 1.0
+    },
+    {
+      "id": "top-right-ai-chip",
+      "plan_element_id": "top-right-ai-chip-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\crops\\top-right-ai-chip.png",
+      "requested_bbox_px": [
+        1270,
+        0,
+        1672,
+        130
+      ],
+      "source_crop_px": [
+        1270,
+        0,
+        1672,
+        130
+      ],
+      "width": 402,
+      "height": 130,
+      "alpha_mode": "plain",
+      "alpha_inset_px": null,
+      "source_kind": null,
+      "reason": "Source-specific AI chip and server artwork preserved as a bounded decorative crop.",
+      "warnings": [],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_px": 0,
+      "opaque_px": 52260,
+      "nontransparent_px": 52260,
+      "edge_nontransparent_fraction": 1.0
+    }
+  ],
+  "warnings": [],
+  "debug_sheet": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\crop_debug_sheet.png"
+}

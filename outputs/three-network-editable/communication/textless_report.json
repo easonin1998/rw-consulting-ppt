@@ -1,0 +1,600 @@
+{
+  "tool": "make_textless_crops.py",
+  "manifest": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\textless-crops.json",
+  "source_image": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\source.png",
+  "source_size_px": [
+    1672,
+    941
+  ],
+  "out_dir": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\textless",
+  "outputs": [
+    {
+      "id": "left-header-bg",
+      "plan_element_id": "left-header-bg-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\textless\\left-header-bg.png",
+      "requested_bbox_px": [
+        22,
+        133,
+        940,
+        192
+      ],
+      "source_crop_px": [
+        22,
+        133,
+        940,
+        192
+      ],
+      "width": 918,
+      "height": 59,
+      "strategy": "horizontal-inpaint",
+      "source_kind": "source_textless_crop",
+      "reason": null,
+      "mask_count": 1,
+      "manual_mask_count": 0,
+      "ocr_mask_count": 1,
+      "ocr_mask_ids": [
+        "ocr_003"
+      ],
+      "relative_text_masks_px": [
+        [
+          27,
+          11,
+          635,
+          50
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "id": "left-cards-bg",
+      "plan_element_id": "left-cards-bg-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\textless\\left-cards-bg.png",
+      "requested_bbox_px": [
+        21,
+        200,
+        940,
+        703
+      ],
+      "source_crop_px": [
+        21,
+        200,
+        940,
+        703
+      ],
+      "width": 919,
+      "height": 503,
+      "strategy": "sample-fill",
+      "source_kind": "source_textless_crop",
+      "reason": null,
+      "mask_count": 34,
+      "manual_mask_count": 0,
+      "ocr_mask_count": 34,
+      "ocr_mask_ids": [
+        "ocr_005",
+        "ocr_006",
+        "ocr_007",
+        "ocr_012",
+        "ocr_013",
+        "ocr_014",
+        "ocr_016",
+        "ocr_017",
+        "ocr_018",
+        "ocr_019",
+        "ocr_020",
+        "ocr_021",
+        "ocr_022",
+        "ocr_024",
+        "ocr_025",
+        "ocr_026",
+        "ocr_027",
+        "ocr_033",
+        "ocr_034",
+        "ocr_035",
+        "ocr_036",
+        "ocr_037",
+        "ocr_038",
+        "ocr_040",
+        "ocr_041",
+        "ocr_042",
+        "ocr_045",
+        "ocr_046",
+        "ocr_047",
+        "ocr_048",
+        "ocr_052",
+        "ocr_053",
+        "ocr_054",
+        "ocr_055"
+      ],
+      "relative_text_masks_px": [
+        [
+          59,
+          12,
+          195,
+          42
+        ],
+        [
+          388,
+          11,
+          481,
+          44
+        ],
+        [
+          694,
+          10,
+          769,
+          45
+        ],
+        [
+          56,
+          54,
+          130,
+          85
+        ],
+        [
+          207,
+          54,
+          301,
+          84
+        ],
+        [
+          370,
+          54,
+          613,
+          80
+        ],
+        [
+          675,
+          65,
+          810,
+          122
+        ],
+        [
+          25,
+          81,
+          166,
+          131
+        ],
+        [
+          192,
+          84,
+          309,
+          130
+        ],
+        [
+          434,
+          84,
+          556,
+          124
+        ],
+        [
+          436,
+          155,
+          546,
+          181
+        ],
+        [
+          672,
+          163,
+          729,
+          191
+        ],
+        [
+          778,
+          163,
+          820,
+          191
+        ],
+        [
+          433,
+          178,
+          581,
+          205
+        ],
+        [
+          661,
+          183,
+          736,
+          221
+        ],
+        [
+          433,
+          197,
+          499,
+          228
+        ],
+        [
+          758,
+          183,
+          836,
+          222
+        ],
+        [
+          60,
+          285,
+          180,
+          315
+        ],
+        [
+          388,
+          284,
+          501,
+          317
+        ],
+        [
+          691,
+          282,
+          839,
+          315
+        ],
+        [
+          691,
+          317,
+          846,
+          363
+        ],
+        [
+          381,
+          345,
+          436,
+          373
+        ],
+        [
+          520,
+          345,
+          574,
+          373
+        ],
+        [
+          367,
+          366,
+          450,
+          396
+        ],
+        [
+          674,
+          357,
+          877,
+          389
+        ],
+        [
+          508,
+          368,
+          587,
+          395
+        ],
+        [
+          23,
+          390,
+          82,
+          414
+        ],
+        [
+          96,
+          390,
+          159,
+          417
+        ],
+        [
+          172,
+          391,
+          233,
+          415
+        ],
+        [
+          250,
+          391,
+          312,
+          415
+        ],
+        [
+          658,
+          430,
+          694,
+          455
+        ],
+        [
+          715,
+          430,
+          771,
+          454
+        ],
+        [
+          781,
+          428,
+          838,
+          455
+        ],
+        [
+          845,
+          429,
+          903,
+          456
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "id": "left-process-bg",
+      "plan_element_id": "left-process-bg-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\textless\\left-process-bg.png",
+      "requested_bbox_px": [
+        22,
+        712,
+        940,
+        784
+      ],
+      "source_crop_px": [
+        22,
+        712,
+        940,
+        784
+      ],
+      "width": 918,
+      "height": 72,
+      "strategy": "horizontal-inpaint",
+      "source_kind": "source_textless_crop",
+      "reason": null,
+      "mask_count": 5,
+      "manual_mask_count": 0,
+      "ocr_mask_count": 5,
+      "ocr_mask_ids": [
+        "ocr_060",
+        "ocr_061",
+        "ocr_062",
+        "ocr_063",
+        "ocr_064"
+      ],
+      "relative_text_masks_px": [
+        [
+          74,
+          17,
+          192,
+          50
+        ],
+        [
+          298,
+          17,
+          421,
+          50
+        ],
+        [
+          527,
+          18,
+          649,
+          48
+        ],
+        [
+          715,
+          20,
+          752,
+          46
+        ],
+        [
+          764,
+          18,
+          875,
+          48
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "id": "right-header-bg",
+      "plan_element_id": "right-header-bg-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\textless\\right-header-bg.png",
+      "requested_bbox_px": [
+        956,
+        133,
+        1654,
+        192
+      ],
+      "source_crop_px": [
+        956,
+        133,
+        1654,
+        192
+      ],
+      "width": 698,
+      "height": 59,
+      "strategy": "horizontal-inpaint",
+      "source_kind": "source_textless_crop",
+      "reason": null,
+      "mask_count": 1,
+      "manual_mask_count": 0,
+      "ocr_mask_count": 1,
+      "ocr_mask_ids": [
+        "ocr_004"
+      ],
+      "relative_text_masks_px": [
+        [
+          66,
+          9,
+          250,
+          48
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "id": "right-project-bg",
+      "plan_element_id": "right-project-bg-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\textless\\right-project-bg.png",
+      "requested_bbox_px": [
+        956,
+        200,
+        1654,
+        784
+      ],
+      "source_crop_px": [
+        956,
+        200,
+        1654,
+        784
+      ],
+      "width": 698,
+      "height": 584,
+      "strategy": "sample-fill",
+      "source_kind": "source_textless_crop",
+      "reason": null,
+      "mask_count": 15,
+      "manual_mask_count": 0,
+      "ocr_mask_count": 15,
+      "ocr_mask_ids": [
+        "ocr_008",
+        "ocr_009",
+        "ocr_010",
+        "ocr_011",
+        "ocr_015",
+        "ocr_023",
+        "ocr_029",
+        "ocr_030",
+        "ocr_031",
+        "ocr_032",
+        "ocr_039",
+        "ocr_043",
+        "ocr_044",
+        "ocr_051",
+        "ocr_059"
+      ],
+      "relative_text_masks_px": [
+        [
+          332,
+          21,
+          407,
+          88
+        ],
+        [
+          536,
+          21,
+          613,
+          87
+        ],
+        [
+          394,
+          38,
+          537,
+          86
+        ],
+        [
+          602,
+          38,
+          664,
+          87
+        ],
+        [
+          61,
+          45,
+          331,
+          84
+        ],
+        [
+          471,
+          167,
+          574,
+          202
+        ],
+        [
+          471,
+          207,
+          663,
+          249
+        ],
+        [
+          123,
+          245,
+          207,
+          277
+        ],
+        [
+          473,
+          259,
+          614,
+          290
+        ],
+        [
+          120,
+          270,
+          212,
+          330
+        ],
+        [
+          131,
+          340,
+          198,
+          375
+        ],
+        [
+          107,
+          367,
+          228,
+          431
+        ],
+        [
+          468,
+          374,
+          569,
+          408
+        ],
+        [
+          467,
+          413,
+          671,
+          456
+        ],
+        [
+          468,
+          465,
+          651,
+          495
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "id": "bottom-summary-bg",
+      "plan_element_id": "bottom-summary-bg-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\textless\\bottom-summary-bg.png",
+      "requested_bbox_px": [
+        22,
+        801,
+        1654,
+        918
+      ],
+      "source_crop_px": [
+        22,
+        801,
+        1654,
+        918
+      ],
+      "width": 1632,
+      "height": 117,
+      "strategy": "horizontal-inpaint",
+      "source_kind": "source_textless_crop",
+      "reason": null,
+      "mask_count": 2,
+      "manual_mask_count": 0,
+      "ocr_mask_count": 2,
+      "ocr_mask_ids": [
+        "ocr_065",
+        "ocr_066"
+      ],
+      "relative_text_masks_px": [
+        [
+          402,
+          22,
+          1230,
+          58
+        ],
+        [
+          337,
+          66,
+          1345,
+          98
+        ]
+      ],
+      "warnings": []
+    }
+  ],
+  "warnings": [],
+  "debug_sheet": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\textless_debug_sheet.png"
+}

@@ -1,0 +1,301 @@
+{
+  "assets": [
+    {
+      "id": "header-city-wifi",
+      "path": "alpha/header-city-wifi.png",
+      "output_name": "header-city-wifi.png",
+      "visual_type": "smart_city_skyline_illustration",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [0, 0, 333, 130],
+      "placement_hint": "Top-left title region, behind the title but below the title text.",
+      "target_size_in": [2.15, 0.86],
+      "reason": "Transparent skyline and Wi-Fi ornament regenerated from the source visual language."
+    },
+    {
+      "id": "header-5g-telecom",
+      "path": "alpha/header-5g-telecom.png",
+      "output_name": "header-5g-telecom.png",
+      "visual_type": "telecom_tower_5g_illustration",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [1300, 0, 1672, 130],
+      "placement_hint": "Top-right title region; use only the transparent illustration layer.",
+      "target_size_in": [2.35, 0.95],
+      "reason": "Transparent telecom tower, 5G, globe, and circuit ornament regenerated from the source visual language."
+    },
+    {
+      "id": "network-quality-award-callout",
+      "path": "alpha/network-quality-award-callout.png",
+      "output_name": "network-quality-award-callout.png",
+      "visual_type": "award_callout_with_laurels",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [385, 337, 652, 448],
+      "placement_hint": "Inside the network-quality card, underneath the editable measurement text.",
+      "target_size_in": [1.95, 0.62],
+      "reason": "Laurel callout artwork regenerated without text so the factual statement stays editable."
+    },
+    {
+      "id": "smart-pole-generated",
+      "path": "../generated-asset-bundle/smart-pole-generated.png",
+      "output_name": "smart-pole.png",
+      "visual_type": "smart_pole_detail_illustration",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [842, 212, 920, 452],
+      "placement_hint": "In the upper-right of the smart-pole card.",
+      "target_size_in": [0.43, 1.32],
+      "reason": "Existing transparent smart-pole asset retained for this location."
+    },
+    {
+      "id": "app-medical-cross",
+      "path": "split/app-medical-cross.png",
+      "output_name": "app-medical-cross.png",
+      "visual_type": "application_icon",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [39, 527, 114, 626],
+      "placement_hint": "Application card 1 icon.",
+      "target_size_in": [0.30, 0.30],
+      "reason": "Transparent medical icon replacing an inline text glyph."
+    },
+    {
+      "id": "app-graduation-cap",
+      "path": "split/app-graduation-cap.png",
+      "output_name": "app-graduation-cap.png",
+      "visual_type": "application_icon",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [115, 527, 190, 626],
+      "placement_hint": "Application card 2 icon.",
+      "target_size_in": [0.30, 0.30],
+      "reason": "Transparent education icon replacing an inline text glyph."
+    },
+    {
+      "id": "app-satellite-dish",
+      "path": "split/app-satellite-dish.png",
+      "output_name": "app-satellite-dish.png",
+      "visual_type": "application_icon",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [191, 527, 265, 626],
+      "placement_hint": "Application card 3 icon.",
+      "target_size_in": [0.30, 0.30],
+      "reason": "Transparent satellite icon replacing an inline text glyph."
+    },
+    {
+      "id": "app-metro-train",
+      "path": "split/app-metro-train.png",
+      "output_name": "app-metro-train.png",
+      "visual_type": "application_icon",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [266, 527, 340, 626],
+      "placement_hint": "Application card 4 icon.",
+      "target_size_in": [0.30, 0.30],
+      "reason": "Transparent rail icon replacing an inline text glyph."
+    },
+    {
+      "id": "flow-tower",
+      "path": "split/flow-tower.png",
+      "output_name": "flow-tower.png",
+      "visual_type": "technology_process_icon",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [46, 714, 151, 781],
+      "placement_hint": "Process strip icon 1.",
+      "target_size_in": [0.26, 0.26],
+      "reason": "Transparent cellular tower icon replacing a placeholder glyph."
+    },
+    {
+      "id": "achievement-trophy",
+      "path": "alpha/achievement-trophy.png",
+      "output_name": "achievement-trophy.png",
+      "visual_type": "gold_achievement_trophy",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [52, 409, 115, 450],
+      "placement_hint": "Density achievement pill, before the editable achievement label.",
+      "target_size_in": [0.22, 0.22],
+      "reason": "Transparent trophy replaces the inline star glyph while the achievement text remains editable."
+    },
+    {
+      "id": "flow-smart-cubes",
+      "path": "split/flow-smart-cubes.png",
+      "output_name": "flow-smart-cubes.png",
+      "visual_type": "technology_process_icon",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [260, 714, 363, 781],
+      "placement_hint": "Process strip icon 2.",
+      "target_size_in": [0.26, 0.26],
+      "reason": "Transparent smart-scene icon replacing a placeholder glyph."
+    },
+    {
+      "id": "flow-fiber",
+      "path": "split/flow-fiber.png",
+      "output_name": "flow-fiber.png",
+      "visual_type": "technology_process_icon",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [469, 714, 577, 781],
+      "placement_hint": "Process strip icon 3.",
+      "target_size_in": [0.26, 0.26],
+      "reason": "Transparent fiber icon replacing a placeholder glyph."
+    },
+    {
+      "id": "flow-research-emblem",
+      "path": "split/flow-research-emblem.png",
+      "output_name": "flow-research-emblem.png",
+      "visual_type": "technology_process_icon",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [681, 714, 784, 781],
+      "placement_hint": "Process strip icon 4.",
+      "target_size_in": [0.26, 0.26],
+      "reason": "Transparent research emblem replacing a placeholder glyph."
+    },
+    {
+      "id": "status-tower",
+      "path": "alpha/status-tower.png",
+      "output_name": "status-tower.png",
+      "visual_type": "white_line_cellular_tower_icon",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [45, 145, 80, 179],
+      "placement_hint": "Use on a blue circle or footer accent.",
+      "target_size_in": [0.23, 0.23],
+      "reason": "Transparent white tower line icon replacing a placeholder glyph."
+    },
+    {
+      "id": "status-city",
+      "path": "split/status-city.png",
+      "output_name": "status-city.png",
+      "visual_type": "white_line_status_icon",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [979, 139, 1015, 179],
+      "placement_hint": "Right-panel heading icon on a blue circle.",
+      "target_size_in": [0.23, 0.23],
+      "reason": "Transparent city line icon replacing a # glyph."
+    },
+    {
+      "id": "status-crane",
+      "path": "split/status-crane.png",
+      "output_name": "status-crane.png",
+      "visual_type": "white_line_status_icon",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [1333, 371, 1402, 443],
+      "placement_hint": "Ongoing project teal icon circle.",
+      "target_size_in": [0.30, 0.30],
+      "reason": "Transparent crane line icon replacing a ~ glyph."
+    },
+    {
+      "id": "status-server",
+      "path": "split/status-server.png",
+      "output_name": "status-server.png",
+      "visual_type": "white_line_status_icon",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [1333, 575, 1402, 648],
+      "placement_hint": "Reserve project blue icon circle.",
+      "target_size_in": [0.30, 0.30],
+      "reason": "Transparent server line icon replacing a # glyph."
+    },
+    {
+      "id": "status-shield-wifi",
+      "path": "split/status-shield-wifi.png",
+      "output_name": "status-shield-wifi.png",
+      "visual_type": "white_line_status_icon",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [269, 818, 343, 903],
+      "placement_hint": "Bottom conclusion strip shield visual.",
+      "target_size_in": [0.38, 0.38],
+      "reason": "Transparent shield/Wi-Fi icon replacing a * glyph."
+    },
+    {
+      "id": "footer-network-city-scene",
+      "path": "split/footer-network-city-scene.png",
+      "output_name": "footer-network-city-scene.png",
+      "visual_type": "glowing_telecom_city_footer_illustration",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [18, 800, 250, 925],
+      "placement_hint": "Footer left, behind the editable summary text.",
+      "target_size_in": [1.68, 0.82],
+      "reason": "Transparent telecom city scene replaces a weak footer circle and tower glyph."
+    },
+    {
+      "id": "footer-wifi-shield-emblem",
+      "path": "split/footer-wifi-shield-emblem.png",
+      "output_name": "footer-wifi-shield-emblem.png",
+      "visual_type": "glowing_wifi_shield_emblem",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [250, 800, 348, 925],
+      "placement_hint": "Footer left-center, before the editable summary text.",
+      "target_size_in": [0.65, 0.72],
+      "reason": "Transparent Wi-Fi shield replaces a weak footer oval and glyph."
+    },
+    {
+      "id": "footer-fiber-stream",
+      "path": "split/footer-fiber-stream.png",
+      "output_name": "footer-fiber-stream.png",
+      "visual_type": "blue_fiber_optic_footer_ornament",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [1340, 800, 1660, 925],
+      "placement_hint": "Footer right, below and to the right of the editable summary text.",
+      "target_size_in": [1.42, 0.82],
+      "reason": "Transparent fiber stream restores the right footer visual anchor."
+    },
+    {
+      "id": "award-medal-left",
+      "path": "split/award-medal-left.png",
+      "output_name": "award-medal-left.png",
+      "visual_type": "gold_award_medal",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [365, 528, 478, 651],
+      "placement_hint": "Left medal, behind editable award text.",
+      "target_size_in": [0.70, 0.97],
+      "reason": "Transparent blank medal base with editable labels retained above it."
+    },
+    {
+      "id": "award-medal-right",
+      "path": "split/award-medal-right.png",
+      "output_name": "award-medal-right.png",
+      "visual_type": "gold_award_medal",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [479, 528, 587, 651],
+      "placement_hint": "Right medal, behind editable award text.",
+      "target_size_in": [0.70, 0.97],
+      "reason": "Transparent blank medal base with editable labels retained above it."
+    },
+    {
+      "id": "facility-school",
+      "path": "split/facility-school.png",
+      "output_name": "facility-school.png",
+      "visual_type": "facility_icon",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [687, 593, 738, 661],
+      "placement_hint": "Fiber card facility icon 1.",
+      "target_size_in": [0.22, 0.22],
+      "reason": "Transparent school icon replacing a # placeholder."
+    },
+    {
+      "id": "facility-hospital",
+      "path": "split/facility-hospital.png",
+      "output_name": "facility-hospital.png",
+      "visual_type": "facility_icon",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [739, 593, 790, 661],
+      "placement_hint": "Fiber card facility icon 2.",
+      "target_size_in": [0.22, 0.22],
+      "reason": "Transparent hospital icon replacing a # placeholder."
+    },
+    {
+      "id": "facility-office",
+      "path": "split/facility-office.png",
+      "output_name": "facility-office.png",
+      "visual_type": "facility_icon",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [791, 593, 842, 661],
+      "placement_hint": "Fiber card facility icon 3.",
+      "target_size_in": [0.22, 0.22],
+      "reason": "Transparent office icon replacing a # placeholder."
+    },
+    {
+      "id": "facility-industry-park",
+      "path": "split/facility-industry-park.png",
+      "output_name": "facility-industry-park.png",
+      "visual_type": "facility_icon",
+      "native_decision": "generate_transparent",
+      "source_bbox_px": [843, 593, 906, 661],
+      "placement_hint": "Fiber card facility icon 4.",
+      "target_size_in": [0.22, 0.22],
+      "reason": "Transparent industry-park icon replacing a # placeholder."
+    }
+  ]
+}

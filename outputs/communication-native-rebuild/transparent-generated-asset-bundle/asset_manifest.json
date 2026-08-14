@@ -1,0 +1,86 @@
+{
+  "tool": "package_generated_asset_bundle.py",
+  "bundle_type": "newly_generated_transparent_artwork",
+  "asset_count": 3,
+  "assets": [
+    {
+      "id": "smart-pole-generated",
+      "file": "assets/smart-pole.png",
+      "generation_method": "imagegen_chroma_key_then_alpha_cleanup",
+      "placement_hint": "Place at roughly 0.55 x 2.16 inches in the upper-right of the '智能杆' card. The transparent PNG is intended to sit above the card background.",
+      "target_size_in": [
+        0.55,
+        2.16
+      ],
+      "reason": "Newly generated smart-pole illustration for the card; replaces the source image crop.",
+      "pixel_size": [
+        1024,
+        1536
+      ],
+      "has_alpha": true,
+      "transparent_pixels": 1380360,
+      "partial_alpha_pixels": 5103,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "id": "header-5g-decoration-generated",
+      "file": "assets/header-5g-decoration.png",
+      "generation_method": "imagegen_chroma_key_then_alpha_cleanup",
+      "placement_hint": "Anchor at the top-right header region at roughly 3.15 x 1.05 inches; keep the left edge feathered into the white header.",
+      "target_size_in": [
+        3.15,
+        1.05
+      ],
+      "reason": "Newly generated 5G tower, globe, and circuit decoration for the header; not a crop from the source.",
+      "pixel_size": [
+        2048,
+        768
+      ],
+      "has_alpha": true,
+      "transparent_pixels": 1275977,
+      "partial_alpha_pixels": 87076,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    },
+    {
+      "id": "bottom-network-decoration-generated",
+      "file": "assets/bottom-network-decoration.png",
+      "generation_method": "imagegen_chroma_key_then_alpha_cleanup",
+      "placement_hint": "Stretch across the bottom conclusion banner at roughly 12.5 x 0.9 inches, leaving the central text zone clear.",
+      "target_size_in": [
+        12.5,
+        0.9
+      ],
+      "reason": "Newly generated city, tower, and network-trail decoration for the conclusion banner; not a crop from the source.",
+      "pixel_size": [
+        1983,
+        793
+      ],
+      "has_alpha": true,
+      "transparent_pixels": 1289646,
+      "partial_alpha_pixels": 79525,
+      "corner_alpha": [
+        0,
+        0,
+        255,
+        222
+      ],
+      "opaque_magenta_pixels": 0,
+      "transparent_background_verified": true
+    }
+  ],
+  "usage": "These are newly generated, transparent-background decorative assets. They are not crops from the source slide."
+}

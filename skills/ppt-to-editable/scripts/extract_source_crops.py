@@ -350,6 +350,11 @@ def extract(
             "alpha_inset_px": alpha_inset_px,
             "source_kind": spec.get("source_kind"),
             "reason": spec.get("reason"),
+            "placement_hint": spec.get("placement_hint"),
+            "target_width_emu": spec.get("target_width_emu"),
+            "target_height_emu": spec.get("target_height_emu"),
+            "target_width_in": spec.get("target_width_in"),
+            "target_height_in": spec.get("target_height_in"),
             "warnings": warnings,
             **stats,
         }

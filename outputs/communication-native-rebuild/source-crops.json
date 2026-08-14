@@ -1,0 +1,40 @@
+{
+  "source_image": "source.png",
+  "ocr_results": "ocr_results.json",
+  "crops": [
+    {
+      "id": "smart-pole",
+      "plan_element_id": "smart-pole-art",
+      "bbox": [842, 212, 920, 452],
+      "output_name": "smart-pole.png",
+      "source_kind": "detailed_illustration",
+      "reason": "Fine smart-pole, camera and antenna linework is not reliable to redraw from this raster source.",
+      "placement_hint": "Left main panel, card 3, original placement about 0.43 x 1.32 in.",
+      "target_width_emu": 393192,
+      "target_height_emu": 1207008,
+      "allow_text_overlap": false
+    },
+    {
+      "id": "header-5g-decoration",
+      "bbox": [1278, 0, 1672, 132],
+      "output_name": "header-5g-decoration.png",
+      "source_kind": "decorative_artwork",
+      "reason": "AI-generated 5G globe, radio tower and light trails are source-specific decorative artwork.",
+      "placement_hint": "Top-right header decoration, original placement about 3.15 x 1.05 in.",
+      "target_width_emu": 2880360,
+      "target_height_emu": 960120,
+      "allow_text_overlap": true
+    },
+    {
+      "id": "bottom-network-decoration",
+      "bbox": [0, 799, 1672, 941],
+      "output_name": "bottom-network-decoration.png",
+      "source_kind": "decorative_artwork",
+      "reason": "The lower network-city light trails are decorative source artwork, not semantic slide structure.",
+      "placement_hint": "Bottom conclusion strip backdrop, original placement about 13.33 x 1.13 in.",
+      "target_width_emu": 12191695,
+      "target_height_emu": 1033272,
+      "allow_text_overlap": true
+    }
+  ]
+}

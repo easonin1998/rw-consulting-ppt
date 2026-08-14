@@ -1,0 +1,24 @@
+﻿{
+    "status":  "rendered",
+    "date":  "2026-08-10",
+    "pptx":  "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable\\futian-computing-network-editable.pptx",
+    "out_dir":  "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable\\render",
+    "source_image":  "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable\\source.png",
+    "renderer":  "powerpoint",
+    "backend":  "powershell-com",
+    "dpi":  150,
+    "powerpoint_version":  "16.0",
+    "slide_px":  [
+                     2036,
+                     1125
+                 ],
+    "slide_count":  1,
+    "slides":  [
+                   {
+                       "index":  1,
+                       "png":  "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable\\render\\slide_01.png",
+                       "exists":  true,
+                       "bytes":  876479
+                   }
+               ]
+}

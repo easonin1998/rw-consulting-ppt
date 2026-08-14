@@ -1,0 +1,36 @@
+{
+  "status": "generated",
+  "pptx": "outputs\\communication-native-rebuild\\qa\\editable-output-ring-native.pptx",
+  "summary": {
+    "slides": 1,
+    "pictures": 1,
+    "fullSlidePictures": 0,
+    "nativeShapes": 77,
+    "nativeLines": 10,
+    "nativeArrowLines": 3,
+    "nativeArrowheads": 3,
+    "nativeDashedLines": 4,
+    "nativeTables": 0,
+    "nativeCharts": 0,
+    "nativeDoughnutCharts": 0,
+    "nativeRingCharts": 1,
+    "nativeRingSegments": 2,
+    "nativeGradientFills": 11,
+    "editableTextBodies": 91,
+    "semanticTextBlocks": 0,
+    "mergedMultilineBlocks": 2,
+    "splitTextBoxesPrevented": 2,
+    "unwantedSplitTextBoxes": 0,
+    "manualTextBodies": 91,
+    "ocrDerivedTextBodies": 0,
+    "lineTraceTextBodies": 91,
+    "paragraphTraceTextBodies": 0,
+    "textOverflowRiskBodies": 0,
+    "croppedPictures": 0,
+    "effectClearedObjects": 89,
+    "effectXmlNodesCleared": 89
+  },
+  "limitations": [
+    "AI-generated header artwork and detailed illustration textures were intentionally simplified into editable native geometry rather than enlarged as soft raster crops."
+  ]
+}

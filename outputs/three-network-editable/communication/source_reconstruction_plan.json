@@ -1,0 +1,2462 @@
+{
+  "title": "Futian Next-Generation Communications Network",
+  "mode": "mixed_reconstruction",
+  "slide_width_in": 13.333333,
+  "slide_height_in": 7.5,
+  "source_image": "source.png",
+  "source_ocr": "ocr_results.json",
+  "notes": [
+    "Reviewed OCR with native editable text.",
+    "Complex visual modules use bounded source-derived textless crops."
+  ],
+  "limitations": [
+    "Detailed icons, chart rings, and connector artwork remain as source-derived local crops."
+  ],
+  "strategy_review": {
+    "regions": [
+      {
+        "id": "left-communications-system",
+        "visual_type": "complex_process_card_group",
+        "source_bbox_px": [
+          21,
+          200,
+          940,
+          703
+        ],
+        "expected_strategy": "source_textless_crop",
+        "actual_strategy": "source_textless_crop",
+        "evidence_element_ids": [
+          "left-cards-bg-picture"
+        ],
+        "text_overlay_element_ids": [
+          "ocr_005-text",
+          "ocr_006-text",
+          "ocr_007-text",
+          "ocr_012-text",
+          "ocr_013-text",
+          "ocr_014-text",
+          "ocr_016-text",
+          "ocr_017-text",
+          "ocr_018-text",
+          "ocr_019-text",
+          "ocr_020-text",
+          "ocr_021-text",
+          "ocr_022-text",
+          "ocr_024-text",
+          "ocr_025-text",
+          "ocr_026-text",
+          "ocr_027-text",
+          "ocr_033-text",
+          "ocr_034-text",
+          "ocr_035-text",
+          "ocr_036-text",
+          "ocr_037-text",
+          "ocr_038-text",
+          "ocr_040-text",
+          "ocr_041-text",
+          "ocr_042-text",
+          "ocr_045-text",
+          "ocr_046-text",
+          "ocr_047-text",
+          "ocr_048-text",
+          "ocr_052-text",
+          "ocr_053-text",
+          "ocr_054-text",
+          "ocr_055-text"
+        ],
+        "reason": "The source module combines icons, gradients, connectors, or dense chart artwork that would drift in native redraw."
+      },
+      {
+        "id": "left-network-process",
+        "visual_type": "gradient_arrow_or_textured_band",
+        "source_bbox_px": [
+          22,
+          712,
+          940,
+          784
+        ],
+        "expected_strategy": "source_textless_crop",
+        "actual_strategy": "source_textless_crop",
+        "evidence_element_ids": [
+          "left-process-bg-picture"
+        ],
+        "text_overlay_element_ids": [
+          "ocr_060-text",
+          "ocr_061-text",
+          "ocr_062-text",
+          "ocr_063-text",
+          "ocr_064-text"
+        ],
+        "reason": "The source module combines icons, gradients, connectors, or dense chart artwork that would drift in native redraw."
+      },
+      {
+        "id": "right-project-system",
+        "visual_type": "grouped_icon_card_connector_system",
+        "source_bbox_px": [
+          956,
+          200,
+          1654,
+          784
+        ],
+        "expected_strategy": "source_textless_crop",
+        "actual_strategy": "source_textless_crop",
+        "evidence_element_ids": [
+          "right-project-bg-picture"
+        ],
+        "text_overlay_element_ids": [
+          "ocr_008-text",
+          "ocr_009-text",
+          "ocr_010-text",
+          "ocr_011-text",
+          "ocr_015-text",
+          "ocr_023-text",
+          "ocr_029-text",
+          "ocr_030-text",
+          "ocr_031-text",
+          "ocr_032-text",
+          "ocr_039-text",
+          "ocr_043-text",
+          "ocr_044-text",
+          "ocr_051-text",
+          "ocr_059-text"
+        ],
+        "reason": "The source module combines icons, gradients, connectors, or dense chart artwork that would drift in native redraw."
+      },
+      {
+        "id": "bottom-summary",
+        "visual_type": "gradient_arrow_or_textured_band",
+        "source_bbox_px": [
+          22,
+          801,
+          1654,
+          918
+        ],
+        "expected_strategy": "source_textless_crop",
+        "actual_strategy": "source_textless_crop",
+        "evidence_element_ids": [
+          "bottom-summary-bg-picture"
+        ],
+        "text_overlay_element_ids": [
+          "ocr_065-ocr_066-paragraph"
+        ],
+        "reason": "The source module combines icons, gradients, connectors, or dense chart artwork that would drift in native redraw."
+      }
+    ]
+  },
+  "region_crop_plan": [
+    {
+      "id": "left-header-bg",
+      "strategy": "source_textless_crop",
+      "source_bbox_px": [
+        22,
+        133,
+        940,
+        192
+      ],
+      "reason": "Complex module background"
+    },
+    {
+      "id": "left-cards-bg",
+      "strategy": "source_textless_crop",
+      "source_bbox_px": [
+        21,
+        200,
+        940,
+        703
+      ],
+      "reason": "Complex module background"
+    },
+    {
+      "id": "left-process-bg",
+      "strategy": "source_textless_crop",
+      "source_bbox_px": [
+        22,
+        712,
+        940,
+        784
+      ],
+      "reason": "Complex module background"
+    },
+    {
+      "id": "right-header-bg",
+      "strategy": "source_textless_crop",
+      "source_bbox_px": [
+        956,
+        133,
+        1654,
+        192
+      ],
+      "reason": "Complex module background"
+    },
+    {
+      "id": "right-project-bg",
+      "strategy": "source_textless_crop",
+      "source_bbox_px": [
+        956,
+        200,
+        1654,
+        784
+      ],
+      "reason": "Complex module background"
+    },
+    {
+      "id": "bottom-summary-bg",
+      "strategy": "source_textless_crop",
+      "source_bbox_px": [
+        22,
+        801,
+        1654,
+        918
+      ],
+      "reason": "Complex module background"
+    }
+  ],
+  "protected_visual_anchors": [
+    {
+      "id": "project-donut-and-connectors",
+      "kind": "connector_and_chart",
+      "source_bbox_px": [
+        956,
+        200,
+        1654,
+        784
+      ],
+      "preservation_status": "reviewed",
+      "strategy": "source_textless_crop",
+      "reason": "Donut chart, connector guides, cards, and icons retain their source geometry."
+    },
+    {
+      "id": "bottom-process-or-summary",
+      "kind": "gradient_band",
+      "source_bbox_px": [
+        22,
+        801,
+        1654,
+        918
+      ],
+      "preservation_status": "reviewed",
+      "strategy": "source_textless_crop",
+      "reason": "Source-specific band artwork is retained as a local crop."
+    }
+  ],
+  "non_text_anchor_preservation_review": {
+    "status": "reviewed",
+    "missing_required_anchors": false,
+    "issues": []
+  },
+  "text_background_policy": {
+    "status": "reviewed",
+    "invented_text_backgrounds": false
+  },
+  "font_size_consistency_review": {
+    "status": "reviewed",
+    "tiny_font_outliers": false
+  },
+  "complex_visual_strategy_review": {
+    "status": "reviewed",
+    "unresolved_native_redraw_drift": false
+  },
+  "slides": [
+    {
+      "id": "slide-1",
+      "elements": [
+        {
+          "id": "top-left-city-picture",
+          "type": "picture",
+          "path": "crops/top-left-city.png",
+          "x": 0.0,
+          "y": 0.0,
+          "w": 2.6316,
+          "h": 1.06,
+          "source": {
+            "kind": "source_crop",
+            "source_crop_px": [
+              0,
+              0,
+              330,
+              133
+            ],
+            "reason": "Source-specific top artwork",
+            "crop_report": "crop_report.json"
+          }
+        },
+        {
+          "id": "top-right-tech-picture",
+          "type": "picture",
+          "path": "crops/top-right-tech.png",
+          "x": 10.3668,
+          "y": 0.0,
+          "w": 2.9665,
+          "h": 1.06,
+          "source": {
+            "kind": "source_crop",
+            "source_crop_px": [
+              1300,
+              0,
+              1672,
+              133
+            ],
+            "reason": "Source-specific top artwork",
+            "crop_report": "crop_report.json"
+          }
+        },
+        {
+          "id": "left-header-bg-picture",
+          "type": "picture",
+          "path": "textless/left-header-bg.png",
+          "x": 0.1754,
+          "y": 1.06,
+          "w": 7.3206,
+          "h": 0.4702,
+          "source": {
+            "kind": "source_textless_crop",
+            "source_crop_px": [
+              22,
+              133,
+              940,
+              192
+            ],
+            "reason": "Complex source module retained without readable source text",
+            "crop_report": "textless_report.json"
+          }
+        },
+        {
+          "id": "left-cards-bg-picture",
+          "type": "picture",
+          "path": "textless/left-cards-bg.png",
+          "x": 0.1675,
+          "y": 1.594,
+          "w": 7.3285,
+          "h": 4.009,
+          "source": {
+            "kind": "source_textless_crop",
+            "source_crop_px": [
+              21,
+              200,
+              940,
+              703
+            ],
+            "reason": "Complex source module retained without readable source text",
+            "crop_report": "textless_report.json"
+          }
+        },
+        {
+          "id": "left-process-bg-picture",
+          "type": "picture",
+          "path": "textless/left-process-bg.png",
+          "x": 0.1754,
+          "y": 5.6748,
+          "w": 7.3206,
+          "h": 0.5739,
+          "source": {
+            "kind": "source_textless_crop",
+            "source_crop_px": [
+              22,
+              712,
+              940,
+              784
+            ],
+            "reason": "Complex source module retained without readable source text",
+            "crop_report": "textless_report.json"
+          }
+        },
+        {
+          "id": "right-header-bg-picture",
+          "type": "picture",
+          "path": "textless/right-header-bg.png",
+          "x": 7.6236,
+          "y": 1.06,
+          "w": 5.5662,
+          "h": 0.4702,
+          "source": {
+            "kind": "source_textless_crop",
+            "source_crop_px": [
+              956,
+              133,
+              1654,
+              192
+            ],
+            "reason": "Complex source module retained without readable source text",
+            "crop_report": "textless_report.json"
+          }
+        },
+        {
+          "id": "right-project-bg-picture",
+          "type": "picture",
+          "path": "textless/right-project-bg.png",
+          "x": 7.6236,
+          "y": 1.594,
+          "w": 5.5662,
+          "h": 4.6546,
+          "source": {
+            "kind": "source_textless_crop",
+            "source_crop_px": [
+              956,
+              200,
+              1654,
+              784
+            ],
+            "reason": "Complex source module retained without readable source text",
+            "crop_report": "textless_report.json"
+          }
+        },
+        {
+          "id": "bottom-summary-bg-picture",
+          "type": "picture",
+          "path": "textless/bottom-summary-bg.png",
+          "x": 0.1754,
+          "y": 6.3842,
+          "w": 13.0144,
+          "h": 0.9325,
+          "source": {
+            "kind": "source_textless_crop",
+            "source_crop_px": [
+              22,
+              801,
+              1654,
+              918
+            ],
+            "reason": "Complex source module retained without readable source text",
+            "crop_report": "textless_report.json"
+          }
+        },
+        {
+          "id": "ocr_065-ocr_066-paragraph",
+          "type": "text",
+          "x": 2.8549,
+          "y": 6.5515,
+          "w": 8.0542,
+          "h": 0.6217,
+          "text": "总体上，福田区已形成“5G覆盖领先、应用场景丰富、光网升级加速、\n6G前瞻布局”的新一代通信网发展格局，通信基础扎实，创新应用活跃，项目建设持续推进",
+          "font_size": 16,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": true,
+          "align": "center",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": true,
+          "trace_level": "paragraph",
+          "semantic_block": true,
+          "source_element_ids": [
+            "ocr_065",
+            "ocr_066"
+          ],
+          "source": {
+            "kind": "ocr",
+            "source_line_bboxes_px": [
+              [
+                427.0,
+                826.0,
+                822.0,
+                30.0
+              ],
+              [
+                362.0,
+                870.0,
+                1002.0,
+                26.0
+              ]
+            ],
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_001-text",
+          "type": "text",
+          "x": 2.6156,
+          "y": 0.1833,
+          "w": 7.8788,
+          "h": 0.7094,
+          "text": "福田区新一代通信网现状情况",
+          "font_size": 36,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": true,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              336.0,
+              31.0,
+              972.0,
+              73.0
+            ],
+            "ocr_id": "ocr_001",
+            "confidence": 0.9864579255764301,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_003-text",
+          "type": "text",
+          "x": 0.3509,
+          "y": 1.1079,
+          "w": 4.9282,
+          "h": 0.3905,
+          "text": "新一代通信网全域覆盖，智慧应用场景丰富",
+          "font_size": 16,
+          "font_face": "Microsoft YaHei",
+          "color": "#FFFFFF",
+          "bold": true,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              52.0,
+              147.0,
+              602.0,
+              33.0
+            ],
+            "ocr_id": "ocr_003",
+            "confidence": 0.968539509177208,
+            "review_status": "corrected"
+          }
+        },
+        {
+          "id": "ocr_004-text",
+          "type": "text",
+          "x": 8.11,
+          "y": 1.0919,
+          "w": 1.547,
+          "h": 0.3905,
+          "text": "项目建设情况",
+          "font_size": 16,
+          "font_face": "Microsoft YaHei",
+          "color": "#FFFFFF",
+          "bold": true,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              1025.0,
+              145.0,
+              178.0,
+              33.0
+            ],
+            "ocr_id": "ocr_004",
+            "confidence": 0.9986998637517294,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_005-text",
+          "type": "text",
+          "x": 0.5981,
+          "y": 1.6498,
+          "w": 1.1643,
+          "h": 0.3188,
+          "text": "移动通信基站",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              83.0,
+              215.0,
+              130.0,
+              24.0
+            ],
+            "ocr_id": "ocr_005",
+            "confidence": 0.9985872904459635,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_006-text",
+          "type": "text",
+          "x": 3.2217,
+          "y": 1.6419,
+          "w": 0.8214,
+          "h": 0.3427,
+          "text": "网络质量",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              412.0,
+              214.0,
+              87.0,
+              27.0
+            ],
+            "ocr_id": "ocr_006",
+            "confidence": 0.9994954466819763,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_007-text",
+          "type": "text",
+          "x": 5.6619,
+          "y": 1.6339,
+          "w": 0.6778,
+          "h": 0.3587,
+          "text": "智能杆",
+          "font_size": 10,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              718.0,
+              213.0,
+              69.0,
+              29.0
+            ],
+            "ocr_id": "ocr_007",
+            "confidence": 0.9994531075159708,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_008-text",
+          "type": "text",
+          "x": 10.2313,
+          "y": 1.7216,
+          "w": 0.6778,
+          "h": 0.6137,
+          "text": "13",
+          "font_size": 21,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": true,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              1291.0,
+              224.0,
+              69.0,
+              61.0
+            ],
+            "ocr_id": "ocr_008",
+            "confidence": 0.9997351467609406,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_009-text",
+          "type": "text",
+          "x": 11.8581,
+          "y": 1.7216,
+          "w": 0.6938,
+          "h": 0.6057,
+          "text": "50",
+          "font_size": 20,
+          "font_face": "Microsoft YaHei",
+          "color": "#00969A",
+          "bold": true,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              1495.0,
+              224.0,
+              71.0,
+              60.0
+            ],
+            "ocr_id": "ocr_009",
+            "confidence": 0.9997950196266174,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_010-text",
+          "type": "text",
+          "x": 10.7257,
+          "y": 1.8571,
+          "w": 1.2201,
+          "h": 0.4623,
+          "text": "个，总投资",
+          "font_size": 16,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": true,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              1353.0,
+              241.0,
+              137.0,
+              42.0
+            ],
+            "ocr_id": "ocr_010",
+            "confidence": 0.999251914024353,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_011-text",
+          "type": "text",
+          "x": 12.3844,
+          "y": 1.8571,
+          "w": 0.5742,
+          "h": 0.4702,
+          "text": "亿元",
+          "font_size": 16,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": true,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              1561.0,
+              241.0,
+              56.0,
+              43.0
+            ],
+            "ocr_id": "ocr_011",
+            "confidence": 0.9996831715106964,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_012-text",
+          "type": "text",
+          "x": 0.5742,
+          "y": 1.9846,
+          "w": 0.6699,
+          "h": 0.3268,
+          "text": "5G基站",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              80.0,
+              257.0,
+              68.0,
+              25.0
+            ],
+            "ocr_id": "ocr_012",
+            "confidence": 0.9997901320457458,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_013-text",
+          "type": "text",
+          "x": 1.7783,
+          "y": 1.9846,
+          "w": 0.8293,
+          "h": 0.3188,
+          "text": "5G-A基站",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              231.0,
+              257.0,
+              88.0,
+              24.0
+            ],
+            "ocr_id": "ocr_013",
+            "confidence": 0.9996766249338785,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_014-text",
+          "type": "text",
+          "x": 3.0781,
+          "y": 1.9846,
+          "w": 2.0175,
+          "h": 0.2869,
+          "text": "覆盖广度、深度、传输先进性",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              394.0,
+              257.0,
+              237.0,
+              20.0
+            ],
+            "ocr_id": "ocr_014",
+            "confidence": 0.996499410042396,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_015-text",
+          "type": "text",
+          "x": 8.0702,
+          "y": 1.9129,
+          "w": 2.2329,
+          "h": 0.3905,
+          "text": "辖区新一代通信网项目共",
+          "font_size": 11,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              1020.0,
+              248.0,
+              264.0,
+              33.0
+            ],
+            "ocr_id": "ocr_015",
+            "confidence": 0.9974671818993308,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_016-text",
+          "type": "text",
+          "x": 5.5104,
+          "y": 2.0723,
+          "w": 1.1563,
+          "h": 0.534,
+          "text": "3700根",
+          "font_size": 17,
+          "font_face": "Microsoft YaHei",
+          "color": "#00969A",
+          "bold": true,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              699.0,
+              268.0,
+              129.0,
+              51.0
+            ],
+            "ocr_id": "ocr_016",
+            "confidence": 0.9994036555290222,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_017-text",
+          "type": "text",
+          "x": 0.327,
+          "y": 2.1998,
+          "w": 1.2041,
+          "h": 0.4782,
+          "text": ">8000座",
+          "font_size": 16,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": true,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              49.0,
+              284.0,
+              135.0,
+              44.0
+            ],
+            "ocr_id": "ocr_017",
+            "confidence": 0.9966534574826559,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_018-text",
+          "type": "text",
+          "x": 1.6587,
+          "y": 2.2237,
+          "w": 1.0128,
+          "h": 0.4463,
+          "text": ">550座",
+          "font_size": 14,
+          "font_face": "Microsoft YaHei",
+          "color": "#00969A",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              216.0,
+              287.0,
+              111.0,
+              40.0
+            ],
+            "ocr_id": "ocr_018",
+            "confidence": 0.9974918365478516,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_019-text",
+          "type": "text",
+          "x": 3.5885,
+          "y": 2.2237,
+          "w": 1.0526,
+          "h": 0.3985,
+          "text": "第一梯队",
+          "font_size": 12,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              458.0,
+              287.0,
+              116.0,
+              34.0
+            ],
+            "ocr_id": "ocr_019",
+            "confidence": 0.9996646195650101,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_020-text",
+          "type": "text",
+          "x": 3.6045,
+          "y": 2.7896,
+          "w": 0.9569,
+          "h": 0.2869,
+          "text": "中国信通院实测：",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              460.0,
+              358.0,
+              104.0,
+              20.0
+            ],
+            "ocr_id": "ocr_020",
+            "confidence": 0.9940023198723793,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_021-text",
+          "type": "text",
+          "x": 5.4864,
+          "y": 2.8533,
+          "w": 0.5343,
+          "h": 0.3029,
+          "text": "覆盖率",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              696.0,
+              366.0,
+              51.0,
+              22.0
+            ],
+            "ocr_id": "ocr_021",
+            "confidence": 0.992782195409139,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_022-text",
+          "type": "text",
+          "x": 6.3317,
+          "y": 2.8533,
+          "w": 0.4147,
+          "h": 0.3029,
+          "text": "密度",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              802.0,
+              366.0,
+              36.0,
+              22.0
+            ],
+            "ocr_id": "ocr_022",
+            "confidence": 0.9998157322406769,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_023-text",
+          "type": "text",
+          "x": 11.3397,
+          "y": 2.8852,
+          "w": 0.9011,
+          "h": 0.3587,
+          "text": "在建项目",
+          "font_size": 10,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              1430.0,
+              370.0,
+              97.0,
+              29.0
+            ],
+            "ocr_id": "ocr_023",
+            "confidence": 0.9989243447780609,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_024-text",
+          "type": "text",
+          "x": 3.5805,
+          "y": 2.9729,
+          "w": 1.26,
+          "h": 0.2949,
+          "text": "5G密度最大、覆盖最高、",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              457.0,
+              381.0,
+              142.0,
+              21.0
+            ],
+            "ocr_id": "ocr_024",
+            "confidence": 0.9612249831358591,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_025-text",
+          "type": "text",
+          "x": 5.3987,
+          "y": 3.0128,
+          "w": 0.6778,
+          "h": 0.3826,
+          "text": "全市第1",
+          "font_size": 11,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              685.0,
+              386.0,
+              69.0,
+              32.0
+            ],
+            "ocr_id": "ocr_025",
+            "confidence": 0.9976845383644104,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_026-text",
+          "type": "text",
+          "x": 3.5805,
+          "y": 3.1243,
+          "w": 0.6061,
+          "h": 0.3268,
+          "text": "体验最优",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              457.0,
+              400.0,
+              60.0,
+              25.0
+            ],
+            "ocr_id": "ocr_026",
+            "confidence": 0.8379918560385704,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_027-text",
+          "type": "text",
+          "x": 6.1722,
+          "y": 3.0128,
+          "w": 0.7018,
+          "h": 0.3905,
+          "text": "全市第1",
+          "font_size": 11,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              782.0,
+              386.0,
+              72.0,
+              33.0
+            ],
+            "ocr_id": "ocr_027",
+            "confidence": 0.9979548007249832,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_029-text",
+          "type": "text",
+          "x": 11.3397,
+          "y": 3.204,
+          "w": 1.6108,
+          "h": 0.4145,
+          "text": "10个|总投资2亿元",
+          "font_size": 12,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              1430.0,
+              410.0,
+              186.0,
+              36.0
+            ],
+            "ocr_id": "ocr_029",
+            "confidence": 0.930565071105957,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_030-text",
+          "type": "text",
+          "x": 8.5646,
+          "y": 3.5069,
+          "w": 0.7496,
+          "h": 0.3348,
+          "text": "项目总数",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              1082.0,
+              448.0,
+              78.0,
+              26.0
+            ],
+            "ocr_id": "ocr_030",
+            "confidence": 0.9997907727956772,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_031-text",
+          "type": "text",
+          "x": 11.3557,
+          "y": 3.6185,
+          "w": 1.2041,
+          "h": 0.3268,
+          "text": "如高速光通信等",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              1432.0,
+              462.0,
+              135.0,
+              25.0
+            ],
+            "ocr_id": "ocr_031",
+            "confidence": 0.9981347322463989,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_032-text",
+          "type": "text",
+          "x": 8.5407,
+          "y": 3.7062,
+          "w": 0.8134,
+          "h": 0.5579,
+          "text": "13个",
+          "font_size": 18,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": true,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              1079.0,
+              473.0,
+              86.0,
+              54.0
+            ],
+            "ocr_id": "ocr_032",
+            "confidence": 0.9748655954996744,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_033-text",
+          "type": "text",
+          "x": 0.6061,
+          "y": 3.8257,
+          "w": 1.0367,
+          "h": 0.3188,
+          "text": "5G融合应用",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              84.0,
+              488.0,
+              114.0,
+              24.0
+            ],
+            "ocr_id": "ocr_033",
+            "confidence": 0.9996671279271444,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_034-text",
+          "type": "text",
+          "x": 3.2217,
+          "y": 3.8177,
+          "w": 0.9809,
+          "h": 0.3427,
+          "text": "赛事与奖项",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              412.0,
+              487.0,
+              107.0,
+              27.0
+            ],
+            "ocr_id": "ocr_034",
+            "confidence": 0.9995010018348693,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_035-text",
+          "type": "text",
+          "x": 5.638,
+          "y": 3.8018,
+          "w": 1.26,
+          "h": 0.3427,
+          "text": "光网升级与6G",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              715.0,
+              485.0,
+              142.0,
+              27.0
+            ],
+            "ocr_id": "ocr_035",
+            "confidence": 0.9996264747210911,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_036-text",
+          "type": "text",
+          "x": 5.638,
+          "y": 4.0808,
+          "w": 1.3158,
+          "h": 0.4463,
+          "text": "50G-PON",
+          "font_size": 14,
+          "font_face": "Microsoft YaHei",
+          "color": "#00969A",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              715.0,
+              520.0,
+              149.0,
+              40.0
+            ],
+            "ocr_id": "ocr_036",
+            "confidence": 0.9918264150619507,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_037-text",
+          "type": "text",
+          "x": 3.1659,
+          "y": 4.3039,
+          "w": 0.5183,
+          "h": 0.3029,
+          "text": "绽放杯",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              405.0,
+              548.0,
+              49.0,
+              22.0
+            ],
+            "ocr_id": "ocr_037",
+            "confidence": 0.9799819191296896,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_038-text",
+          "type": "text",
+          "x": 4.2743,
+          "y": 4.3039,
+          "w": 0.5104,
+          "h": 0.3029,
+          "text": "光华杯",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              544.0,
+              548.0,
+              48.0,
+              22.0
+            ],
+            "ocr_id": "ocr_038",
+            "confidence": 0.9982281724611918,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_039-text",
+          "type": "text",
+          "x": 8.6284,
+          "y": 4.2641,
+          "w": 0.614,
+          "h": 0.3587,
+          "text": "总投资",
+          "font_size": 10,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              1090.0,
+              543.0,
+              61.0,
+              29.0
+            ],
+            "ocr_id": "ocr_039",
+            "confidence": 0.999840517838796,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_040-text",
+          "type": "text",
+          "x": 3.0542,
+          "y": 4.4713,
+          "w": 0.7416,
+          "h": 0.3188,
+          "text": "全国一等奖",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              391.0,
+              569.0,
+              77.0,
+              24.0
+            ],
+            "ocr_id": "ocr_040",
+            "confidence": 0.9820212364196778,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_041-text",
+          "type": "text",
+          "x": 5.5024,
+          "y": 4.3996,
+          "w": 1.6986,
+          "h": 0.3348,
+          "text": "万兆宽带覆盖50+重点场景",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#00969A",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              698.0,
+              560.0,
+              197.0,
+              26.0
+            ],
+            "ocr_id": "ocr_041",
+            "confidence": 0.9945228053973272,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_042-text",
+          "type": "text",
+          "x": 4.1786,
+          "y": 4.4872,
+          "w": 0.7097,
+          "h": 0.2949,
+          "text": "全国一等奖",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              532.0,
+              571.0,
+              73.0,
+              21.0
+            ],
+            "ocr_id": "ocr_042",
+            "confidence": 0.9744407534599304,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_043-text",
+          "type": "text",
+          "x": 8.437,
+          "y": 4.4793,
+          "w": 1.0447,
+          "h": 0.5898,
+          "text": "50亿元",
+          "font_size": 20,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": true,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              1066.0,
+              570.0,
+              115.0,
+              58.0
+            ],
+            "ocr_id": "ocr_043",
+            "confidence": 0.9997671097517014,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_044-text",
+          "type": "text",
+          "x": 11.3158,
+          "y": 4.5351,
+          "w": 0.8852,
+          "h": 0.3507,
+          "text": "储备项目",
+          "font_size": 10,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              1427.0,
+              577.0,
+              95.0,
+              28.0
+            ],
+            "ocr_id": "ocr_044",
+            "confidence": 0.9992299675941467,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_045-text",
+          "type": "text",
+          "x": 0.311,
+          "y": 4.6626,
+          "w": 0.5502,
+          "h": 0.271,
+          "text": "智慧医疗",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              47.0,
+              593.0,
+              53.0,
+              18.0
+            ],
+            "ocr_id": "ocr_045",
+            "confidence": 0.9996696710586548,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_046-text",
+          "type": "text",
+          "x": 0.8931,
+          "y": 4.6626,
+          "w": 0.5821,
+          "h": 0.2949,
+          "text": "智慧教育",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              120.0,
+              593.0,
+              57.0,
+              21.0
+            ],
+            "ocr_id": "ocr_046",
+            "confidence": 0.999597355723381,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_047-text",
+          "type": "text",
+          "x": 1.4992,
+          "y": 4.6706,
+          "w": 0.5662,
+          "h": 0.271,
+          "text": "智慧党建",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              196.0,
+              594.0,
+              55.0,
+              18.0
+            ],
+            "ocr_id": "ocr_047",
+            "confidence": 0.9863962680101395,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_048-text",
+          "type": "text",
+          "x": 2.1212,
+          "y": 4.6706,
+          "w": 0.5742,
+          "h": 0.271,
+          "text": "智慧地铁",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              274.0,
+              594.0,
+              56.0,
+              18.0
+            ],
+            "ocr_id": "ocr_048",
+            "confidence": 0.9943925440311432,
+            "review_status": "corrected"
+          }
+        },
+        {
+          "id": "ocr_051-text",
+          "type": "text",
+          "x": 11.3078,
+          "y": 4.8459,
+          "w": 1.7065,
+          "h": 0.4224,
+          "text": "3个1总投资 48亿元",
+          "font_size": 13,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              1426.0,
+              616.0,
+              198.0,
+              37.0
+            ],
+            "ocr_id": "ocr_051",
+            "confidence": 0.9289703558791768,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_052-text",
+          "type": "text",
+          "x": 5.3748,
+          "y": 4.9814,
+          "w": 0.3668,
+          "h": 0.279,
+          "text": "学校",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              682.0,
+              633.0,
+              30.0,
+              19.0
+            ],
+            "ocr_id": "ocr_052",
+            "confidence": 0.9994789958000183,
+            "review_status": "corrected"
+          }
+        },
+        {
+          "id": "ocr_053-text",
+          "type": "text",
+          "x": 5.8293,
+          "y": 4.9814,
+          "w": 0.5263,
+          "h": 0.271,
+          "text": "三甲医院",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              739.0,
+              633.0,
+              50.0,
+              18.0
+            ],
+            "ocr_id": "ocr_053",
+            "confidence": 0.9991468638181686,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_054-text",
+          "type": "text",
+          "x": 6.3557,
+          "y": 4.9655,
+          "w": 0.5343,
+          "h": 0.2949,
+          "text": "高端楼宇",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              805.0,
+              631.0,
+              51.0,
+              21.0
+            ],
+            "ocr_id": "ocr_054",
+            "confidence": 0.7130683064460754,
+            "review_status": "corrected"
+          }
+        },
+        {
+          "id": "ocr_055-text",
+          "type": "text",
+          "x": 6.866,
+          "y": 4.9734,
+          "w": 0.5423,
+          "h": 0.2949,
+          "text": "产业社区",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              869.0,
+              632.0,
+              52.0,
+              21.0
+            ],
+            "ocr_id": "ocr_055",
+            "confidence": 0.9530364573001862,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_059-text",
+          "type": "text",
+          "x": 11.3158,
+          "y": 5.2604,
+          "w": 1.5391,
+          "h": 0.3188,
+          "text": "如万兆光网建设工程等",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              1427.0,
+              668.0,
+              177.0,
+              24.0
+            ],
+            "ocr_id": "ocr_059",
+            "confidence": 0.9980587184429168,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_060-text",
+          "type": "text",
+          "x": 0.7257,
+          "y": 5.7705,
+          "w": 1.0207,
+          "h": 0.3427,
+          "text": "5G全域覆盖",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              99.0,
+              732.0,
+              112.0,
+              27.0
+            ],
+            "ocr_id": "ocr_060",
+            "confidence": 0.999146431684494,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_061-text",
+          "type": "text",
+          "x": 2.512,
+          "y": 5.7705,
+          "w": 1.0606,
+          "h": 0.3427,
+          "text": "智慧场景丰富",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#00969A",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              323.0,
+              732.0,
+              117.0,
+              27.0
+            ],
+            "ocr_id": "ocr_061",
+            "confidence": 0.9922271966934204,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_062-text",
+          "type": "text",
+          "x": 4.3381,
+          "y": 5.7784,
+          "w": 1.0526,
+          "h": 0.3188,
+          "text": "万兆光网升级",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#00969A",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              552.0,
+              733.0,
+              116.0,
+              24.0
+            ],
+            "ocr_id": "ocr_062",
+            "confidence": 0.9991185665130615,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_063-text",
+          "type": "text",
+          "x": 5.8373,
+          "y": 5.7944,
+          "w": 0.3748,
+          "h": 0.2869,
+          "text": "6G",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              740.0,
+              735.0,
+              31.0,
+              20.0
+            ],
+            "ocr_id": "ocr_063",
+            "confidence": 0.9980597496032715,
+            "review_status": "accepted"
+          }
+        },
+        {
+          "id": "ocr_064-text",
+          "type": "text",
+          "x": 6.2281,
+          "y": 5.7784,
+          "w": 0.9649,
+          "h": 0.3188,
+          "text": "6G预研布局",
+          "font_size": 9,
+          "font_face": "Microsoft YaHei",
+          "color": "#082663",
+          "bold": false,
+          "align": "left",
+          "valign": "mid",
+          "margin": 0.0,
+          "word_wrap": false,
+          "no_wrap": true,
+          "trace_level": "line",
+          "semantic_block": false,
+          "line_level_trace_required": true,
+          "do_not_merge": true,
+          "role": "line_label",
+          "source": {
+            "kind": "ocr",
+            "source_bbox_px": [
+              789.0,
+              733.0,
+              105.0,
+              24.0
+            ],
+            "ocr_id": "ocr_064",
+            "confidence": 0.9999250968297323,
+            "review_status": "accepted"
+          }
+        }
+      ]
+    }
+  ]
+}

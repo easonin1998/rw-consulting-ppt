@@ -1,0 +1,47 @@
+{
+  "pptx": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa\\editable-output-advanced.pptx",
+  "summary": {
+    "slides": 1,
+    "pictures": 1,
+    "fullSlidePictures": 0,
+    "editableTextBodies": 91,
+    "textShapes": 168,
+    "nativeShapes": 77,
+    "nativeTables": 0,
+    "nativeCharts": 1,
+    "nativeDoughnutCharts": 1,
+    "nativeGradientFills": 11,
+    "nativeTableCells": 0,
+    "nativeTableTextCells": 0,
+    "noWrapTextBodies": 91,
+    "autoWrapTextBodies": 0,
+    "noAutofitTextBodies": 91,
+    "autofitTextBodies": 0,
+    "nativeArrowLines": 3,
+    "nativeArrowheads": 3,
+    "nativeDashedLines": 4
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "pictures": 1,
+      "fullSlidePictures": 0,
+      "editableTextBodies": 91,
+      "textShapes": 168,
+      "nativeShapes": 77,
+      "nativeTables": 0,
+      "nativeCharts": 1,
+      "nativeDoughnutCharts": 1,
+      "nativeGradientFills": 11,
+      "nativeTableCells": 0,
+      "nativeTableTextCells": 0,
+      "noWrapTextBodies": 91,
+      "autoWrapTextBodies": 0,
+      "noAutofitTextBodies": 91,
+      "autofitTextBodies": 0,
+      "nativeArrowLines": 3,
+      "nativeArrowheads": 3,
+      "nativeDashedLines": 4
+    }
+  ]
+}

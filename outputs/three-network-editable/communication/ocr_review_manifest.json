@@ -1,0 +1,1335 @@
+{
+  "title": "OCR-derived reconstruction plan scaffold review manifest",
+  "source_image": "outputs\\three-network-editable\\communication\\source.png",
+  "source_ocr": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\ocr_results.json",
+  "status": "needs_human_or_agent_review",
+  "summary": {
+    "ocr_records": 66,
+    "text_elements": 66,
+    "omitted": 0,
+    "min_confidence": 0.5
+  },
+  "records": [
+    {
+      "ocr_id": "ocr_001",
+      "proposed_element_id": "ocr_001_text",
+      "text": "福田区新一代通信网现状情况",
+      "confidence": 0.9864579255764301,
+      "bbox_px": [
+        336,
+        31,
+        972,
+        73
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_002",
+      "proposed_element_id": "ocr_002_text",
+      "text": "5G",
+      "confidence": 0.9889629483222961,
+      "bbox_px": [
+        1344,
+        17,
+        163,
+        99
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_003",
+      "proposed_element_id": "ocr_003_text",
+      "text": "·新一代通信网全域覆盖，智慧应用场景丰富",
+      "confidence": 0.968539509177208,
+      "bbox_px": [
+        52,
+        147,
+        602,
+        33
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_004",
+      "proposed_element_id": "ocr_004_text",
+      "text": "项目建设情况",
+      "confidence": 0.9986998637517294,
+      "bbox_px": [
+        1025,
+        145,
+        178,
+        33
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_005",
+      "proposed_element_id": "ocr_005_text",
+      "text": "移动通信基站",
+      "confidence": 0.9985872904459635,
+      "bbox_px": [
+        83,
+        215,
+        130,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_006",
+      "proposed_element_id": "ocr_006_text",
+      "text": "网络质量",
+      "confidence": 0.9994954466819763,
+      "bbox_px": [
+        412,
+        214,
+        87,
+        27
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_007",
+      "proposed_element_id": "ocr_007_text",
+      "text": "智能杆",
+      "confidence": 0.9994531075159708,
+      "bbox_px": [
+        718,
+        213,
+        69,
+        29
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_008",
+      "proposed_element_id": "ocr_008_text",
+      "text": "13",
+      "confidence": 0.9997351467609406,
+      "bbox_px": [
+        1291,
+        224,
+        69,
+        61
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_009",
+      "proposed_element_id": "ocr_009_text",
+      "text": "50",
+      "confidence": 0.9997950196266174,
+      "bbox_px": [
+        1495,
+        224,
+        71,
+        60
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_010",
+      "proposed_element_id": "ocr_010_text",
+      "text": "个，总投资",
+      "confidence": 0.999251914024353,
+      "bbox_px": [
+        1353,
+        241,
+        137,
+        42
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_011",
+      "proposed_element_id": "ocr_011_text",
+      "text": "亿元",
+      "confidence": 0.9996831715106964,
+      "bbox_px": [
+        1561,
+        241,
+        56,
+        43
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_012",
+      "proposed_element_id": "ocr_012_text",
+      "text": "5G基站",
+      "confidence": 0.9997901320457458,
+      "bbox_px": [
+        80,
+        257,
+        68,
+        25
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_013",
+      "proposed_element_id": "ocr_013_text",
+      "text": "5G-A基站",
+      "confidence": 0.9996766249338785,
+      "bbox_px": [
+        231,
+        257,
+        88,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_014",
+      "proposed_element_id": "ocr_014_text",
+      "text": "覆盖广度、深度、传输先进性",
+      "confidence": 0.996499410042396,
+      "bbox_px": [
+        394,
+        257,
+        237,
+        20
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_015",
+      "proposed_element_id": "ocr_015_text",
+      "text": "辖区新一代通信网项目共",
+      "confidence": 0.9974671818993308,
+      "bbox_px": [
+        1020,
+        248,
+        264,
+        33
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_016",
+      "proposed_element_id": "ocr_016_text",
+      "text": "3700根",
+      "confidence": 0.9994036555290222,
+      "bbox_px": [
+        699,
+        268,
+        129,
+        51
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_017",
+      "proposed_element_id": "ocr_017_text",
+      "text": ">8000座",
+      "confidence": 0.9966534574826559,
+      "bbox_px": [
+        49,
+        284,
+        135,
+        44
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_018",
+      "proposed_element_id": "ocr_018_text",
+      "text": ">550座",
+      "confidence": 0.9974918365478516,
+      "bbox_px": [
+        216,
+        287,
+        111,
+        40
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_019",
+      "proposed_element_id": "ocr_019_text",
+      "text": "第一梯队",
+      "confidence": 0.9996646195650101,
+      "bbox_px": [
+        458,
+        287,
+        116,
+        34
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_020",
+      "proposed_element_id": "ocr_020_text",
+      "text": "中国信通院实测：",
+      "confidence": 0.9940023198723793,
+      "bbox_px": [
+        460,
+        358,
+        104,
+        20
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_021",
+      "proposed_element_id": "ocr_021_text",
+      "text": "覆盖率",
+      "confidence": 0.992782195409139,
+      "bbox_px": [
+        696,
+        366,
+        51,
+        22
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_022",
+      "proposed_element_id": "ocr_022_text",
+      "text": "密度",
+      "confidence": 0.9998157322406769,
+      "bbox_px": [
+        802,
+        366,
+        36,
+        22
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_023",
+      "proposed_element_id": "ocr_023_text",
+      "text": "在建项目",
+      "confidence": 0.9989243447780609,
+      "bbox_px": [
+        1430,
+        370,
+        97,
+        29
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_024",
+      "proposed_element_id": "ocr_024_text",
+      "text": "5G密度最大、覆盖最高、",
+      "confidence": 0.9612249831358591,
+      "bbox_px": [
+        457,
+        381,
+        142,
+        21
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_025",
+      "proposed_element_id": "ocr_025_text",
+      "text": "全市第1",
+      "confidence": 0.9976845383644104,
+      "bbox_px": [
+        685,
+        386,
+        69,
+        32
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_026",
+      "proposed_element_id": "ocr_026_text",
+      "text": "体验最优",
+      "confidence": 0.8379918560385704,
+      "bbox_px": [
+        457,
+        400,
+        60,
+        25
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_027",
+      "proposed_element_id": "ocr_027_text",
+      "text": "全市第1",
+      "confidence": 0.9979548007249832,
+      "bbox_px": [
+        782,
+        386,
+        72,
+        33
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_028",
+      "proposed_element_id": "ocr_028_text",
+      "text": "密度全市第一",
+      "confidence": 0.9991699755191803,
+      "bbox_px": [
+        141,
+        418,
+        126,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_029",
+      "proposed_element_id": "ocr_029_text",
+      "text": "10个|总投资2亿元",
+      "confidence": 0.930565071105957,
+      "bbox_px": [
+        1430,
+        410,
+        186,
+        36
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_030",
+      "proposed_element_id": "ocr_030_text",
+      "text": "项目总数",
+      "confidence": 0.9997907727956772,
+      "bbox_px": [
+        1082,
+        448,
+        78,
+        26
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_031",
+      "proposed_element_id": "ocr_031_text",
+      "text": "如高速光通信等",
+      "confidence": 0.9981347322463989,
+      "bbox_px": [
+        1432,
+        462,
+        135,
+        25
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_032",
+      "proposed_element_id": "ocr_032_text",
+      "text": "13个",
+      "confidence": 0.9748655954996744,
+      "bbox_px": [
+        1079,
+        473,
+        86,
+        54
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_033",
+      "proposed_element_id": "ocr_033_text",
+      "text": "5G融合应用",
+      "confidence": 0.9996671279271444,
+      "bbox_px": [
+        84,
+        488,
+        114,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_034",
+      "proposed_element_id": "ocr_034_text",
+      "text": "赛事与奖项",
+      "confidence": 0.9995010018348693,
+      "bbox_px": [
+        412,
+        487,
+        107,
+        27
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_035",
+      "proposed_element_id": "ocr_035_text",
+      "text": "光网升级与6G",
+      "confidence": 0.9996264747210911,
+      "bbox_px": [
+        715,
+        485,
+        142,
+        27
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_036",
+      "proposed_element_id": "ocr_036_text",
+      "text": "50G-PON",
+      "confidence": 0.9918264150619507,
+      "bbox_px": [
+        715,
+        520,
+        149,
+        40
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_037",
+      "proposed_element_id": "ocr_037_text",
+      "text": "绽放杯",
+      "confidence": 0.9799819191296896,
+      "bbox_px": [
+        405,
+        548,
+        49,
+        22
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_038",
+      "proposed_element_id": "ocr_038_text",
+      "text": "光华杯",
+      "confidence": 0.9982281724611918,
+      "bbox_px": [
+        544,
+        548,
+        48,
+        22
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_039",
+      "proposed_element_id": "ocr_039_text",
+      "text": "总投资",
+      "confidence": 0.999840517838796,
+      "bbox_px": [
+        1090,
+        543,
+        61,
+        29
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_040",
+      "proposed_element_id": "ocr_040_text",
+      "text": "全国一等奖",
+      "confidence": 0.9820212364196778,
+      "bbox_px": [
+        391,
+        569,
+        77,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_041",
+      "proposed_element_id": "ocr_041_text",
+      "text": "万兆宽带覆盖50+重点场景",
+      "confidence": 0.9945228053973272,
+      "bbox_px": [
+        698,
+        560,
+        197,
+        26
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_042",
+      "proposed_element_id": "ocr_042_text",
+      "text": "全国一等奖",
+      "confidence": 0.9744407534599304,
+      "bbox_px": [
+        532,
+        571,
+        73,
+        21
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_043",
+      "proposed_element_id": "ocr_043_text",
+      "text": "50亿元",
+      "confidence": 0.9997671097517014,
+      "bbox_px": [
+        1066,
+        570,
+        115,
+        58
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_044",
+      "proposed_element_id": "ocr_044_text",
+      "text": "储备项目",
+      "confidence": 0.9992299675941467,
+      "bbox_px": [
+        1427,
+        577,
+        95,
+        28
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_045",
+      "proposed_element_id": "ocr_045_text",
+      "text": "智慧医疗",
+      "confidence": 0.9996696710586548,
+      "bbox_px": [
+        47,
+        593,
+        53,
+        18
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_046",
+      "proposed_element_id": "ocr_046_text",
+      "text": "智慧教育",
+      "confidence": 0.999597355723381,
+      "bbox_px": [
+        120,
+        593,
+        57,
+        21
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_047",
+      "proposed_element_id": "ocr_047_text",
+      "text": "智慧党建",
+      "confidence": 0.9863962680101395,
+      "bbox_px": [
+        196,
+        594,
+        55,
+        18
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_048",
+      "proposed_element_id": "ocr_048_text",
+      "text": "智慧地钱",
+      "confidence": 0.9943925440311432,
+      "bbox_px": [
+        274,
+        594,
+        56,
+        18
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_049",
+      "proposed_element_id": "ocr_049_text",
+      "text": "仙",
+      "confidence": 0.681700587272644,
+      "bbox_px": [
+        818,
+        600,
+        26,
+        28
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_050",
+      "proposed_element_id": "ocr_050_text",
+      "text": "&",
+      "confidence": 0.5943574905395508,
+      "bbox_px": [
+        879,
+        599,
+        31,
+        31
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_051",
+      "proposed_element_id": "ocr_051_text",
+      "text": "3个1总投资 48亿元",
+      "confidence": 0.9289703558791768,
+      "bbox_px": [
+        1426,
+        616,
+        198,
+        37
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_052",
+      "proposed_element_id": "ocr_052_text",
+      "text": "学",
+      "confidence": 0.9994789958000183,
+      "bbox_px": [
+        682,
+        633,
+        30,
+        19
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_053",
+      "proposed_element_id": "ocr_053_text",
+      "text": "三甲医院",
+      "confidence": 0.9991468638181686,
+      "bbox_px": [
+        739,
+        633,
+        50,
+        18
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_054",
+      "proposed_element_id": "ocr_054_text",
+      "text": "高珺楼宇",
+      "confidence": 0.7130683064460754,
+      "bbox_px": [
+        805,
+        631,
+        51,
+        21
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_055",
+      "proposed_element_id": "ocr_055_text",
+      "text": "产业社区",
+      "confidence": 0.9530364573001862,
+      "bbox_px": [
+        869,
+        632,
+        52,
+        21
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_056",
+      "proposed_element_id": "ocr_056_text",
+      "text": "形成全市可复制推广的福田模式",
+      "confidence": 0.9958089164325169,
+      "bbox_px": [
+        83,
+        655,
+        235,
+        20
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_057",
+      "proposed_element_id": "ocr_057_text",
+      "text": "形办多届全国总决赛，常态化输出经验",
+      "confidence": 0.9889257550239563,
+      "bbox_px": [
+        404,
+        654,
+        233,
+        20
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_058",
+      "proposed_element_id": "ocr_058_text",
+      "text": "四维推进6G预研",
+      "confidence": 0.9970562160015106,
+      "bbox_px": [
+        741,
+        667,
+        142,
+        27
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_059",
+      "proposed_element_id": "ocr_059_text",
+      "text": "如万兆光网建设工程等",
+      "confidence": 0.9980587184429168,
+      "bbox_px": [
+        1427,
+        668,
+        177,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_060",
+      "proposed_element_id": "ocr_060_text",
+      "text": "5G全域覆盖",
+      "confidence": 0.999146431684494,
+      "bbox_px": [
+        99,
+        732,
+        112,
+        27
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_061",
+      "proposed_element_id": "ocr_061_text",
+      "text": "智慧场景丰富",
+      "confidence": 0.9922271966934204,
+      "bbox_px": [
+        323,
+        732,
+        117,
+        27
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_062",
+      "proposed_element_id": "ocr_062_text",
+      "text": "万兆光网升级",
+      "confidence": 0.9991185665130615,
+      "bbox_px": [
+        552,
+        733,
+        116,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_063",
+      "proposed_element_id": "ocr_063_text",
+      "text": "6G",
+      "confidence": 0.9980597496032715,
+      "bbox_px": [
+        740,
+        735,
+        31,
+        20
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_064",
+      "proposed_element_id": "ocr_064_text",
+      "text": "6G预研布局",
+      "confidence": 0.9999250968297323,
+      "bbox_px": [
+        789,
+        733,
+        105,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_065",
+      "proposed_element_id": "ocr_065_text",
+      "text": "总体上，福田区已形成“5G覆盖领先、应用场景丰富、光网升级加速、",
+      "confidence": 0.9967158827930689,
+      "bbox_px": [
+        427,
+        826,
+        822,
+        30
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_066",
+      "proposed_element_id": "ocr_066_text",
+      "text": "6G前瞻布局”的新一代通信网发展格局，通信基础扎实，创新应用活跃，项目建设持续推进",
+      "confidence": 0.9926211034379354,
+      "bbox_px": [
+        362,
+        870,
+        1002,
+        26
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    }
+  ],
+  "omitted_records": []
+}

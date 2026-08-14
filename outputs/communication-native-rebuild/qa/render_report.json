@@ -1,0 +1,11 @@
+﻿{
+    "status":  "error",
+    "date":  "2026-08-12",
+    "pptx":  "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa\\editable-output.pptx",
+    "out_dir":  "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa\\render",
+    "source_image":  "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source.png",
+    "renderer":  "powerpoint",
+    "backend":  "powershell-com",
+    "dpi":  150,
+    "error":  "Retrieving the COM class factory for component with CLSID {91493441-5A91-11CF-8700-00AA0060263B} failed due to the following error: 80070520 A specified logon session does not exist. It may already have been terminated. (Exception from HRESULT: 0x80070520)."
+}

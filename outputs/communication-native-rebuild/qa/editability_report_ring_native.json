@@ -1,0 +1,51 @@
+{
+  "pptx": "outputs\\communication-native-rebuild\\qa\\editable-output-ring-native.pptx",
+  "summary": {
+    "slides": 1,
+    "pictures": 1,
+    "fullSlidePictures": 0,
+    "editableTextBodies": 91,
+    "textShapes": 170,
+    "nativeShapes": 79,
+    "nativeTables": 0,
+    "nativeCharts": 0,
+    "nativeDoughnutCharts": 0,
+    "nativeRingCharts": 1,
+    "nativeRingSegments": 2,
+    "nativeGradientFills": 11,
+    "nativeTableCells": 0,
+    "nativeTableTextCells": 0,
+    "noWrapTextBodies": 91,
+    "autoWrapTextBodies": 0,
+    "noAutofitTextBodies": 91,
+    "autofitTextBodies": 0,
+    "nativeArrowLines": 3,
+    "nativeArrowheads": 3,
+    "nativeDashedLines": 4
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "pictures": 1,
+      "fullSlidePictures": 0,
+      "editableTextBodies": 91,
+      "textShapes": 170,
+      "nativeShapes": 79,
+      "nativeTables": 0,
+      "nativeCharts": 0,
+      "nativeDoughnutCharts": 0,
+      "nativeRingCharts": 1,
+      "nativeRingSegments": 2,
+      "nativeGradientFills": 11,
+      "nativeTableCells": 0,
+      "nativeTableTextCells": 0,
+      "noWrapTextBodies": 91,
+      "autoWrapTextBodies": 0,
+      "noAutofitTextBodies": 91,
+      "autofitTextBodies": 0,
+      "nativeArrowLines": 3,
+      "nativeArrowheads": 3,
+      "nativeDashedLines": 4
+    }
+  ]
+}

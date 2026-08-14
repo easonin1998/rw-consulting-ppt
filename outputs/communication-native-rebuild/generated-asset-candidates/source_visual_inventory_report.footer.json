@@ -1,0 +1,43 @@
+{
+  "status": "pass",
+  "inventory": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\source_visual_inventory.json",
+  "review": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\visual_asset_review.json",
+  "source": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source.png",
+  "final_plan": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source_reconstruction_plan.transparent-assets.footer.json",
+  "summary": {
+    "inventory_regions": 3,
+    "high_or_critical_regions": 3,
+    "generated_regions": 3,
+    "warning_count": 0
+  },
+  "regions": [
+    {
+      "id": "footer-network-city-scene",
+      "visual_type": "glowing_telecom_city_footer_illustration",
+      "importance": "high",
+      "recommended_strategy": "generate_transparent",
+      "review_record_ids": [
+        "footer-network-city-scene"
+      ]
+    },
+    {
+      "id": "footer-wifi-shield-emblem",
+      "visual_type": "glowing_wifi_shield_emblem",
+      "importance": "high",
+      "recommended_strategy": "generate_transparent",
+      "review_record_ids": [
+        "footer-wifi-shield-emblem"
+      ]
+    },
+    {
+      "id": "footer-fiber-stream",
+      "visual_type": "blue_fiber_optic_footer_ornament",
+      "importance": "high",
+      "recommended_strategy": "generate_transparent",
+      "review_record_ids": [
+        "footer-fiber-stream"
+      ]
+    }
+  ],
+  "issues": []
+}

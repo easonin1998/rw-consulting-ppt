@@ -1,0 +1,466 @@
+{
+  "records": [
+    {
+      "ocr_id": "ocr_001",
+      "text": "福田区新一代通信网现状情况",
+      "decision": "accepted",
+      "final_text": "福田区新一代通信网现状情况",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_002",
+      "text": "5G",
+      "decision": "omit",
+      "final_text": "5G",
+      "reason": "Decorative icon/OCR fragment"
+    },
+    {
+      "ocr_id": "ocr_003",
+      "text": "·新一代通信网全域覆盖，智慧应用场景丰富",
+      "decision": "corrected",
+      "final_text": "新一代通信网全域覆盖，智慧应用场景丰富",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_004",
+      "text": "项目建设情况",
+      "decision": "accepted",
+      "final_text": "项目建设情况",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_005",
+      "text": "移动通信基站",
+      "decision": "accepted",
+      "final_text": "移动通信基站",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_006",
+      "text": "网络质量",
+      "decision": "accepted",
+      "final_text": "网络质量",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_007",
+      "text": "智能杆",
+      "decision": "accepted",
+      "final_text": "智能杆",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_008",
+      "text": "13",
+      "decision": "accepted",
+      "final_text": "13",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_009",
+      "text": "50",
+      "decision": "accepted",
+      "final_text": "50",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_010",
+      "text": "个，总投资",
+      "decision": "accepted",
+      "final_text": "个，总投资",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_011",
+      "text": "亿元",
+      "decision": "accepted",
+      "final_text": "亿元",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_012",
+      "text": "5G基站",
+      "decision": "accepted",
+      "final_text": "5G基站",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_013",
+      "text": "5G-A基站",
+      "decision": "accepted",
+      "final_text": "5G-A基站",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_014",
+      "text": "覆盖广度、深度、传输先进性",
+      "decision": "accepted",
+      "final_text": "覆盖广度、深度、传输先进性",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_015",
+      "text": "辖区新一代通信网项目共",
+      "decision": "accepted",
+      "final_text": "辖区新一代通信网项目共",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_016",
+      "text": "3700根",
+      "decision": "accepted",
+      "final_text": "3700根",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_017",
+      "text": ">8000座",
+      "decision": "accepted",
+      "final_text": ">8000座",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_018",
+      "text": ">550座",
+      "decision": "accepted",
+      "final_text": ">550座",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_019",
+      "text": "第一梯队",
+      "decision": "accepted",
+      "final_text": "第一梯队",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_020",
+      "text": "中国信通院实测：",
+      "decision": "accepted",
+      "final_text": "中国信通院实测：",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_021",
+      "text": "覆盖率",
+      "decision": "accepted",
+      "final_text": "覆盖率",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_022",
+      "text": "密度",
+      "decision": "accepted",
+      "final_text": "密度",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_023",
+      "text": "在建项目",
+      "decision": "accepted",
+      "final_text": "在建项目",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_024",
+      "text": "5G密度最大、覆盖最高、",
+      "decision": "accepted",
+      "final_text": "5G密度最大、覆盖最高、",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_025",
+      "text": "全市第1",
+      "decision": "accepted",
+      "final_text": "全市第1",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_026",
+      "text": "体验最优",
+      "decision": "accepted",
+      "final_text": "体验最优",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_027",
+      "text": "全市第1",
+      "decision": "accepted",
+      "final_text": "全市第1",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_028",
+      "text": "密度全市第一",
+      "decision": "keep_in_background",
+      "final_text": "密度全市第一",
+      "reason": "Small colored label retained in the local source crop to avoid an inpaint patch."
+    },
+    {
+      "ocr_id": "ocr_029",
+      "text": "10个|总投资2亿元",
+      "decision": "accepted",
+      "final_text": "10个|总投资2亿元",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_030",
+      "text": "项目总数",
+      "decision": "accepted",
+      "final_text": "项目总数",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_031",
+      "text": "如高速光通信等",
+      "decision": "accepted",
+      "final_text": "如高速光通信等",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_032",
+      "text": "13个",
+      "decision": "accepted",
+      "final_text": "13个",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_033",
+      "text": "5G融合应用",
+      "decision": "accepted",
+      "final_text": "5G融合应用",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_034",
+      "text": "赛事与奖项",
+      "decision": "accepted",
+      "final_text": "赛事与奖项",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_035",
+      "text": "光网升级与6G",
+      "decision": "accepted",
+      "final_text": "光网升级与6G",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_036",
+      "text": "50G-PON",
+      "decision": "accepted",
+      "final_text": "50G-PON",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_037",
+      "text": "绽放杯",
+      "decision": "accepted",
+      "final_text": "绽放杯",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_038",
+      "text": "光华杯",
+      "decision": "accepted",
+      "final_text": "光华杯",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_039",
+      "text": "总投资",
+      "decision": "accepted",
+      "final_text": "总投资",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_040",
+      "text": "全国一等奖",
+      "decision": "accepted",
+      "final_text": "全国一等奖",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_041",
+      "text": "万兆宽带覆盖50+重点场景",
+      "decision": "accepted",
+      "final_text": "万兆宽带覆盖50+重点场景",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_042",
+      "text": "全国一等奖",
+      "decision": "accepted",
+      "final_text": "全国一等奖",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_043",
+      "text": "50亿元",
+      "decision": "accepted",
+      "final_text": "50亿元",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_044",
+      "text": "储备项目",
+      "decision": "accepted",
+      "final_text": "储备项目",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_045",
+      "text": "智慧医疗",
+      "decision": "accepted",
+      "final_text": "智慧医疗",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_046",
+      "text": "智慧教育",
+      "decision": "accepted",
+      "final_text": "智慧教育",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_047",
+      "text": "智慧党建",
+      "decision": "accepted",
+      "final_text": "智慧党建",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_048",
+      "text": "智慧地钱",
+      "decision": "corrected",
+      "final_text": "智慧地铁",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_049",
+      "text": "仙",
+      "decision": "omit",
+      "final_text": "仙",
+      "reason": "Decorative icon/OCR fragment"
+    },
+    {
+      "ocr_id": "ocr_050",
+      "text": "&",
+      "decision": "omit",
+      "final_text": "&",
+      "reason": "Decorative icon/OCR fragment"
+    },
+    {
+      "ocr_id": "ocr_051",
+      "text": "3个1总投资 48亿元",
+      "decision": "accepted",
+      "final_text": "3个1总投资 48亿元",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_052",
+      "text": "学",
+      "decision": "corrected",
+      "final_text": "学校",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_053",
+      "text": "三甲医院",
+      "decision": "accepted",
+      "final_text": "三甲医院",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_054",
+      "text": "高珺楼宇",
+      "decision": "corrected",
+      "final_text": "高端楼宇",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_055",
+      "text": "产业社区",
+      "decision": "accepted",
+      "final_text": "产业社区",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_056",
+      "text": "形成全市可复制推广的福田模式",
+      "decision": "keep_in_background",
+      "final_text": "形成全市可复制推广的福田模式",
+      "reason": "Small colored label retained in the local source crop to avoid an inpaint patch."
+    },
+    {
+      "ocr_id": "ocr_057",
+      "text": "形办多届全国总决赛，常态化输出经验",
+      "decision": "keep_in_background",
+      "final_text": "承办多届全国总决赛，常态化输出经验",
+      "reason": "Small colored label retained in the local source crop to avoid an inpaint patch."
+    },
+    {
+      "ocr_id": "ocr_058",
+      "text": "四维推进6G预研",
+      "decision": "keep_in_background",
+      "final_text": "四维推进6G预研",
+      "reason": "Small colored label retained in the local source crop to avoid an inpaint patch."
+    },
+    {
+      "ocr_id": "ocr_059",
+      "text": "如万兆光网建设工程等",
+      "decision": "accepted",
+      "final_text": "如万兆光网建设工程等",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_060",
+      "text": "5G全域覆盖",
+      "decision": "accepted",
+      "final_text": "5G全域覆盖",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_061",
+      "text": "智慧场景丰富",
+      "decision": "accepted",
+      "final_text": "智慧场景丰富",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_062",
+      "text": "万兆光网升级",
+      "decision": "accepted",
+      "final_text": "万兆光网升级",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_063",
+      "text": "6G",
+      "decision": "accepted",
+      "final_text": "6G",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_064",
+      "text": "6G预研布局",
+      "decision": "accepted",
+      "final_text": "6G预研布局",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_065",
+      "text": "总体上，福田区已形成“5G覆盖领先、应用场景丰富、光网升级加速、",
+      "decision": "accepted",
+      "final_text": "总体上，福田区已形成“5G覆盖领先、应用场景丰富、光网升级加速、",
+      "reason": "Human-reviewed OCR text"
+    },
+    {
+      "ocr_id": "ocr_066",
+      "text": "6G前瞻布局”的新一代通信网发展格局，通信基础扎实，创新应用活跃，项目建设持续推进",
+      "decision": "accepted",
+      "final_text": "6G前瞻布局”的新一代通信网发展格局，通信基础扎实，创新应用活跃，项目建设持续推进",
+      "reason": "Human-reviewed OCR text"
+    }
+  ]
+}

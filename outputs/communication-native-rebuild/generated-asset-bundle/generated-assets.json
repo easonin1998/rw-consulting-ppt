@@ -1,0 +1,28 @@
+{
+  "assets": [
+    {
+      "id": "smart-pole-generated",
+      "path": "smart-pole-generated.png",
+      "output_name": "smart-pole.png",
+      "placement_hint": "Place at roughly 0.55 x 2.16 inches in the upper-right of the '智能杆' card. The transparent PNG is intended to sit above the card background.",
+      "target_size_in": [0.55, 2.16],
+      "reason": "Newly generated smart-pole illustration for the card; replaces the source image crop."
+    },
+    {
+      "id": "header-5g-decoration-generated",
+      "path": "header-5g-decoration-generated.png",
+      "output_name": "header-5g-decoration.png",
+      "placement_hint": "Anchor at the top-right header region at roughly 3.15 x 1.05 inches; keep the left edge feathered into the white header.",
+      "target_size_in": [3.15, 1.05],
+      "reason": "Newly generated 5G tower, globe, and circuit decoration for the header; not a crop from the source."
+    },
+    {
+      "id": "bottom-network-decoration-generated",
+      "path": "bottom-network-decoration-generated.png",
+      "output_name": "bottom-network-decoration.png",
+      "placement_hint": "Stretch across the bottom conclusion banner at roughly 12.5 x 0.9 inches, leaving the central text zone clear.",
+      "target_size_in": [12.5, 0.9],
+      "reason": "Newly generated city, tower, and network-trail decoration for the conclusion banner; not a crop from the source."
+    }
+  ]
+}

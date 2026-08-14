@@ -1,0 +1,142 @@
+{
+  "status": "pass",
+  "plan": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source_reconstruction_plan.transparent-assets.footer.json",
+  "source": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source.png",
+  "steps": [
+    {
+      "name": "visual_strategy",
+      "command": [
+        "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Scripts\\python.exe",
+        "F:\\codex_project\\rw-consulting-ppt\\skills\\ppt-to-editable\\scripts\\check_reconstruction_visual_strategy.py",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source_reconstruction_plan.transparent-assets.footer.json",
+        "--out",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa-transparent-assets-v4\\visual_strategy_report.json",
+        "--require-strategy-review"
+      ],
+      "returncode": 0,
+      "stdout": "{\"status\": \"pass\", \"regions\": 1, \"warning_count\": 0, \"warnings_by_type\": {}}",
+      "stderr": ""
+    },
+    {
+      "name": "text_fit",
+      "command": [
+        "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Scripts\\python.exe",
+        "F:\\codex_project\\rw-consulting-ppt\\skills\\ppt-to-editable\\scripts\\check_reconstruction_plan_text_fit.py",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source_reconstruction_plan.transparent-assets.footer.json",
+        "--out",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa-transparent-assets-v4\\text_fit_report.json"
+      ],
+      "returncode": 0,
+      "stdout": "{\"status\": \"pass\", \"text_elements\": 70, \"warning_count\": 0, \"warnings_by_type\": {}}",
+      "stderr": ""
+    },
+    {
+      "name": "package",
+      "command": [
+        "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Scripts\\python.exe",
+        "F:\\codex_project\\rw-consulting-ppt\\skills\\ppt-to-editable\\scripts\\package_reconstruction_deck.py",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source_reconstruction_plan.transparent-assets.footer.json",
+        "--out",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa-transparent-assets-v4\\editable-output.pptx",
+        "--report",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa-transparent-assets-v4\\packaging_report.json",
+        "--pptx-deps",
+        "_no_pptx_deps"
+      ],
+      "returncode": 0,
+      "stdout": "{\"slides\": 1, \"pictures\": 26, \"fullSlidePictures\": 0, \"nativeShapes\": 59, \"nativeLines\": 10, \"nativeArrowLines\": 3, \"nativeArrowheads\": 3, \"nativeDashedLines\": 4, \"nativeTables\": 0, \"nativeCharts\": 0, \"nativeDoughnutCharts\": 0, \"nativeRingCharts\": 1, \"nativeRingSegments\": 2, \"nativeGradientFills\": 11, \"editableTextBodies\": 70, \"semanticTextBlocks\": 0, \"mergedMultilineBlocks\": 2, \"splitTextBoxesPrevented\": 2, \"unwantedSplitTextBoxes\": 0, \"manualTextBodies\": 70, \"ocrDerivedTextBodies\": 0, \"lineTraceTextBodies\": 70, \"paragraphTraceTextBodies\": 0, \"textOverflowRiskBodies\": 0, \"croppedPictures\": 0, \"effectClearedObjects\": 71, \"effectXmlNodesCleared\": 71}",
+      "stderr": ""
+    },
+    {
+      "name": "inspect_editability",
+      "command": [
+        "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Scripts\\python.exe",
+        "F:\\codex_project\\rw-consulting-ppt\\skills\\ppt-to-editable\\scripts\\inspect_pptx_editability.py",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa-transparent-assets-v4\\editable-output.pptx",
+        "--out",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa-transparent-assets-v4\\editability_report.json"
+      ],
+      "returncode": 0,
+      "stdout": "slides=1\npictures=26\nfullSlidePictures=0\neditableTextBodies=70\ntextShapes=131\nnativeShapes=61\nnativeTables=0\nnativeCharts=0\nnativeDoughnutCharts=0\nnativeRingCharts=1\nnativeRingSegments=2\nnativeGradientFills=11\nnativeTableCells=0\nnativeTableTextCells=0\nnoWrapTextBodies=70\nautoWrapTextBodies=0\nnoAutofitTextBodies=70\nautofitTextBodies=0\nnativeArrowLines=3\nnativeArrowheads=3\nnativeDashedLines=4",
+      "stderr": ""
+    }
+  ],
+  "total_warning_count": 0,
+  "visual_strategy": {
+    "status": "pass",
+    "regions": 1,
+    "warning_count": 0,
+    "warnings_by_type": {}
+  },
+  "text_fit": {
+    "status": "pass",
+    "text_elements": 70,
+    "warning_count": 0,
+    "warnings_by_type": {}
+  },
+  "packaging": {
+    "slides": 1,
+    "pictures": 26,
+    "fullSlidePictures": 0,
+    "nativeShapes": 59,
+    "nativeLines": 10,
+    "nativeArrowLines": 3,
+    "nativeArrowheads": 3,
+    "nativeDashedLines": 4,
+    "nativeTables": 0,
+    "nativeCharts": 0,
+    "nativeDoughnutCharts": 0,
+    "nativeRingCharts": 1,
+    "nativeRingSegments": 2,
+    "nativeGradientFills": 11,
+    "editableTextBodies": 70,
+    "semanticTextBlocks": 0,
+    "mergedMultilineBlocks": 2,
+    "splitTextBoxesPrevented": 2,
+    "unwantedSplitTextBoxes": 0,
+    "manualTextBodies": 70,
+    "ocrDerivedTextBodies": 0,
+    "lineTraceTextBodies": 70,
+    "paragraphTraceTextBodies": 0,
+    "textOverflowRiskBodies": 0,
+    "croppedPictures": 0,
+    "effectClearedObjects": 71,
+    "effectXmlNodesCleared": 71
+  },
+  "editability": {
+    "slides": 1,
+    "pictures": 26,
+    "fullSlidePictures": 0,
+    "editableTextBodies": 70,
+    "textShapes": 131,
+    "nativeShapes": 61,
+    "nativeTables": 0,
+    "nativeCharts": 0,
+    "nativeDoughnutCharts": 0,
+    "nativeRingCharts": 1,
+    "nativeRingSegments": 2,
+    "nativeGradientFills": 11,
+    "nativeTableCells": 0,
+    "nativeTableTextCells": 0,
+    "noWrapTextBodies": 70,
+    "autoWrapTextBodies": 0,
+    "noAutofitTextBodies": 70,
+    "autofitTextBodies": 0,
+    "nativeArrowLines": 3,
+    "nativeArrowheads": 3,
+    "nativeDashedLines": 4
+  },
+  "render": {
+    "status": "skipped"
+  },
+  "artifacts": {
+    "pptx": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa-transparent-assets-v4\\editable-output.pptx",
+    "visual_strategy_report": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa-transparent-assets-v4\\visual_strategy_report.json",
+    "text_fit_report": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa-transparent-assets-v4\\text_fit_report.json",
+    "packaging_report": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa-transparent-assets-v4\\packaging_report.json",
+    "editability_report": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa-transparent-assets-v4\\editability_report.json",
+    "render_report": null,
+    "comparison_html": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa-transparent-assets-v4\\visual-qa-comparison.html",
+    "qa_summary_md": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa-transparent-assets-v4\\qa_summary.md"
+  }
+}

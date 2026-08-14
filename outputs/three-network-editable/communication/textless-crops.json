@@ -1,0 +1,150 @@
+{
+  "source_image": "source.png",
+  "ocr_results": "ocr_results.json",
+  "crops": [
+    {
+      "id": "left-header-bg",
+      "plan_element_id": "left-header-bg-picture",
+      "bbox": [
+        22,
+        133,
+        940,
+        192
+      ],
+      "strategy": "horizontal-inpaint",
+      "ocr_mask_mode": "intersecting",
+      "exclude_ocr_ids": [
+        "ocr_028",
+        "ocr_049",
+        "ocr_050",
+        "ocr_056",
+        "ocr_057",
+        "ocr_058"
+      ],
+      "ocr_mask_padding": 3,
+      "sample_margin": 16,
+      "blend_radius": 5,
+      "blend_blur": 2
+    },
+    {
+      "id": "left-cards-bg",
+      "plan_element_id": "left-cards-bg-picture",
+      "bbox": [
+        21,
+        200,
+        940,
+        703
+      ],
+      "strategy": "sample-fill",
+      "ocr_mask_mode": "intersecting",
+      "exclude_ocr_ids": [
+        "ocr_028",
+        "ocr_049",
+        "ocr_050",
+        "ocr_056",
+        "ocr_057",
+        "ocr_058"
+      ],
+      "ocr_mask_padding": 3,
+      "sample_margin": 16,
+      "blend_radius": 5,
+      "blend_blur": 2
+    },
+    {
+      "id": "left-process-bg",
+      "plan_element_id": "left-process-bg-picture",
+      "bbox": [
+        22,
+        712,
+        940,
+        784
+      ],
+      "strategy": "horizontal-inpaint",
+      "ocr_mask_mode": "intersecting",
+      "exclude_ocr_ids": [
+        "ocr_028",
+        "ocr_049",
+        "ocr_050",
+        "ocr_056",
+        "ocr_057",
+        "ocr_058"
+      ],
+      "ocr_mask_padding": 3,
+      "sample_margin": 16,
+      "blend_radius": 5,
+      "blend_blur": 2
+    },
+    {
+      "id": "right-header-bg",
+      "plan_element_id": "right-header-bg-picture",
+      "bbox": [
+        956,
+        133,
+        1654,
+        192
+      ],
+      "strategy": "horizontal-inpaint",
+      "ocr_mask_mode": "intersecting",
+      "exclude_ocr_ids": [
+        "ocr_028",
+        "ocr_049",
+        "ocr_050",
+        "ocr_056",
+        "ocr_057",
+        "ocr_058"
+      ],
+      "ocr_mask_padding": 3,
+      "sample_margin": 16,
+      "blend_radius": 5,
+      "blend_blur": 2
+    },
+    {
+      "id": "right-project-bg",
+      "plan_element_id": "right-project-bg-picture",
+      "bbox": [
+        956,
+        200,
+        1654,
+        784
+      ],
+      "strategy": "sample-fill",
+      "ocr_mask_mode": "intersecting",
+      "exclude_ocr_ids": [
+        "ocr_028",
+        "ocr_049",
+        "ocr_050",
+        "ocr_056",
+        "ocr_057",
+        "ocr_058"
+      ],
+      "ocr_mask_padding": 3,
+      "sample_margin": 16,
+      "blend_radius": 5,
+      "blend_blur": 2
+    },
+    {
+      "id": "bottom-summary-bg",
+      "plan_element_id": "bottom-summary-bg-picture",
+      "bbox": [
+        22,
+        801,
+        1654,
+        918
+      ],
+      "strategy": "horizontal-inpaint",
+      "ocr_mask_mode": "intersecting",
+      "exclude_ocr_ids": [
+        "ocr_028",
+        "ocr_049",
+        "ocr_050",
+        "ocr_056",
+        "ocr_057",
+        "ocr_058"
+      ],
+      "ocr_mask_padding": 3,
+      "sample_margin": 16,
+      "blend_radius": 5,
+      "blend_blur": 2
+    }
+  ]
+}

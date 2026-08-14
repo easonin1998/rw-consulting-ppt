@@ -1,0 +1,170 @@
+{
+  "assets": [
+    {
+      "id": "header-city-wifi",
+      "visual_type": "smart_city_skyline_illustration",
+      "strategy": "generate_transparent",
+      "source_element_ids": ["skyline-0", "skyline-1", "skyline-2", "skyline-3", "skyline-4"],
+      "source_bbox_px": [0, 0, 333, 130],
+      "asset_id": "header-city-wifi",
+      "target_size_in": [2.15, 0.86],
+      "reason": "The Wi-Fi skyline has irregular building silhouettes and luminous illustration detail; generic rectangles lose the visual anchor."
+    },
+    {
+      "id": "header-5g-telecom",
+      "visual_type": "telecom_tower_5g_illustration",
+      "strategy": "generate_transparent",
+      "source_element_ids": ["top-5g", "circuit-0", "circuit-1", "circuit-2", "circuit-3"],
+      "source_bbox_px": [1300, 0, 1672, 130],
+      "asset_id": "header-5g-telecom",
+      "target_size_in": [2.35, 0.95],
+      "reason": "The 5G tower, signal rings, dimensional lettering, and circuit trails are image-like rather than faithful basic geometry."
+    },
+    {
+      "id": "density-achievement-trophy",
+      "visual_type": "gold_achievement_trophy",
+      "strategy": "generate_transparent",
+      "source_element_ids": ["card-1-pill-text"],
+      "source_bbox_px": [52, 409, 115, 450],
+      "asset_id": "achievement-trophy",
+      "target_size_in": [0.22, 0.22],
+      "reason": "The trophy is an illustrative 3D ornament. It is regenerated as a transparent asset while the achievement label remains editable."
+    },
+    {
+      "id": "network-quality-award-callout",
+      "visual_type": "award_callout_with_laurels",
+      "strategy": "generate_transparent",
+      "source_element_ids": ["card-2-award", "card-2-left-laurel", "card-2-right-laurel"],
+      "source_bbox_px": [385, 337, 652, 448],
+      "asset_id": "network-quality-award-callout",
+      "target_size_in": [1.95, 0.62],
+      "reason": "The laurel ornament is not a reliable generic shape. The editable measurement text remains separate."
+    },
+    {
+      "id": "smart-pole-illustration",
+      "visual_type": "smart_pole_detail_illustration",
+      "strategy": "generate_transparent",
+      "source_element_ids": ["smart-pole-art"],
+      "source_bbox_px": [842, 212, 920, 452],
+      "asset_id": "smart-pole-generated",
+      "target_size_in": [0.43, 1.32],
+      "reason": "The smart pole contains cameras, antenna geometry, and a screen that are too detailed for a source crop or generic redraw."
+    },
+    {
+      "id": "application-icon-set",
+      "visual_type": "application_icon_set",
+      "strategy": "generate_transparent",
+      "source_element_ids": ["app-0-symbol", "app-1-symbol", "app-2-symbol", "app-3-symbol"],
+      "source_bbox_px": [39, 527, 340, 626],
+      "asset_id": "app-medical-cross",
+      "target_size_in": [0.30, 0.30],
+      "reason": "The medical, education, satellite, and metro symbols were previously degraded into placeholder glyphs and must use transparent icon assets."
+    },
+    {
+      "id": "award-medal-pair",
+      "visual_type": "gold_medal_pair",
+      "strategy": "generate_transparent",
+      "source_element_ids": ["medal-0", "medal-1", "medal-0-ribbon", "medal-1-ribbon"],
+      "source_bbox_px": [365, 528, 587, 651],
+      "asset_id": "award-medal-left",
+      "target_size_in": [0.70, 0.97],
+      "reason": "Polished circular medals and ribbon tails are visual ornaments; award labels remain editable text above them."
+    },
+    {
+      "id": "flow-navigation-icons",
+      "visual_type": "technology_process_icon_sequence",
+      "strategy": "generate_transparent",
+      "source_element_ids": ["flow-0-symbol", "flow-1-symbol", "flow-2-symbol", "flow-3-symbol"],
+      "source_bbox_px": [46, 714, 929, 781],
+      "asset_id": "flow-tower",
+      "target_size_in": [0.30, 0.30],
+      "reason": "Tower, smart-scene cubes, fiber, and 6G emblem are semantic icons, not text glyphs. The native arrows and editable labels remain."
+    },
+    {
+      "id": "left-header-tower-icon",
+      "visual_type": "white_line_cellular_tower_icon",
+      "strategy": "generate_transparent",
+      "source_element_ids": ["left-header-icon-symbol"],
+      "source_bbox_px": [45, 145, 80, 179],
+      "asset_id": "status-tower",
+      "target_size_in": [0.23, 0.23],
+      "reason": "The left heading uses a semantic tower icon, not a ~ text glyph."
+    },
+    {
+      "id": "right-project-status-icons",
+      "visual_type": "status_icon_set",
+      "strategy": "generate_transparent",
+      "source_element_ids": ["right-header-icon-symbol", "ongoing-symbol", "reserve-symbol", "bottom-shield-symbol"],
+      "source_bbox_px": [979, 139, 1648, 917],
+      "asset_id": "status-city",
+      "target_size_in": [0.26, 0.26],
+      "reason": "City, crane, server, and shield icons carry meaning and must not remain as #, ~, or * placeholder text."
+    },
+    {
+      "id": "fiber-facility-icons",
+      "visual_type": "facility_icon_set",
+      "strategy": "generate_transparent",
+      "source_element_ids": ["fiber-0-symbol", "fiber-1-symbol", "fiber-2-symbol", "fiber-3-symbol"],
+      "source_bbox_px": [687, 593, 906, 661],
+      "asset_id": "facility-school",
+      "target_size_in": [0.22, 0.22],
+      "reason": "School, hospital, office, and industry-park icons must not remain as # placeholders above editable labels."
+    },
+    {
+      "id": "bottom-network-tower-icon",
+      "visual_type": "white_line_cellular_tower_icon",
+      "strategy": "generate_transparent",
+      "source_element_ids": ["bottom-tower-symbol"],
+      "source_bbox_px": [56, 813, 89, 854],
+      "asset_id": "status-tower",
+      "target_size_in": [0.25, 0.25],
+      "reason": "The footer tower icon is semantic and must not remain a ~ text glyph."
+    },
+    {
+      "id": "footer-network-city-scene",
+      "visual_type": "glowing_telecom_city_footer_illustration",
+      "strategy": "generate_transparent",
+      "source_inventory_ids": ["footer-network-city-scene"],
+      "source_bbox_px": [18, 800, 250, 925],
+      "asset_id": "footer-network-city-scene",
+      "target_size_in": [1.68, 0.82],
+      "reason": "Regenerate the footer telecommunications city as one transparent local illustration; do not reduce it to a circle and tower glyph."
+    },
+    {
+      "id": "footer-wifi-shield-emblem",
+      "visual_type": "glowing_wifi_shield_emblem",
+      "strategy": "generate_transparent",
+      "source_inventory_ids": ["footer-wifi-shield-emblem"],
+      "source_bbox_px": [250, 800, 348, 925],
+      "asset_id": "footer-wifi-shield-emblem",
+      "target_size_in": [0.65, 0.72],
+      "reason": "Regenerate the footer Wi-Fi shield as a transparent emblem rather than retaining the weak generic oval."
+    },
+    {
+      "id": "footer-fiber-stream",
+      "visual_type": "blue_fiber_optic_footer_ornament",
+      "strategy": "generate_transparent",
+      "source_inventory_ids": ["footer-fiber-stream"],
+      "source_bbox_px": [1340, 800, 1660, 925],
+      "asset_id": "footer-fiber-stream",
+      "target_size_in": [2.45, 0.82],
+      "reason": "Regenerate the luminous right-hand fiber stream as one transparent artwork layer."
+    },
+    {
+      "id": "structural-cards-and-charts",
+      "visual_type": "basic_powerpoint_geometry",
+      "strategy": "native_geometry",
+      "source_element_ids": ["left-panel", "right-panel", "left-header", "right-header", "project-ring", "top-connector-h", "bottom-connector-h"],
+      "source_bbox_px": [21, 129, 1654, 786],
+      "reason": "Cards, rules, connectors, gradients, and the ring chart are accurately represented as editable PowerPoint geometry."
+    },
+    {
+      "id": "minor-background-atmosphere",
+      "visual_type": "low_priority_decorative_glow",
+      "strategy": "skip_decorative",
+      "source_element_ids": [],
+      "source_bbox_px": [0, 0, 1672, 943],
+      "reason": "Very low-contrast atmospheric haze is optional and has no semantic value; do not introduce a raster full-slide background to retain it."
+    }
+  ]
+}

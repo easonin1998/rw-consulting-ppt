@@ -43,8 +43,17 @@ def rel(path: Path, base: Path) -> str:
 
 
 def powershell_join_path_arg(path: Path) -> str:
-    """render_pptx_qa.ps1 joins OutDir/Report with its cwd, so pass relative paths."""
-    return os.path.relpath(path.resolve(), SCRIPT_DIR.resolve())
+    """Use a relative path when possible, otherwise preserve cross-drive paths.
+
+    The installed skill can live on ``C:`` while the user's workspace lives on
+    another Windows drive. ``os.path.relpath`` raises for that valid layout,
+    but PowerShell's ``Join-Path`` accepts an absolute destination unchanged.
+    """
+    resolved = path.resolve()
+    try:
+        return os.path.relpath(resolved, SCRIPT_DIR.resolve())
+    except ValueError:
+        return str(resolved)
 
 
 def run_step(name: str, command: list[str], *, allow_warning_exit: bool = False) -> dict[str, Any]:

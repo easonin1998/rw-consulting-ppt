@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "plan": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source_reconstruction_plan.ring-native.json",
+  "review": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\visual_asset_review.json",
+  "inventory": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\generated-asset-candidates\\source_visual_inventory.json",
+  "source": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source.png",
+  "final_plan": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source_reconstruction_plan.transparent-assets.footer.json",
+  "summary": {
+    "warning_count": 0,
+    "high_confidence_plan_candidates": 22,
+    "inventory_regions": 3,
+    "generated_inventory_regions": 3
+  },
+  "artifacts": {
+    "candidates": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\visual-asset-workflow-v4\\visual_asset_candidates.json",
+    "plan_audit": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\visual-asset-workflow-v4\\visual_asset_review_report.json",
+    "inventory_audit": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\visual-asset-workflow-v4\\source_visual_inventory_report.json"
+  }
+}

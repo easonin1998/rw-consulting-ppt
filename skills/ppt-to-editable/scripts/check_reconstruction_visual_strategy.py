@@ -14,9 +14,11 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from visual_strategy_rules import (  # noqa: E402
+    GENERATED_TRANSPARENT_STRATEGIES,
     SOURCE_CROP_STRATEGIES,
     TEXTLESS_STRATEGIES,
     full_slide_textless_background_issue,
+    is_generated_transparent_strategy,
     is_high_risk_visual_type,
     is_native_strategy,
     normalized,
@@ -80,6 +82,13 @@ def is_textless_picture(element: dict[str, Any] | None) -> bool:
         return False
     source = element.get("source") if isinstance(element.get("source"), dict) else {}
     return normalized(source.get("kind", "")) in TEXTLESS_STRATEGIES
+
+
+def is_generated_transparent_picture(element: dict[str, Any] | None) -> bool:
+    if not element or element.get("type") != "picture":
+        return False
+    source = element.get("source") if isinstance(element.get("source"), dict) else {}
+    return normalized(source.get("kind", "")) in GENERATED_TRANSPARENT_STRATEGIES
 
 
 def is_text_element(element: dict[str, Any] | None) -> bool:
@@ -233,6 +242,21 @@ def check_region(region: dict[str, Any], element_map: dict[str, dict[str, Any]])
             text_overlays = [element_id for element_id in overlay_ids if is_text_element(element_map.get(element_id))]
             if not text_overlays:
                 warnings.append(warning(region, "textless_crop_text_overlay_missing", text_overlay_element_ids=overlay_ids))
+
+    if is_generated_transparent_strategy(expected):
+        generated_evidence = [
+            element_id
+            for element_id in evidence_ids
+            if is_generated_transparent_picture(element_map.get(element_id))
+        ]
+        if not generated_evidence:
+            warnings.append(
+                warning(
+                    region,
+                    "expected_generated_transparent_asset_missing",
+                    evidence_element_ids=evidence_ids,
+                )
+            )
 
     if expected in SOURCE_CROP_STRATEGIES and not evidence_ids:
         warnings.append(warning(region, "source_crop_evidence_missing"))

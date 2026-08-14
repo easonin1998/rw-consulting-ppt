@@ -1,0 +1,138 @@
+{
+  "status": "pass",
+  "plan": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source_reconstruction_plan.json",
+  "source": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source.png",
+  "steps": [
+    {
+      "name": "visual_strategy",
+      "command": [
+        "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Scripts\\python.exe",
+        "C:\\Users\\eason\\.codex\\skills\\ppt-to-editable\\scripts\\check_reconstruction_visual_strategy.py",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source_reconstruction_plan.json",
+        "--out",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa\\visual_strategy_report.json",
+        "--require-strategy-review"
+      ],
+      "returncode": 0,
+      "stdout": "{\"status\": \"pass\", \"regions\": 1, \"warning_count\": 0, \"warnings_by_type\": {}}",
+      "stderr": ""
+    },
+    {
+      "name": "text_fit",
+      "command": [
+        "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Scripts\\python.exe",
+        "C:\\Users\\eason\\.codex\\skills\\ppt-to-editable\\scripts\\check_reconstruction_plan_text_fit.py",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source_reconstruction_plan.json",
+        "--out",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa\\text_fit_report.json"
+      ],
+      "returncode": 0,
+      "stdout": "{\"status\": \"pass\", \"text_elements\": 91, \"warning_count\": 0, \"warnings_by_type\": {}}",
+      "stderr": ""
+    },
+    {
+      "name": "package",
+      "command": [
+        "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Scripts\\python.exe",
+        "C:\\Users\\eason\\.codex\\skills\\ppt-to-editable\\scripts\\package_reconstruction_deck.py",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\source_reconstruction_plan.json",
+        "--out",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa\\editable-output-advanced.pptx",
+        "--report",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa\\packaging_report.json",
+        "--pptx-deps",
+        ".venv-ocr-3-0\\Lib\\site-packages"
+      ],
+      "returncode": 0,
+      "stdout": "{\"slides\": 1, \"pictures\": 1, \"fullSlidePictures\": 0, \"nativeShapes\": 77, \"nativeLines\": 10, \"nativeArrowLines\": 3, \"nativeArrowheads\": 3, \"nativeDashedLines\": 4, \"nativeTables\": 0, \"nativeCharts\": 1, \"nativeDoughnutCharts\": 1, \"nativeGradientFills\": 11, \"editableTextBodies\": 91, \"semanticTextBlocks\": 0, \"mergedMultilineBlocks\": 2, \"splitTextBoxesPrevented\": 2, \"unwantedSplitTextBoxes\": 0, \"manualTextBodies\": 91, \"ocrDerivedTextBodies\": 0, \"lineTraceTextBodies\": 91, \"paragraphTraceTextBodies\": 0, \"textOverflowRiskBodies\": 0, \"croppedPictures\": 0, \"effectClearedObjects\": 87, \"effectXmlNodesCleared\": 87}",
+      "stderr": ""
+    },
+    {
+      "name": "inspect_editability",
+      "command": [
+        "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Scripts\\python.exe",
+        "C:\\Users\\eason\\.codex\\skills\\ppt-to-editable\\scripts\\inspect_pptx_editability.py",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa\\editable-output-advanced.pptx",
+        "--out",
+        "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa\\editability_report.json"
+      ],
+      "returncode": 0,
+      "stdout": "slides=1\npictures=1\nfullSlidePictures=0\neditableTextBodies=91\ntextShapes=168\nnativeShapes=77\nnativeTables=0\nnativeCharts=1\nnativeDoughnutCharts=1\nnativeGradientFills=11\nnativeTableCells=0\nnativeTableTextCells=0\nnoWrapTextBodies=91\nautoWrapTextBodies=0\nnoAutofitTextBodies=91\nautofitTextBodies=0\nnativeArrowLines=3\nnativeArrowheads=3\nnativeDashedLines=4",
+      "stderr": ""
+    }
+  ],
+  "total_warning_count": 0,
+  "visual_strategy": {
+    "status": "pass",
+    "regions": 1,
+    "warning_count": 0,
+    "warnings_by_type": {}
+  },
+  "text_fit": {
+    "status": "pass",
+    "text_elements": 91,
+    "warning_count": 0,
+    "warnings_by_type": {}
+  },
+  "packaging": {
+    "slides": 1,
+    "pictures": 1,
+    "fullSlidePictures": 0,
+    "nativeShapes": 77,
+    "nativeLines": 10,
+    "nativeArrowLines": 3,
+    "nativeArrowheads": 3,
+    "nativeDashedLines": 4,
+    "nativeTables": 0,
+    "nativeCharts": 1,
+    "nativeDoughnutCharts": 1,
+    "nativeGradientFills": 11,
+    "editableTextBodies": 91,
+    "semanticTextBlocks": 0,
+    "mergedMultilineBlocks": 2,
+    "splitTextBoxesPrevented": 2,
+    "unwantedSplitTextBoxes": 0,
+    "manualTextBodies": 91,
+    "ocrDerivedTextBodies": 0,
+    "lineTraceTextBodies": 91,
+    "paragraphTraceTextBodies": 0,
+    "textOverflowRiskBodies": 0,
+    "croppedPictures": 0,
+    "effectClearedObjects": 87,
+    "effectXmlNodesCleared": 87
+  },
+  "editability": {
+    "slides": 1,
+    "pictures": 1,
+    "fullSlidePictures": 0,
+    "editableTextBodies": 91,
+    "textShapes": 168,
+    "nativeShapes": 77,
+    "nativeTables": 0,
+    "nativeCharts": 1,
+    "nativeDoughnutCharts": 1,
+    "nativeGradientFills": 11,
+    "nativeTableCells": 0,
+    "nativeTableTextCells": 0,
+    "noWrapTextBodies": 91,
+    "autoWrapTextBodies": 0,
+    "noAutofitTextBodies": 91,
+    "autofitTextBodies": 0,
+    "nativeArrowLines": 3,
+    "nativeArrowheads": 3,
+    "nativeDashedLines": 4
+  },
+  "render": {
+    "status": "skipped"
+  },
+  "artifacts": {
+    "pptx": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa\\editable-output-advanced.pptx",
+    "visual_strategy_report": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa\\visual_strategy_report.json",
+    "text_fit_report": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa\\text_fit_report.json",
+    "packaging_report": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa\\packaging_report.json",
+    "editability_report": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa\\editability_report.json",
+    "render_report": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa\\render_report.json",
+    "comparison_html": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa\\visual-qa-comparison.html",
+    "qa_summary_md": "F:\\codex_project\\rw-consulting-ppt\\outputs\\communication-native-rebuild\\qa\\qa_summary.md"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "tool": "extract_source_crops.py",
+  "manifest": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\water\\source-crops.json",
+  "source_image": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\water\\source.png",
+  "source_size_px": [
+    1672,
+    941
+  ],
+  "out_dir": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\water\\crops",
+  "outputs": [
+    {
+      "id": "top-left-city",
+      "plan_element_id": "top-left-city-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\water\\crops\\top-left-city.png",
+      "requested_bbox_px": [
+        0,
+        0,
+        350,
+        144
+      ],
+      "source_crop_px": [
+        0,
+        0,
+        350,
+        144
+      ],
+      "width": 350,
+      "height": 144,
+      "alpha_mode": "plain",
+      "alpha_inset_px": null,
+      "source_kind": null,
+      "reason": null,
+      "warnings": [],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_px": 0,
+      "opaque_px": 50400,
+      "nontransparent_px": 50400,
+      "edge_nontransparent_fraction": 1.0
+    },
+    {
+      "id": "top-right-pipes",
+      "plan_element_id": "top-right-pipes-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\water\\crops\\top-right-pipes.png",
+      "requested_bbox_px": [
+        1270,
+        0,
+        1672,
+        144
+      ],
+      "source_crop_px": [
+        1270,
+        0,
+        1672,
+        144
+      ],
+      "width": 402,
+      "height": 144,
+      "alpha_mode": "plain",
+      "alpha_inset_px": null,
+      "source_kind": null,
+      "reason": null,
+      "warnings": [],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_px": 0,
+      "opaque_px": 57888,
+      "nontransparent_px": 57888,
+      "edge_nontransparent_fraction": 1.0
+    }
+  ],
+  "warnings": [],
+  "debug_sheet": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\water\\crop_debug_sheet.png"
+}

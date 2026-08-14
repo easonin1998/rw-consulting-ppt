@@ -1,0 +1,74 @@
+{
+  "tool": "extract_source_crops.py",
+  "manifest": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\source-crops.json",
+  "source_image": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\source.png",
+  "source_size_px": [
+    1672,
+    941
+  ],
+  "out_dir": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\crops",
+  "outputs": [
+    {
+      "id": "top-left-city",
+      "plan_element_id": "top-left-city-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\crops\\top-left-city.png",
+      "requested_bbox_px": [
+        0,
+        0,
+        330,
+        133
+      ],
+      "source_crop_px": [
+        0,
+        0,
+        330,
+        133
+      ],
+      "width": 330,
+      "height": 133,
+      "alpha_mode": "plain",
+      "alpha_inset_px": null,
+      "source_kind": null,
+      "reason": null,
+      "warnings": [],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_px": 0,
+      "opaque_px": 43890,
+      "nontransparent_px": 43890,
+      "edge_nontransparent_fraction": 1.0
+    },
+    {
+      "id": "top-right-tech",
+      "plan_element_id": "top-right-tech-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\crops\\top-right-tech.png",
+      "requested_bbox_px": [
+        1300,
+        0,
+        1672,
+        133
+      ],
+      "source_crop_px": [
+        1300,
+        0,
+        1672,
+        133
+      ],
+      "width": 372,
+      "height": 133,
+      "alpha_mode": "plain",
+      "alpha_inset_px": null,
+      "source_kind": null,
+      "reason": null,
+      "warnings": [],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_px": 0,
+      "opaque_px": 49476,
+      "nontransparent_px": 49476,
+      "edge_nontransparent_fraction": 1.0
+    }
+  ],
+  "warnings": [],
+  "debug_sheet": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\crop_debug_sheet.png"
+}

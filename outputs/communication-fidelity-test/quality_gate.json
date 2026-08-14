@@ -1,0 +1,136 @@
+{
+  "tool": "check_reconstruction_visual_strategy.py",
+  "status": "warnings",
+  "summary": {
+    "regions": 4,
+    "warning_count": 9,
+    "warnings_by_type": {
+      "structured_layout_rasterized_as_textless_crops": 1,
+      "local_source_crop_effective_ppi_too_low": 8
+    }
+  },
+  "warnings": [
+    {
+      "id": "fidelity",
+      "warning": "structured_layout_rasterized_as_textless_crops",
+      "text_count": 58,
+      "textless_crop_count": 6,
+      "textless_crop_area_ratio": 0.7768,
+      "native_structural_objects": 0,
+      "max_textless_crop_area_ratio": 0.55,
+      "min_native_structural_objects": 8
+    },
+    {
+      "id": "top-left-city-picture",
+      "warning": "local_source_crop_effective_ppi_too_low",
+      "element_id": "top-left-city-picture",
+      "effective_ppi": 125.4,
+      "minimum_ppi": 150.0,
+      "area_ratio": 0.0279,
+      "source_crop_px": [
+        0.0,
+        0.0,
+        330.0,
+        133.0
+      ]
+    },
+    {
+      "id": "top-right-tech-picture",
+      "warning": "local_source_crop_effective_ppi_too_low",
+      "element_id": "top-right-tech-picture",
+      "effective_ppi": 125.4,
+      "minimum_ppi": 150.0,
+      "area_ratio": 0.0314,
+      "source_crop_px": [
+        1300.0,
+        0.0,
+        1672.0,
+        133.0
+      ]
+    },
+    {
+      "id": "left-header-bg-picture",
+      "warning": "local_source_crop_effective_ppi_too_low",
+      "element_id": "left-header-bg-picture",
+      "effective_ppi": 125.4,
+      "minimum_ppi": 150.0,
+      "area_ratio": 0.0344,
+      "source_crop_px": [
+        22.0,
+        133.0,
+        940.0,
+        192.0
+      ]
+    },
+    {
+      "id": "left-cards-bg-picture",
+      "warning": "local_source_crop_effective_ppi_too_low",
+      "element_id": "left-cards-bg-picture",
+      "effective_ppi": 125.4,
+      "minimum_ppi": 150.0,
+      "area_ratio": 0.2938,
+      "source_crop_px": [
+        21.0,
+        200.0,
+        940.0,
+        703.0
+      ]
+    },
+    {
+      "id": "left-process-bg-picture",
+      "warning": "local_source_crop_effective_ppi_too_low",
+      "element_id": "left-process-bg-picture",
+      "effective_ppi": 125.4,
+      "minimum_ppi": 150.0,
+      "area_ratio": 0.042,
+      "source_crop_px": [
+        22.0,
+        712.0,
+        940.0,
+        784.0
+      ]
+    },
+    {
+      "id": "right-header-bg-picture",
+      "warning": "local_source_crop_effective_ppi_too_low",
+      "element_id": "right-header-bg-picture",
+      "effective_ppi": 125.4,
+      "minimum_ppi": 150.0,
+      "area_ratio": 0.0262,
+      "source_crop_px": [
+        956.0,
+        133.0,
+        1654.0,
+        192.0
+      ]
+    },
+    {
+      "id": "right-project-bg-picture",
+      "warning": "local_source_crop_effective_ppi_too_low",
+      "element_id": "right-project-bg-picture",
+      "effective_ppi": 125.4,
+      "minimum_ppi": 150.0,
+      "area_ratio": 0.2591,
+      "source_crop_px": [
+        956.0,
+        200.0,
+        1654.0,
+        784.0
+      ]
+    },
+    {
+      "id": "bottom-summary-bg-picture",
+      "warning": "local_source_crop_effective_ppi_too_low",
+      "element_id": "bottom-summary-bg-picture",
+      "effective_ppi": 125.4,
+      "minimum_ppi": 150.0,
+      "area_ratio": 0.1214,
+      "source_crop_px": [
+        22.0,
+        801.0,
+        1654.0,
+        918.0
+      ]
+    }
+  ]
+}

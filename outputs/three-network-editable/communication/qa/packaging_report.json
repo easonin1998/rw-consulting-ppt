@@ -1,0 +1,31 @@
+{
+  "status": "generated",
+  "pptx": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\communication\\futian-communication-editable.pptx",
+  "summary": {
+    "slides": 1,
+    "pictures": 8,
+    "fullSlidePictures": 0,
+    "nativeShapes": 0,
+    "nativeLines": 0,
+    "nativeArrowLines": 0,
+    "nativeArrowheads": 0,
+    "nativeDashedLines": 0,
+    "nativeTables": 0,
+    "editableTextBodies": 58,
+    "semanticTextBlocks": 1,
+    "mergedMultilineBlocks": 1,
+    "splitTextBoxesPrevented": 1,
+    "unwantedSplitTextBoxes": 0,
+    "manualTextBodies": 0,
+    "ocrDerivedTextBodies": 58,
+    "lineTraceTextBodies": 57,
+    "paragraphTraceTextBodies": 1,
+    "textOverflowRiskBodies": 0,
+    "croppedPictures": 0,
+    "effectClearedObjects": 0,
+    "effectXmlNodesCleared": 0
+  },
+  "limitations": [
+    "Detailed icons, chart rings, and connector artwork remain as source-derived local crops."
+  ]
+}

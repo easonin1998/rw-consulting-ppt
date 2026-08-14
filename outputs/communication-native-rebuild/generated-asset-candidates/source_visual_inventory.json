@@ -1,0 +1,31 @@
+{
+  "source_image": "../source.png",
+  "image_size_px": [1672, 941],
+  "scope": "high-importance source anchors that are absent from, or only weakly represented by, the native reconstruction plan",
+  "regions": [
+    {
+      "id": "footer-network-city-scene",
+      "visual_type": "glowing_telecom_city_footer_illustration",
+      "bbox_px": [18, 800, 250, 925],
+      "importance": "high",
+      "recommended_strategy": "generate_transparent",
+      "reason": "The tower, skyline, glowing platform, and connection rings are an illustrative footer anchor, not a small tower glyph."
+    },
+    {
+      "id": "footer-wifi-shield-emblem",
+      "visual_type": "glowing_wifi_shield_emblem",
+      "bbox_px": [250, 800, 348, 925],
+      "importance": "high",
+      "recommended_strategy": "generate_transparent",
+      "reason": "The large shield and Wi-Fi emblem carry the footer visual hierarchy; a white oval with a glyph is not faithful."
+    },
+    {
+      "id": "footer-fiber-stream",
+      "visual_type": "blue_fiber_optic_footer_ornament",
+      "bbox_px": [1340, 800, 1660, 925],
+      "importance": "high",
+      "recommended_strategy": "generate_transparent",
+      "reason": "The luminous fiber strands and circuit points are image-like artwork rather than native connector lines."
+    }
+  ]
+}

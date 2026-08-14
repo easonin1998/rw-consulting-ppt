@@ -1,0 +1,16 @@
+{
+  "python_runtime_gate": {
+    "probe_python_status": "passed",
+    "setup_required": false,
+    "auto_passed_existing_runtime": true
+  },
+  "conversion_mode_gate": {
+    "user_choice": "single-page-token-saving",
+    "basis": "User requested the same method as the prior single-image editable conversion."
+  },
+  "ocr_runtime_gate": {
+    "probe_ocr_runtime_status": "passed-text-usable",
+    "setup_required": false,
+    "auto_passed_existing_runtime": true
+  }
+}

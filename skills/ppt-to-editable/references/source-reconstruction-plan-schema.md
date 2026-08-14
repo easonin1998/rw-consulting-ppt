@@ -56,6 +56,136 @@ Element coordinates use inches unless a field explicitly ends in `_px`.
 
 Supported shapes include common PowerPoint shapes such as `rect`, `roundRect`, `oval`, `chevron`, and other shapes mapped by the packager.
 
+## Native Gradients
+
+Use a `gradient` object on a native shape when the source has a simple linear
+gradient that can be represented faithfully without a raster crop. The packager
+writes a PowerPoint-native DrawingML gradient, not a bitmap approximation.
+
+```json
+{
+  "id": "header-band",
+  "type": "shape",
+  "shape": "roundRect",
+  "x": 0.2,
+  "y": 1.0,
+  "w": 6.8,
+  "h": 0.5,
+  "stroke": "none",
+  "gradient": {
+    "angle": 0,
+    "stops": [
+      {"position": 0, "color": "#083FAD"},
+      {"position": 0.55, "color": "#176BE1"},
+      {"position": 1, "color": "#B8D8FF"}
+    ]
+  }
+}
+```
+
+Use native gradients only for simple fills such as header bands, pills, bars,
+or flat decorative discs. Keep textured illustrations, glow-heavy artwork, and
+source-specific gradient paths in the source asset bundle.
+
+## Native Doughnut Chart
+
+Use `doughnut_chart` for a true editable PowerPoint doughnut chart. Segment
+values remain chart data inside the PPTX; each segment may have a solid color or
+a native gradient object.
+
+```json
+{
+  "id": "project-donut",
+  "type": "doughnut_chart",
+  "x": 7.8,
+  "y": 2.8,
+  "w": 2.5,
+  "h": 2.5,
+  "hole_size": 58,
+  "first_slice_angle": 270,
+  "segments": [
+    {"label": "在建", "value": 10, "fill": {"angle": 45, "stops": [{"position": 0, "color": "#06A79F"}, {"position": 1, "color": "#0B7D94"}]}},
+    {"label": "储备", "value": 3, "fill": {"angle": 45, "stops": [{"position": 0, "color": "#3286F5"}, {"position": 1, "color": "#0B43B7"}]}}
+  ]
+}
+```
+
+## Fidelity-First Native Ring
+
+For an infographic ring where faithful shape, fixed hole size, segment gap, and
+gradient are more important than an embedded Excel data sheet, use `ring_chart`.
+It writes each segment as a native editable PowerPoint `blockArc` shape, avoiding
+chart plot-area margins and Office chart-style substitutions.
+
+```json
+{
+  "id": "project-ring",
+  "type": "ring_chart",
+  "x": 7.8,
+  "y": 2.8,
+  "w": 2.5,
+  "h": 2.5,
+  "rotation": 270,
+  "thickness": 0.34,
+  "gap_degrees": 1.2,
+  "segments": [
+    {"label": "在建", "value": 10, "fill": {"angle": 45, "stops": [{"position": 0, "color": "#06A79F"}, {"position": 1, "color": "#0B7D94"}]}},
+    {"label": "储备", "value": 3, "fill": {"angle": 45, "stops": [{"position": 0, "color": "#3286F5"}, {"position": 1, "color": "#0B43B7"}]}}
+  ]
+}
+```
+
+Use `ring_chart` for dashboard/infographic rings. Use `doughnut_chart` only when
+the recipient specifically needs to edit the embedded chart data in Excel.
+
+## Generated Transparent Asset Placement
+
+Use a generated transparent asset for a source-specific illustration, a detailed
+icon, glow-heavy ornament, award graphic, skyline, or other image-like anchor
+that would become visibly poor if rebuilt from generic PowerPoint geometry. Keep
+all surrounding labels and figures as native text/shape objects.
+
+The generated image belongs in the plan as a normal `picture` element and must
+declare its origin as `generated_transparent_asset`:
+
+```json
+{
+  "id": "header-5g-decoration",
+  "type": "picture",
+  "path": "generated-assets/assets/header-5g-decoration.png",
+  "x": 10.95,
+  "y": 0.04,
+  "w": 2.25,
+  "h": 0.95,
+  "source": {
+    "kind": "generated_transparent_asset",
+    "asset_id": "header-5g-decoration",
+    "effective_ppi_at_target_size": 300,
+    "reason": "A 5G tower/globe illustration is too detailed for a generic native redraw."
+  }
+}
+```
+
+Use `scripts/apply_generated_asset_placements.py` rather than manually editing
+the final output plan. It verifies alpha PNG quality and minimum PPI, removes
+replaced placeholder elements, rewrites matched `strategy_review` evidence to
+the inserted generated asset, and records the placement report. Placement
+records may use `fit: "contain"` plus `horizontal_anchor` (`left`, `center`,
+`right`) and `vertical_anchor` (`top`, `center`, `bottom`) to preserve the
+artwork's aspect ratio inside a reviewed target box.
+
+## Visual Asset Review
+
+For an image-driven reconstruction, maintain `visual_asset_review.json` beside
+the plan. Every important non-geometric visual anchor discovered by
+`discover_visual_asset_candidates.py` must receive a review record. A record
+contains an `id`, `visual_type`, `strategy`, `reason`, `source_bbox_px`, and any
+`source_element_ids`; `generate_transparent` also requires `asset_id` and
+`target_size_in`.
+
+Do not leave placeholder text glyphs such as `~`, `#`, `*`, or `o` to represent
+a tower, server, shield, medal, icon, or similarly meaningful visual asset.
+
 ## Line Element
 
 ```json

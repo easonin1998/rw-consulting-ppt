@@ -34,9 +34,17 @@ function Release-ComObject {
 }
 
 $pptxPath = Resolve-InputPath $Pptx
-$outPath = [System.IO.Path]::GetFullPath((Join-Path (Get-Location) $OutDir))
+$outPath = if ([System.IO.Path]::IsPathRooted($OutDir)) {
+  [System.IO.Path]::GetFullPath($OutDir)
+} else {
+  [System.IO.Path]::GetFullPath((Join-Path (Get-Location) $OutDir))
+}
 $reportPath = if ($Report) {
-  [System.IO.Path]::GetFullPath((Join-Path (Get-Location) $Report))
+  if ([System.IO.Path]::IsPathRooted($Report)) {
+    [System.IO.Path]::GetFullPath($Report)
+  } else {
+    [System.IO.Path]::GetFullPath((Join-Path (Get-Location) $Report))
+  }
 } else {
   Join-Path $outPath "render_report.json"
 }

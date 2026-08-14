@@ -1,0 +1,1375 @@
+{
+  "title": "OCR-derived reconstruction plan scaffold review manifest",
+  "source_image": "outputs\\three-network-editable\\electric\\source.png",
+  "source_ocr": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\electric\\ocr_results.json",
+  "status": "needs_human_or_agent_review",
+  "summary": {
+    "ocr_records": 68,
+    "text_elements": 68,
+    "omitted": 0,
+    "min_confidence": 0.5
+  },
+  "records": [
+    {
+      "ocr_id": "ocr_001",
+      "proposed_element_id": "ocr_001_text",
+      "text": "福田区新型电网现状情况",
+      "confidence": 0.9844804189421914,
+      "bbox_px": [
+        422,
+        38,
+        854,
+        69
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_002",
+      "proposed_element_id": "ocr_002_text",
+      "text": "新型电网布局均衡，供电质量安全可靠",
+      "confidence": 0.9973523441482993,
+      "bbox_px": [
+        146,
+        142,
+        490,
+        30
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_003",
+      "proposed_element_id": "ocr_003_text",
+      "text": "项目建设情况",
+      "confidence": 0.9976997176806132,
+      "bbox_px": [
+        1011,
+        140,
+        196,
+        33
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_004",
+      "proposed_element_id": "ocr_004_text",
+      "text": "捷",
+      "confidence": 0.5216891765594482,
+      "bbox_px": [
+        329,
+        211,
+        44,
+        46
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_005",
+      "proposed_element_id": "ocr_005_text",
+      "text": "变电站",
+      "confidence": 0.9997571905454,
+      "bbox_px": [
+        116,
+        222,
+        69,
+        25
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_006",
+      "proposed_element_id": "ocr_006_text",
+      "text": "10千伏线路",
+      "confidence": 0.993063728014628,
+      "bbox_px": [
+        393,
+        221,
+        113,
+        27
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_007",
+      "proposed_element_id": "ocr_007_text",
+      "text": "绿色电力",
+      "confidence": 0.9997934699058533,
+      "bbox_px": [
+        691,
+        221,
+        92,
+        27
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_008",
+      "proposed_element_id": "ocr_008_text",
+      "text": "26",
+      "confidence": 0.9997470378875732,
+      "bbox_px": [
+        1195,
+        230,
+        89,
+        64
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_009",
+      "proposed_element_id": "ocr_009_text",
+      "text": "198",
+      "confidence": 0.9998413920402527,
+      "bbox_px": [
+        1425,
+        227,
+        120,
+        64
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_010",
+      "proposed_element_id": "ocr_010_text",
+      "text": "个，总投资",
+      "confidence": 0.9989589214324951,
+      "bbox_px": [
+        1274,
+        248,
+        146,
+        45
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_011",
+      "proposed_element_id": "ocr_011_text",
+      "text": "35",
+      "confidence": 0.9995864629745483,
+      "bbox_px": [
+        98,
+        263,
+        71,
+        51
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_012",
+      "proposed_element_id": "ocr_012_text",
+      "text": "88座",
+      "confidence": 0.9992599089940389,
+      "bbox_px": [
+        629,
+        261,
+        98,
+        60
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_013",
+      "proposed_element_id": "ocr_013_text",
+      "text": "辖区新型电网项目共",
+      "confidence": 0.9984484248691134,
+      "bbox_px": [
+        961,
+        260,
+        222,
+        27
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_014",
+      "proposed_element_id": "ocr_014_text",
+      "text": "亿元",
+      "confidence": 0.9997353255748749,
+      "bbox_px": [
+        1543,
+        256,
+        55,
+        34
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_015",
+      "proposed_element_id": "ocr_015_text",
+      "text": "1007条",
+      "confidence": 0.9996777415275574,
+      "bbox_px": [
+        326,
+        270,
+        139,
+        59
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_016",
+      "proposed_element_id": "ocr_016_text",
+      "text": "座",
+      "confidence": 0.9998857975006104,
+      "bbox_px": [
+        168,
+        286,
+        21,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_017",
+      "proposed_element_id": "ocr_017_text",
+      "text": "电缆化率",
+      "confidence": 0.9987793117761612,
+      "bbox_px": [
+        499,
+        315,
+        66,
+        22
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_018",
+      "proposed_element_id": "ocr_018_text",
+      "text": "220千伏7座|110千伏28座",
+      "confidence": 0.9640939645469189,
+      "bbox_px": [
+        52,
+        328,
+        206,
+        20
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_019",
+      "proposed_element_id": "ocr_019_text",
+      "text": "装机37.1兆瓦",
+      "confidence": 0.9997996389865875,
+      "bbox_px": [
+        636,
+        319,
+        105,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_020",
+      "proposed_element_id": "ocr_020_text",
+      "text": "总长3539公里",
+      "confidence": 0.9996050298213959,
+      "bbox_px": [
+        332,
+        330,
+        108,
+        23
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_021",
+      "proposed_element_id": "ocr_021_text",
+      "text": "100%",
+      "confidence": 0.9993055909872055,
+      "bbox_px": [
+        497,
+        334,
+        69,
+        35
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_022",
+      "proposed_element_id": "ocr_022_text",
+      "text": "绿电消纳35.4亿千瓦时",
+      "confidence": 0.999329462647438,
+      "bbox_px": [
+        635,
+        352,
+        164,
+        23
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_023",
+      "proposed_element_id": "ocr_023_text",
+      "text": "28",
+      "confidence": 0.9995623230934143,
+      "bbox_px": [
+        177,
+        372,
+        30,
+        25
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_024",
+      "proposed_element_id": "ocr_024_text",
+      "text": "在建项目",
+      "confidence": 0.9992707520723343,
+      "bbox_px": [
+        1404,
+        373,
+        98,
+        29
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_025",
+      "proposed_element_id": "ocr_025_text",
+      "text": "占全市8.3%",
+      "confidence": 0.9963421140398298,
+      "bbox_px": [
+        637,
+        385,
+        132,
+        28
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_026",
+      "proposed_element_id": "ocr_026_text",
+      "text": "15个丨总投资 91亿元",
+      "confidence": 0.94705002506574,
+      "bbox_px": [
+        1401,
+        407,
+        222,
+        50
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_027",
+      "proposed_element_id": "ocr_027_text",
+      "text": "充电设施",
+      "confidence": 0.9998499900102615,
+      "bbox_px": [
+        391,
+        447,
+        87,
+        28
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_028",
+      "proposed_element_id": "ocr_028_text",
+      "text": "供电可靠性",
+      "confidence": 0.999602997303009,
+      "bbox_px": [
+        693,
+        447,
+        105,
+        25
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_029",
+      "proposed_element_id": "ocr_029_text",
+      "text": "项目总数",
+      "confidence": 0.9998616874217987,
+      "bbox_px": [
+        1046,
+        439,
+        82,
+        27
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_030",
+      "proposed_element_id": "ocr_030_text",
+      "text": "虚拟电厂",
+      "confidence": 0.9998991191387177,
+      "bbox_px": [
+        112,
+        449,
+        84,
+        28
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_031",
+      "proposed_element_id": "ocr_031_text",
+      "text": "26个",
+      "confidence": 0.8701431353886923,
+      "bbox_px": [
+        1046,
+        465,
+        89,
+        53
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_032",
+      "proposed_element_id": "ocr_032_text",
+      "text": "如智慧电网建设工程等",
+      "confidence": 0.9973977386951447,
+      "bbox_px": [
+        1404,
+        470,
+        179,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_033",
+      "proposed_element_id": "ocr_033_text",
+      "text": "1365座",
+      "confidence": 0.9993032574653625,
+      "bbox_px": [
+        343,
+        486,
+        117,
+        45
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_034",
+      "proposed_element_id": "ocr_034_text",
+      "text": "37户重要保供电用户",
+      "confidence": 0.9996290862560272,
+      "bbox_px": [
+        636,
+        485,
+        208,
+        48
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_035",
+      "proposed_element_id": "ocr_035_text",
+      "text": "1023",
+      "confidence": 0.9994689524173737,
+      "bbox_px": [
+        50,
+        506,
+        104,
+        44
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_036",
+      "proposed_element_id": "ocr_036_text",
+      "text": "个聚合资源",
+      "confidence": 0.9995110750198364,
+      "bbox_px": [
+        148,
+        520,
+        102,
+        31
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_037",
+      "proposed_element_id": "ocr_037_text",
+      "text": "充电桩6.5万个",
+      "confidence": 0.9931656718254089,
+      "bbox_px": [
+        347,
+        531,
+        122,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_038",
+      "proposed_element_id": "ocr_038_text",
+      "text": "占深圳18%|全市最多",
+      "confidence": 0.9764619415456598,
+      "bbox_px": [
+        641,
+        533,
+        164,
+        21
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_039",
+      "proposed_element_id": "ocr_039_text",
+      "text": "总投资",
+      "confidence": 0.9993922313054403,
+      "bbox_px": [
+        1057,
+        535,
+        61,
+        26
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_040",
+      "proposed_element_id": "ocr_040_text",
+      "text": "可调功率13.5万千瓦",
+      "confidence": 0.9984069520776923,
+      "bbox_px": [
+        51,
+        566,
+        162,
+        23
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_041",
+      "proposed_element_id": "ocr_041_text",
+      "text": "超充站135座",
+      "confidence": 0.9983111449650356,
+      "bbox_px": [
+        348,
+        559,
+        107,
+        20
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_042",
+      "proposed_element_id": "ocr_042_text",
+      "text": "198亿元",
+      "confidence": 0.9996988296508789,
+      "bbox_px": [
+        1025,
+        559,
+        132,
+        52
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_043",
+      "proposed_element_id": "ocr_043_text",
+      "text": "平均停电时间",
+      "confidence": 0.9996679027875265,
+      "bbox_px": [
+        637,
+        577,
+        89,
+        20
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_044",
+      "proposed_element_id": "ocr_044_text",
+      "text": "供电可靠率",
+      "confidence": 0.9996463537216187,
+      "bbox_px": [
+        769,
+        578,
+        76,
+        20
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_045",
+      "proposed_element_id": "ocr_045_text",
+      "text": "储备项目",
+      "confidence": 0.9997921288013458,
+      "bbox_px": [
+        1404,
+        577,
+        98,
+        28
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_046",
+      "proposed_element_id": "ocr_046_text",
+      "text": "占全市",
+      "confidence": 0.9978795448939005,
+      "bbox_px": [
+        360,
+        600,
+        46,
+        23
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_047",
+      "proposed_element_id": "ocr_047_text",
+      "text": "超充站占全市",
+      "confidence": 0.9357677201430002,
+      "bbox_px": [
+        485,
+        603,
+        59,
+        19
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_048",
+      "proposed_element_id": "ocr_048_text",
+      "text": "<2.5",
+      "confidence": 0.9980527311563492,
+      "bbox_px": [
+        643,
+        603,
+        68,
+        37
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_049",
+      "proposed_element_id": "ocr_049_text",
+      "text": "占全市11%",
+      "confidence": 0.9988457957903544,
+      "bbox_px": [
+        51,
+        619,
+        120,
+        35
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_050",
+      "proposed_element_id": "ocr_050_text",
+      "text": "13%",
+      "confidence": 0.9990699887275696,
+      "bbox_px": [
+        359,
+        622,
+        55,
+        30
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_051",
+      "proposed_element_id": "ocr_051_text",
+      "text": "12%",
+      "confidence": 0.9995743234952291,
+      "bbox_px": [
+        487,
+        622,
+        56,
+        30
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_052",
+      "proposed_element_id": "ocr_052_text",
+      "text": "%666'66<",
+      "confidence": 0.9792699590325356,
+      "bbox_px": [
+        755,
+        619,
+        105,
+        28
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_053",
+      "proposed_element_id": "ocr_053_text",
+      "text": "11个丨总投资107亿元",
+      "confidence": 0.971600204706192,
+      "bbox_px": [
+        1401,
+        617,
+        232,
+        45
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_054",
+      "proposed_element_id": "ocr_054_text",
+      "text": "分钟/户",
+      "confidence": 0.9958229511976242,
+      "bbox_px": [
+        660,
+        638,
+        54,
+        22
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_055",
+      "proposed_element_id": "ocr_055_text",
+      "text": "密度全市第一",
+      "confidence": 0.9895381331443787,
+      "bbox_px": [
+        390,
+        678,
+        104,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_056",
+      "proposed_element_id": "ocr_056_text",
+      "text": "客户满意度全市第一",
+      "confidence": 0.9979301227463616,
+      "bbox_px": [
+        671,
+        679,
+        161,
+        21
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_057",
+      "proposed_element_id": "ocr_057_text",
+      "text": "如粤东送深第三通道等",
+      "confidence": 0.9892180979251861,
+      "bbox_px": [
+        1404,
+        679,
+        183,
+        21
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_058",
+      "proposed_element_id": "ocr_058_text",
+      "text": "新型电力",
+      "confidence": 0.9998037815093994,
+      "bbox_px": [
+        137,
+        755,
+        92,
+        29
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_059",
+      "proposed_element_id": "ocr_059_text",
+      "text": "鑫",
+      "confidence": 0.5130235552787781,
+      "bbox_px": [
+        287,
+        752,
+        44,
+        66
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_060",
+      "proposed_element_id": "ocr_060_text",
+      "text": "主干电网",
+      "confidence": 0.9963653832674026,
+      "bbox_px": [
+        348,
+        762,
+        82,
+        28
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_061",
+      "proposed_element_id": "ocr_061_text",
+      "text": "配电网",
+      "confidence": 0.9994656244913737,
+      "bbox_px": [
+        586,
+        764,
+        64,
+        25
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_062",
+      "proposed_element_id": "ocr_062_text",
+      "text": "智能微电网",
+      "confidence": 0.9993679523468018,
+      "bbox_px": [
+        783,
+        764,
+        99,
+        24
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_063",
+      "proposed_element_id": "ocr_063_text",
+      "text": "系统架构",
+      "confidence": 0.9981820732355118,
+      "bbox_px": [
+        138,
+        786,
+        92,
+        27
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_064",
+      "proposed_element_id": "ocr_064_text",
+      "text": "图可",
+      "confidence": 0.633863091468811,
+      "bbox_px": [
+        731,
+        782,
+        49,
+        34
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_065",
+      "proposed_element_id": "ocr_065_text",
+      "text": "强力支撑",
+      "confidence": 0.9993641376495361,
+      "bbox_px": [
+        346,
+        792,
+        83,
+        28
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_066",
+      "proposed_element_id": "ocr_066_text",
+      "text": "高效联通",
+      "confidence": 0.9994535595178604,
+      "bbox_px": [
+        575,
+        793,
+        85,
+        27
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_067",
+      "proposed_element_id": "ocr_067_text",
+      "text": "有效补充",
+      "confidence": 0.999257892370224,
+      "bbox_px": [
+        785,
+        790,
+        88,
+        32
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    },
+    {
+      "ocr_id": "ocr_068",
+      "proposed_element_id": "ocr_068_text",
+      "text": "总体上，福田区已基本形成“主干输电强支撑、配电联通高效率、智能微电网有效补充”的新型电力体系，",
+      "confidence": 0.9909076272173131,
+      "bbox_px": [
+        201,
+        892,
+        1234,
+        33
+      ],
+      "review_status": "needs_review",
+      "allowed_actions": [
+        "accept",
+        "correct",
+        "omit",
+        "merge_into_semantic_block",
+        "keep_in_background"
+      ]
+    }
+  ],
+  "omitted_records": []
+}

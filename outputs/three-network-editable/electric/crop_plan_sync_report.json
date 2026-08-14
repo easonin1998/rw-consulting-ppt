@@ -1,0 +1,108 @@
+{
+  "tool": "apply_crop_report_to_plan.py",
+  "plan": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\electric\\source_reconstruction_plan.pre-crops.json",
+  "out": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\electric\\source_reconstruction_plan.json",
+  "crop_reports": [
+    "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\electric\\crop_report.json",
+    "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\electric\\textless_report.json"
+  ],
+  "updated": [
+    {
+      "crop_id": "top-left-city",
+      "element_id": "top-left-city-picture",
+      "old_path": "crops/top-left-city.png",
+      "new_path": "crops/top-left-city.png",
+      "source_crop_px": [
+        0,
+        0,
+        370,
+        128
+      ]
+    },
+    {
+      "crop_id": "top-right-grid",
+      "element_id": "top-right-grid-picture",
+      "old_path": "crops/top-right-grid.png",
+      "new_path": "crops/top-right-grid.png",
+      "source_crop_px": [
+        1280,
+        0,
+        1672,
+        128
+      ]
+    },
+    {
+      "crop_id": "left-header-bg",
+      "element_id": "left-header-bg-picture",
+      "old_path": "textless/left-header-bg.png",
+      "new_path": "textless/left-header-bg.png",
+      "source_crop_px": [
+        22,
+        129,
+        901,
+        183
+      ]
+    },
+    {
+      "crop_id": "left-cards-bg",
+      "element_id": "left-cards-bg-picture",
+      "old_path": "textless/left-cards-bg.png",
+      "new_path": "textless/left-cards-bg.png",
+      "source_crop_px": [
+        23,
+        196,
+        900,
+        712
+      ]
+    },
+    {
+      "crop_id": "left-process-bg",
+      "element_id": "left-process-bg-picture",
+      "old_path": "textless/left-process-bg.png",
+      "new_path": "textless/left-process-bg.png",
+      "source_crop_px": [
+        22,
+        731,
+        900,
+        846
+      ]
+    },
+    {
+      "crop_id": "right-header-bg",
+      "element_id": "right-header-bg-picture",
+      "old_path": "textless/right-header-bg.png",
+      "new_path": "textless/right-header-bg.png",
+      "source_crop_px": [
+        919,
+        129,
+        1658,
+        183
+      ]
+    },
+    {
+      "crop_id": "right-project-bg",
+      "element_id": "right-project-bg-picture",
+      "old_path": "textless/right-project-bg.png",
+      "new_path": "textless/right-project-bg.png",
+      "source_crop_px": [
+        919,
+        196,
+        1658,
+        846
+      ]
+    },
+    {
+      "crop_id": "bottom-summary-bg",
+      "element_id": "bottom-summary-bg-picture",
+      "old_path": "textless/bottom-summary-bg.png",
+      "new_path": "textless/bottom-summary-bg.png",
+      "source_crop_px": [
+        22,
+        871,
+        1658,
+        940
+      ]
+    }
+  ],
+  "warnings": []
+}

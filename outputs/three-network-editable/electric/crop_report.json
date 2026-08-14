@@ -1,0 +1,74 @@
+{
+  "tool": "extract_source_crops.py",
+  "manifest": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\electric\\source-crops.json",
+  "source_image": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\electric\\source.png",
+  "source_size_px": [
+    1672,
+    941
+  ],
+  "out_dir": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\electric\\crops",
+  "outputs": [
+    {
+      "id": "top-left-city",
+      "plan_element_id": "top-left-city-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\electric\\crops\\top-left-city.png",
+      "requested_bbox_px": [
+        0,
+        0,
+        370,
+        128
+      ],
+      "source_crop_px": [
+        0,
+        0,
+        370,
+        128
+      ],
+      "width": 370,
+      "height": 128,
+      "alpha_mode": "plain",
+      "alpha_inset_px": null,
+      "source_kind": null,
+      "reason": null,
+      "warnings": [],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_px": 0,
+      "opaque_px": 47360,
+      "nontransparent_px": 47360,
+      "edge_nontransparent_fraction": 1.0
+    },
+    {
+      "id": "top-right-grid",
+      "plan_element_id": "top-right-grid-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\electric\\crops\\top-right-grid.png",
+      "requested_bbox_px": [
+        1280,
+        0,
+        1672,
+        128
+      ],
+      "source_crop_px": [
+        1280,
+        0,
+        1672,
+        128
+      ],
+      "width": 392,
+      "height": 128,
+      "alpha_mode": "plain",
+      "alpha_inset_px": null,
+      "source_kind": null,
+      "reason": null,
+      "warnings": [],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_px": 0,
+      "opaque_px": 50176,
+      "nontransparent_px": 50176,
+      "edge_nontransparent_fraction": 1.0
+    }
+  ],
+  "warnings": [],
+  "debug_sheet": "F:\\codex_project\\rw-consulting-ppt\\outputs\\three-network-editable\\electric\\crop_debug_sheet.png"
+}

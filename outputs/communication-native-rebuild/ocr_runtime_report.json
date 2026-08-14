@@ -1,0 +1,59 @@
+{
+  "tool": "preflight_ocr_runtime.py",
+  "python": "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Scripts\\python.exe",
+  "python_version": "3.12.13 (main, Mar  3 2026, 15:01:35) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "deps": "F:\\codex_project\\rw-consulting-ppt\\.deps\\ppt-to-editable-ocr",
+  "added_paths": [],
+  "imports": {
+    "rapidocr_onnxruntime": {
+      "available": true,
+      "file": "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Lib\\site-packages\\rapidocr_onnxruntime\\__init__.py",
+      "version": null
+    },
+    "onnxruntime": {
+      "available": true,
+      "file": "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Lib\\site-packages\\onnxruntime\\__init__.py",
+      "version": "1.28.0"
+    },
+    "numpy": {
+      "available": true,
+      "file": "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Lib\\site-packages\\numpy\\__init__.py",
+      "version": "1.26.4"
+    },
+    "cv2": {
+      "available": true,
+      "file": "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Lib\\site-packages\\cv2\\__init__.py",
+      "version": "4.11.0"
+    },
+    "PIL": {
+      "available": true,
+      "file": "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Lib\\site-packages\\PIL\\__init__.py",
+      "version": "12.3.0"
+    },
+    "shapely": {
+      "available": true,
+      "file": "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Lib\\site-packages\\shapely\\__init__.py",
+      "version": "2.1.2"
+    },
+    "shapely.geometry": {
+      "available": true,
+      "file": "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Lib\\site-packages\\shapely\\geometry\\__init__.py",
+      "version": null
+    },
+    "pyclipper": {
+      "available": true,
+      "file": "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Lib\\site-packages\\pyclipper\\__init__.py",
+      "version": "1.4.0"
+    },
+    "yaml": {
+      "available": true,
+      "file": "F:\\codex_project\\rw-consulting-ppt\\.venv-ocr-3-0\\Lib\\site-packages\\yaml\\__init__.py",
+      "version": "6.0.3"
+    }
+  },
+  "status": {
+    "ocr_ready": true,
+    "missing_modules": []
+  }
+}

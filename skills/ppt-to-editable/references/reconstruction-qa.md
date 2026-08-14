@@ -75,6 +75,8 @@ Compare the source image and rendered PNG. Specifically check:
 - no crop boxes that include nearby text;
 - no visible patch squares from preserved source backgrounds;
 - no native shape drift for arrows, badges, bars, or process cards;
+- simple source gradients are native `a:gradFill` fills rather than flattened screenshots;
+- doughnut/pie visuals that communicate editable values use native PowerPoint charts, with segment data retained;
 - no missing arrowheads, broken route lines, erased connectors, missing step markers, clipped icons, or missing card edges after textless crop cleanup;
 - no template-like native redraw for curved connectors, bracket arrows, side path modules, or icon-connected navigation paths;
 - no complex artwork region redrawn natively when a crop would preserve the source better;

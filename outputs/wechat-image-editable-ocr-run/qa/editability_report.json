@@ -1,0 +1,41 @@
+{
+  "pptx": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\futian-computing-network-editable.pptx",
+  "summary": {
+    "slides": 1,
+    "pictures": 8,
+    "fullSlidePictures": 0,
+    "editableTextBodies": 54,
+    "textShapes": 59,
+    "nativeShapes": 5,
+    "nativeTables": 0,
+    "nativeTableCells": 0,
+    "nativeTableTextCells": 0,
+    "noWrapTextBodies": 54,
+    "autoWrapTextBodies": 0,
+    "noAutofitTextBodies": 54,
+    "autofitTextBodies": 0,
+    "nativeArrowLines": 0,
+    "nativeArrowheads": 0,
+    "nativeDashedLines": 0
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "pictures": 8,
+      "fullSlidePictures": 0,
+      "editableTextBodies": 54,
+      "textShapes": 59,
+      "nativeShapes": 5,
+      "nativeTables": 0,
+      "nativeTableCells": 0,
+      "nativeTableTextCells": 0,
+      "noWrapTextBodies": 54,
+      "autoWrapTextBodies": 0,
+      "noAutofitTextBodies": 54,
+      "autofitTextBodies": 0,
+      "nativeArrowLines": 0,
+      "nativeArrowheads": 0,
+      "nativeDashedLines": 0
+    }
+  ]
+}

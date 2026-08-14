@@ -1,0 +1,571 @@
+{
+  "tool": "make_textless_crops.py",
+  "manifest": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\textless-crops.json",
+  "source_image": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\source.png",
+  "source_size_px": [
+    1672,
+    941
+  ],
+  "out_dir": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\textless",
+  "outputs": [
+    {
+      "id": "left-header-bg",
+      "plan_element_id": "left-header-bg-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\textless\\left-header-bg.png",
+      "requested_bbox_px": [
+        23,
+        129,
+        946,
+        184
+      ],
+      "source_crop_px": [
+        23,
+        129,
+        946,
+        184
+      ],
+      "width": 923,
+      "height": 55,
+      "strategy": "horizontal-inpaint",
+      "source_kind": "source_textless_crop",
+      "reason": "Left section header uses source-specific icon and gradient bar; remove the title and overlay editable text.",
+      "mask_count": 1,
+      "manual_mask_count": 0,
+      "ocr_mask_count": 1,
+      "ocr_mask_ids": [
+        "ocr_002"
+      ],
+      "relative_text_masks_px": [
+        [
+          58,
+          9,
+          570,
+          49
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "id": "right-header-bg",
+      "plan_element_id": "right-header-bg-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\textless\\right-header-bg.png",
+      "requested_bbox_px": [
+        962,
+        130,
+        1654,
+        184
+      ],
+      "source_crop_px": [
+        962,
+        130,
+        1654,
+        184
+      ],
+      "width": 692,
+      "height": 54,
+      "strategy": "horizontal-inpaint",
+      "source_kind": "source_textless_crop",
+      "reason": "Right section header uses source-specific icon and gradient bar; remove the title and overlay editable text.",
+      "mask_count": 1,
+      "manual_mask_count": 0,
+      "ocr_mask_count": 1,
+      "ocr_mask_ids": [
+        "ocr_003"
+      ],
+      "relative_text_masks_px": [
+        [
+          63,
+          8,
+          250,
+          48
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "id": "left-cards-bg",
+      "plan_element_id": "left-cards-bg-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\textless\\left-cards-bg.png",
+      "requested_bbox_px": [
+        31,
+        196,
+        937,
+        709
+      ],
+      "source_crop_px": [
+        31,
+        196,
+        937,
+        709
+      ],
+      "width": 906,
+      "height": 513,
+      "strategy": "sample-fill",
+      "source_kind": "source_textless_crop",
+      "reason": "Six metric cards contain dense icons, charts, mini donut graphics, and source-specific decorative styling; keep the visual module as a local textless crop and overlay reviewed editable text.",
+      "mask_count": 30,
+      "manual_mask_count": 1,
+      "ocr_mask_count": 29,
+      "ocr_mask_ids": [
+        "ocr_004",
+        "ocr_005",
+        "ocr_006",
+        "ocr_009",
+        "ocr_012",
+        "ocr_013",
+        "ocr_014",
+        "ocr_015",
+        "ocr_016",
+        "ocr_017",
+        "ocr_018",
+        "ocr_019",
+        "ocr_020",
+        "ocr_023",
+        "ocr_024",
+        "ocr_028",
+        "ocr_029",
+        "ocr_030",
+        "ocr_031",
+        "ocr_032",
+        "ocr_033",
+        "ocr_034",
+        "ocr_037",
+        "ocr_039",
+        "ocr_041",
+        "ocr_044",
+        "ocr_045",
+        "ocr_046",
+        "ocr_048"
+      ],
+      "relative_text_masks_px": [
+        [
+          177,
+          324,
+          223,
+          382
+        ],
+        [
+          46,
+          10,
+          176,
+          42
+        ],
+        [
+          436,
+          15,
+          529,
+          47
+        ],
+        [
+          674,
+          15,
+          785,
+          47
+        ],
+        [
+          118,
+          40,
+          230,
+          99
+        ],
+        [
+          421,
+          56,
+          580,
+          118
+        ],
+        [
+          636,
+          56,
+          852,
+          115
+        ],
+        [
+          27,
+          98,
+          323,
+          126
+        ],
+        [
+          66,
+          131,
+          131,
+          156
+        ],
+        [
+          255,
+          131,
+          321,
+          157
+        ],
+        [
+          422,
+          122,
+          548,
+          154
+        ],
+        [
+          637,
+          122,
+          778,
+          154
+        ],
+        [
+          439,
+          163,
+          533,
+          199
+        ],
+        [
+          646,
+          164,
+          770,
+          196
+        ],
+        [
+          4,
+          227,
+          381,
+          252
+        ],
+        [
+          2,
+          242,
+          350,
+          272
+        ],
+        [
+          49,
+          291,
+          178,
+          326
+        ],
+        [
+          386,
+          293,
+          515,
+          325
+        ],
+        [
+          652,
+          293,
+          781,
+          325
+        ],
+        [
+          84,
+          332,
+          191,
+          380
+        ],
+        [
+          423,
+          334,
+          555,
+          377
+        ],
+        [
+          630,
+          332,
+          736,
+          371
+        ],
+        [
+          734,
+          326,
+          859,
+          370
+        ],
+        [
+          408,
+          381,
+          554,
+          409
+        ],
+        [
+          82,
+          386,
+          239,
+          414
+        ],
+        [
+          817,
+          418,
+          873,
+          447
+        ],
+        [
+          624,
+          432,
+          695,
+          461
+        ],
+        [
+          722,
+          432,
+          781,
+          462
+        ],
+        [
+          804,
+          438,
+          887,
+          467
+        ],
+        [
+          647,
+          476,
+          844,
+          505
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "id": "left-process-bg",
+      "plan_element_id": "left-process-bg-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\textless\\left-process-bg.png",
+      "requested_bbox_px": [
+        24,
+        713,
+        936,
+        799
+      ],
+      "source_crop_px": [
+        24,
+        713,
+        936,
+        799
+      ],
+      "width": 912,
+      "height": 86,
+      "strategy": "horizontal-inpaint",
+      "source_kind": "source_textless_crop",
+      "reason": "Bottom left process strip uses icon cards, arrows, gradients, and source-specific symbols; preserve it as a textless crop with editable labels.",
+      "mask_count": 4,
+      "manual_mask_count": 0,
+      "ocr_mask_count": 4,
+      "ocr_mask_ids": [
+        "ocr_049",
+        "ocr_050",
+        "ocr_051",
+        "ocr_052"
+      ],
+      "relative_text_masks_px": [
+        [
+          74,
+          18,
+          194,
+          57
+        ],
+        [
+          276,
+          27,
+          398,
+          60
+        ],
+        [
+          512,
+          27,
+          632,
+          60
+        ],
+        [
+          750,
+          26,
+          889,
+          58
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "id": "right-project-bg",
+      "plan_element_id": "right-project-bg-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\textless\\right-project-bg.png",
+      "requested_bbox_px": [
+        962,
+        184,
+        1646,
+        802
+      ],
+      "source_crop_px": [
+        962,
+        184,
+        1646,
+        802
+      ],
+      "width": 684,
+      "height": 618,
+      "strategy": "sample-fill",
+      "source_kind": "source_textless_crop",
+      "reason": "Project panel combines donut chart, connector path, cards, icons, and gradients; preserve the visual system as a local textless crop and overlay all project figures/text.",
+      "mask_count": 16,
+      "manual_mask_count": 0,
+      "ocr_mask_count": 16,
+      "ocr_mask_ids": [
+        "ocr_007",
+        "ocr_008",
+        "ocr_010",
+        "ocr_011",
+        "ocr_021",
+        "ocr_022",
+        "ocr_025",
+        "ocr_026",
+        "ocr_027",
+        "ocr_035",
+        "ocr_036",
+        "ocr_038",
+        "ocr_040",
+        "ocr_042",
+        "ocr_043",
+        "ocr_047"
+      ],
+      "relative_text_masks_px": [
+        [
+          259,
+          29,
+          493,
+          110
+        ],
+        [
+          476,
+          32,
+          598,
+          104
+        ],
+        [
+          50,
+          55,
+          268,
+          102
+        ],
+        [
+          580,
+          52,
+          643,
+          102
+        ],
+        [
+          445,
+          181,
+          550,
+          218
+        ],
+        [
+          444,
+          218,
+          675,
+          264
+        ],
+        [
+          115,
+          251,
+          202,
+          285
+        ],
+        [
+          113,
+          276,
+          206,
+          339
+        ],
+        [
+          445,
+          271,
+          615,
+          302
+        ],
+        [
+          122,
+          347,
+          190,
+          383
+        ],
+        [
+          93,
+          372,
+          229,
+          433
+        ],
+        [
+          443,
+          385,
+          546,
+          423
+        ],
+        [
+          375,
+          414,
+          395,
+          433
+        ],
+        [
+          442,
+          425,
+          582,
+          468
+        ],
+        [
+          565,
+          423,
+          671,
+          469
+        ],
+        [
+          443,
+          476,
+          614,
+          506
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "id": "bottom-summary-bg",
+      "plan_element_id": "bottom-summary-bg-picture",
+      "output_path": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\textless\\bottom-summary-bg.png",
+      "requested_bbox_px": [
+        24,
+        818,
+        1648,
+        923
+      ],
+      "source_crop_px": [
+        24,
+        818,
+        1648,
+        923
+      ],
+      "width": 1624,
+      "height": 105,
+      "strategy": "horizontal-inpaint",
+      "source_kind": "source_textless_crop",
+      "reason": "Bottom conclusion band includes source-specific chip/server artwork and a gradient frame; remove text but preserve decorative anchors.",
+      "mask_count": 2,
+      "manual_mask_count": 0,
+      "ocr_mask_count": 2,
+      "ocr_mask_ids": [
+        "ocr_053",
+        "ocr_055"
+      ],
+      "relative_text_masks_px": [
+        [
+          386,
+          14,
+          1230,
+          53
+        ],
+        [
+          260,
+          57,
+          1357,
+          94
+        ]
+      ],
+      "warnings": []
+    }
+  ],
+  "warnings": [],
+  "debug_sheet": "F:\\codex_project\\rw-consulting-ppt\\outputs\\wechat-image-editable-ocr-run\\textless_debug_sheet.png"
+}
