@@ -36,6 +36,25 @@ The second step is needed because Feishu normally sends `@机器人` and an imag
 
 The event listener returns immediately and queues the conversion, avoiding the 3-second event timeout. It stores message IDs in `outputs/feishu-runs/jobs.sqlite3` for idempotency. Source images, logs, and PPTX files are kept under `outputs/feishu-runs/` and are ignored by Git.
 
+## Start Automatically After Login
+
+The supplied Task Scheduler installer is the supported persistent setup for a ChatGPT-authenticated Codex CLI. It creates an **At log on** task under the current Windows user, starts it immediately, and restarts it up to three times after an unexpected exit. It deliberately does not run as `SYSTEM` or before sign-in because Codex CLI's ChatGPT credentials belong to the signed-in Windows user.
+
+Once, in a normal PowerShell window from the repository root, run:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\ppt-to-editable\scripts\install_feishu_ppt_bot_task.ps1
+```
+
+Verify it without sending an image:
+
+```powershell
+Get-ScheduledTask -TaskName SuperChun-Feishu-PPT-Bot | Select-Object TaskName, State
+Get-Content .\outputs\feishu-runs\bot-service.log -Tail 30
+```
+
+After this one-time installation, signing in to Windows starts the bot automatically; opening PowerShell is unnecessary. A Codex CLI login remains a one-time, per-Windows-user operation, though you may need to authenticate interactively again if that login expires or is explicitly revoked. To remove the automatic start later, run `Unregister-ScheduledTask -TaskName SuperChun-Feishu-PPT-Bot -Confirm:$false` in a normal PowerShell window.
+
 ## Security
 
 Do not place App Secrets or incoming Webhook URLs in Git, prompts, or documentation. If a credential has been shared in chat or a screenshot, rotate it in the Feishu developer console after local verification.

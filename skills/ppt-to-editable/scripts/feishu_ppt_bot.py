@@ -541,7 +541,8 @@ def start_service(settings: Settings) -> None:
     bot = FeishuPptBot(settings)
     bot.runner.check()
     dispatcher = lark.EventDispatcherHandler.builder("", "").register_p2_im_message_receive_v1(bot.handle_event).build()
-    client = lark.ws.Client(settings.app_id, settings.app_secret, event_handler=dispatcher, log_level=lark.LogLevel.INFO)
+    # INFO includes long-connection details that are not useful in a durable task log.
+    client = lark.ws.Client(settings.app_id, settings.app_secret, event_handler=dispatcher, log_level=lark.LogLevel.WARN)
     client.start()
 
 
