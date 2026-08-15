@@ -6,3 +6,4 @@ numpy<2
 shapely
 opencv-python-headless
 pyclipper
+lark-oapi>=1.4.0

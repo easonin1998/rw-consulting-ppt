@@ -1,0 +1,41 @@
+# Feishu Editable-PPT Bot
+
+The service in `scripts/feishu_ppt_bot.py` receives a group image, starts the normal single-image `ppt-to-editable` workflow, then replies to the original message with the final editable `.pptx`.
+
+It deliberately uses the Feishu enterprise-app long connection rather than an incoming group Webhook. An incoming Webhook can post messages to a group but cannot receive `@bot` image events. Long connection needs no public callback URL, but it does need a continuously running local process and a working Codex CLI runtime.
+
+## Local Setup
+
+1. Copy `.env.example` to `.env` in this skill directory and set `FEISHU_APP_ID` and `FEISHU_APP_SECRET`. The real file is Git-ignored.
+2. Install the skill requirements in the existing `.venv-ocr-3-0` Python environment used to launch the service. This is the proven OCR/PPTX runtime; do not probe or fall back to the lightweight project `.venv`.
+3. Run `scripts/run_feishu_ppt_bot.ps1 -verify-feishu` to check the SDK and app credentials without sending a message. Then ensure a standalone `codex` CLI is executable for the service account and is already authenticated; run `scripts/run_feishu_ppt_bot.ps1 -check` before starting the service. The bot invokes Codex with `--approve-for-me` inside this repository, so it can write the per-message conversion run under `outputs/feishu-runs/`.
+4. Start `scripts/run_feishu_ppt_bot.ps1`. Keep this process running; use a Windows service or Task Scheduler for persistent operation.
+
+If `-check` reports that Codex is not authenticated, run the standalone CLI's interactive login once in a visible terminal, for example `F:\codex_project\rw-consulting-ppt\.tooling\codex-cli\node_modules\.bin\codex.cmd login --device-auth`. The bot deliberately refuses to start without this health check so it cannot acknowledge a group image and then fail the conversion later.
+
+## Feishu Console Setup
+
+These console settings cannot be changed with an App ID and App Secret alone:
+
+1. In the enterprise self-built app, enable **Bot** capability.
+2. Add event `im.message.receive_v1` and choose **long connection** as the delivery mode.
+3. Grant the scopes needed for group @ messages, the follow-up image, message resources, and file replies:
+   - `im:message.group_at_msg.include_bot:readonly` (receive group messages that mention the bot);
+   - `im:message.group_msg` (receive the separately sent follow-up image in a group; this is required for the normal Feishu desktop `@bot` then image flow);
+   - the current **read/upload image or file resources** scope;
+   - the current **send/reply IM messages as bot** scope.
+4. Publish the app in the tenant and add its bot to the target group.
+
+The bot accepts either a group image that carries a bot mention, or this reliable desktop sequence:
+
+1. Send `@机器人` in the target group.
+2. Wait for its `已准备好` acknowledgement.
+3. Send one image from the same account in the same group within two minutes.
+
+The second step is needed because Feishu normally sends `@机器人` and an image as two independent messages. The `im:message.group_msg` scope is what lets the long connection receive that second, unmentioned image. If the scope is added or changed, publish a new app version before testing. The service writes only event metadata (no image or message text) to `outputs/feishu-runs/event_decisions.jsonl`; inspect it when a message does not trigger a conversion.
+
+The event listener returns immediately and queues the conversion, avoiding the 3-second event timeout. It stores message IDs in `outputs/feishu-runs/jobs.sqlite3` for idempotency. Source images, logs, and PPTX files are kept under `outputs/feishu-runs/` and are ignored by Git.
+
+## Security
+
+Do not place App Secrets or incoming Webhook URLs in Git, prompts, or documentation. If a credential has been shared in chat or a screenshot, rotate it in the Feishu developer console after local verification.

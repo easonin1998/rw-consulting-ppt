@@ -23,6 +23,8 @@ For one image or one selected slide, default to **fast PPT-only conversion** unl
 - Generate transparent artwork only when it materially improves the PPTX itself. Embed it directly in the PPTX and discard it from the delivery set unless the user asks for the separate files.
 - Run the full source-visual-inventory workflow, render QA, asset package, and evidence reports only for an explicit fidelity audit, a missing-art diagnosis, multi-page quality work, or a user request for those artifacts.
 
+For this default mode, read `references/fast-mode-execution.md` first instead of rereading this full skill. Write a compact `fast_reconstruction_spec.json` and use `scripts/compile_fast_reconstruction_spec.py` plus `scripts/run_fast_reconstruction.py`; never create a `build_*.py` script for an ordinary image conversion. The compiler standardizes crop manifests, text defaults, and safe text heights so the fast path does not need a second packaging pass for routine text-box sizing.
+
 ## Core Rule
 
 Do not ship a visible text-overlay result where the original text-bearing image remains underneath editable text. That is duplicate text, not useful editability.

@@ -8,6 +8,8 @@ desktop.ini
 
 *.tmp
 *.log
+.env
+**/.env
 
 # Local runtimes and conversion outputs
 .venv*/
@@ -22,3 +24,7 @@ worker_logs/
 # documents should live in releases or private archives, not the main repo.
 *.pptx
 *.docx
+
+# Per-message Feishu conversion runs can contain source images and PPTX files.
+outputs/feishu-runs/
+/.tooling/
