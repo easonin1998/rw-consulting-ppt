@@ -186,6 +186,7 @@ class FeishuEventTests(unittest.TestCase):
             settings = BOT.Settings("cli_test", "secret", "codex", root / "bot-home", root / "runs", 60, 1, 120)
             environment = BOT.CodexRunner(settings).command_env()
             self.assertEqual(environment["CODEX_HOME"], str(root / "bot-home"))
+            self.assertTrue((root / "bot-home").is_dir())
 
     def test_message_id_claim_is_idempotent(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

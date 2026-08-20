@@ -10,8 +10,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import mimetypes
 import os
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -369,6 +371,7 @@ class CodexRunner:
 
     def command_env(self) -> dict[str, str]:
         """Keep the bot's device-login token separate from the desktop Codex app."""
+        self.settings.codex_home.mkdir(parents=True, exist_ok=True)
         environment = os.environ.copy()
         environment["CODEX_HOME"] = str(self.settings.codex_home)
         return environment
@@ -552,11 +555,36 @@ def start_service(settings: Settings) -> None:
     except ImportError as exc:
         raise RuntimeError("Missing lark-oapi. Install skills/ppt-to-editable/requirements.txt first.") from exc
     bot = FeishuPptBot(settings)
-    bot.runner.check()
+    bot._record("service-starting", detail=f"workers={settings.workers}")
+    try:
+        readiness = bot.runner.check()
+    except Exception as exc:
+        bot._record("service-preflight-failed", detail=str(exc))
+        raise
+    bot._record("codex-ready", detail=readiness)
     dispatcher = lark.EventDispatcherHandler.builder("", "").register_p2_im_message_receive_v1(bot.handle_event).build()
-    # INFO includes long-connection details that are not useful in a durable task log.
-    client = lark.ws.Client(settings.app_id, settings.app_secret, event_handler=dispatcher, log_level=lark.LogLevel.WARN)
-    client.start()
+    from lark_oapi.core.log import logger as lark_logger
+
+    class RedactingLarkLogFilter(logging.Filter):
+        def filter(self, record: logging.LogRecord) -> bool:
+            message = record.getMessage()
+            # SDK INFO logs include a temporary signed WebSocket URL. Keep only
+            # the connection state so background diagnostics do not retain it.
+            sanitized = re.sub(r"(connected to wss://[^?\s]+)\?\S+", r"\1?[parameters-redacted]", message)
+            if sanitized != message:
+                record.msg = sanitized
+                record.args = ()
+            return True
+
+    if not any(isinstance(item, RedactingLarkLogFilter) for item in lark_logger.filters):
+        lark_logger.addFilter(RedactingLarkLogFilter())
+    bot._record("feishu-connecting", detail="long-connection")
+    client = lark.ws.Client(settings.app_id, settings.app_secret, event_handler=dispatcher, log_level=lark.LogLevel.INFO)
+    try:
+        client.start()
+    except Exception as exc:
+        bot._record("feishu-connection-failed", detail=str(exc))
+        raise
 
 
 def main() -> None:
