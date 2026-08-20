@@ -1,19 +1,37 @@
 [CmdletBinding()]
 param(
     [string]$TaskName = 'SuperChun-Feishu-PPT-Bot',
-    [string]$Python = "$PSScriptRoot\..\..\..\.venv-ocr-3-0\Scripts\python.exe",
-    [string]$EnvFile = "$PSScriptRoot\..\.env",
+    [string]$Python,
+    [string]$EnvFile,
+    [switch]$ValidateOnly,
     [switch]$DoNotStart
 )
 
 $ErrorActionPreference = 'Stop'
-$repoRoot = (Resolve-Path "$PSScriptRoot\..\..\..").Path
-$launcher = Join-Path $PSScriptRoot 'run_feishu_ppt_bot_background.ps1'
+$scriptDirectory = Split-Path -Parent $PSCommandPath
+$repoRoot = (Resolve-Path (Join-Path $scriptDirectory '..\..\..')).Path
+$launcher = Join-Path $scriptDirectory 'run_feishu_ppt_bot_background.ps1'
+if ([string]::IsNullOrWhiteSpace($Python)) {
+    $Python = Join-Path $repoRoot '.venv-ocr-3-0\Scripts\python.exe'
+}
+if ([string]::IsNullOrWhiteSpace($EnvFile)) {
+    $EnvFile = Join-Path (Split-Path -Parent $scriptDirectory) '.env'
+}
 
 foreach ($requiredPath in @($Python, $EnvFile, $launcher)) {
     if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) {
         throw "Required file was not found: $requiredPath"
     }
+}
+
+if ($ValidateOnly) {
+    [pscustomobject]@{
+        RepoRoot = $repoRoot
+        Python = $Python
+        EnvFile = $EnvFile
+        Launcher = $launcher
+    }
+    return
 }
 
 $powershell = (Get-Command powershell.exe -ErrorAction Stop).Source

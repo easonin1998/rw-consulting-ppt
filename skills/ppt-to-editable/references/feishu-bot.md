@@ -11,7 +11,14 @@ It deliberately uses the Feishu enterprise-app long connection rather than an in
 3. Run `scripts/run_feishu_ppt_bot.ps1 -verify-feishu` to check the SDK and app credentials without sending a message. Then ensure a standalone `codex` CLI is executable for the service account and is already authenticated; run `scripts/run_feishu_ppt_bot.ps1 -check` before starting the service. The bot invokes Codex with `--approve-for-me` inside this repository, so it can write the per-message conversion run under `outputs/feishu-runs/`.
 4. Start `scripts/run_feishu_ppt_bot.ps1`. Keep this process running; use a Windows service or Task Scheduler for persistent operation.
 
-If `-check` reports that Codex is not authenticated, run the standalone CLI's interactive login once in a visible terminal, for example `F:\codex_project\rw-consulting-ppt\.tooling\codex-cli\node_modules\.bin\codex.cmd login --device-auth`. The bot deliberately refuses to start without this health check so it cannot acknowledge a group image and then fail the conversion later.
+If `-check` reports that Codex is not authenticated, log in once to the bot's dedicated CLI directory in a visible terminal. From the repository root, run:
+
+```powershell
+$env:CODEX_HOME = 'F:\codex_project\rw-consulting-ppt\.tooling\feishu-codex-home'
+& '.\.tooling\codex-cli\node_modules\.bin\codex.cmd' login --device-auth
+```
+
+This is intentionally separate from the default desktop Codex credential directory, so the bot's device login does not replace the desktop app's local session. The bot deliberately refuses to start without this health check so it cannot acknowledge a group image and then fail the conversion later.
 
 ## Feishu Console Setup
 
@@ -45,6 +52,8 @@ Once, in a normal PowerShell window from the repository root, run:
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\ppt-to-editable\scripts\install_feishu_ppt_bot_task.ps1
 ```
+
+To check paths only, without registering a task, append `-ValidateOnly` to that command.
 
 Verify it without sending an image:
 

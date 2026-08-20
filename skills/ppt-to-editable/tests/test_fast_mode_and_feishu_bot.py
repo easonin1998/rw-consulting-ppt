@@ -144,7 +144,7 @@ class FeishuEventTests(unittest.TestCase):
                 self.calls.append((func, args))
 
         with tempfile.TemporaryDirectory() as directory:
-            settings = BOT.Settings("cli_test", "secret", "codex", Path(directory), 60, 1, 120)
+            settings = BOT.Settings("cli_test", "secret", "codex", Path(directory) / "codex-home", Path(directory), 60, 1, 120)
             bot = BOT.FeishuPptBot(settings)
             bot.api = FakeApi()
             bot.executor.shutdown(wait=False)
@@ -179,6 +179,13 @@ class FeishuEventTests(unittest.TestCase):
             bot.handle_event(image)
             self.assertEqual(len(bot.executor.calls), 2)
             self.assertEqual(bot.executor.calls[1][1][0].resource_key, "img_follow_up")
+
+    def test_codex_runner_uses_dedicated_codex_home(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            settings = BOT.Settings("cli_test", "secret", "codex", root / "bot-home", root / "runs", 60, 1, 120)
+            environment = BOT.CodexRunner(settings).command_env()
+            self.assertEqual(environment["CODEX_HOME"], str(root / "bot-home"))
 
     def test_message_id_claim_is_idempotent(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

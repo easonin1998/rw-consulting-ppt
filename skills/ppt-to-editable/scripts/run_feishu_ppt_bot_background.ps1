@@ -1,13 +1,23 @@
 [CmdletBinding()]
 param(
-    [string]$Python = "$PSScriptRoot\..\..\..\.venv-ocr-3-0\Scripts\python.exe",
-    [string]$EnvFile = "$PSScriptRoot\..\.env",
-    [string]$LogFile = "$PSScriptRoot\..\..\..\outputs\feishu-runs\bot-service.log"
+    [string]$Python,
+    [string]$EnvFile,
+    [string]$LogFile
 )
 
 $ErrorActionPreference = 'Stop'
-$repoRoot = (Resolve-Path "$PSScriptRoot\..\..\..").Path
-$botScript = Join-Path $PSScriptRoot 'feishu_ppt_bot.py'
+$scriptDirectory = Split-Path -Parent $PSCommandPath
+$repoRoot = (Resolve-Path (Join-Path $scriptDirectory '..\..\..')).Path
+$botScript = Join-Path $scriptDirectory 'feishu_ppt_bot.py'
+if ([string]::IsNullOrWhiteSpace($Python)) {
+    $Python = Join-Path $repoRoot '.venv-ocr-3-0\Scripts\python.exe'
+}
+if ([string]::IsNullOrWhiteSpace($EnvFile)) {
+    $EnvFile = Join-Path (Split-Path -Parent $scriptDirectory) '.env'
+}
+if ([string]::IsNullOrWhiteSpace($LogFile)) {
+    $LogFile = Join-Path $repoRoot 'outputs\feishu-runs\bot-service.log'
+}
 
 if (-not (Test-Path -LiteralPath $Python -PathType Leaf)) {
     throw "Python runtime was not found: $Python"

@@ -52,6 +52,7 @@ class Settings:
     app_id: str
     app_secret: str
     codex_executable: str
+    codex_home: Path
     runs_dir: Path
     timeout_seconds: int
     workers: int
@@ -67,6 +68,7 @@ class Settings:
             app_id=app_id,
             app_secret=app_secret,
             codex_executable=os.environ.get("CODEX_EXECUTABLE", "codex").strip() or "codex",
+            codex_home=Path(os.environ.get("FEISHU_CODEX_HOME", str(REPO_ROOT / ".tooling" / "feishu-codex-home"))).expanduser(),
             runs_dir=Path(os.environ.get("FEISHU_RUNS_DIR", str(REPO_ROOT / "outputs" / "feishu-runs"))).expanduser(),
             timeout_seconds=max(60, int(os.environ.get("CODEX_TIMEOUT_SECONDS", "1800"))),
             workers=max(1, int(os.environ.get("FEISHU_WORKERS", "1"))),
@@ -365,13 +367,23 @@ class CodexRunner:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
 
+    def command_env(self) -> dict[str, str]:
+        """Keep the bot's device-login token separate from the desktop Codex app."""
+        environment = os.environ.copy()
+        environment["CODEX_HOME"] = str(self.settings.codex_home)
+        return environment
+
     def check(self) -> str:
         executable = shutil.which(self.settings.codex_executable) or self.settings.codex_executable
-        result = subprocess.run([executable, "exec", "--help"], capture_output=True, text=True, timeout=30, check=False)
+        result = subprocess.run(
+            [executable, "exec", "--help"], capture_output=True, text=True, timeout=30, check=False, env=self.command_env()
+        )
         if result.returncode != 0:
             detail = (result.stderr or result.stdout or "unknown error").strip()
             raise RuntimeError(f"Codex CLI is unavailable: {detail}")
-        login = subprocess.run([executable, "login", "status"], capture_output=True, text=True, timeout=30, check=False)
+        login = subprocess.run(
+            [executable, "login", "status"], capture_output=True, text=True, timeout=30, check=False, env=self.command_env()
+        )
         if login.returncode != 0:
             detail = (login.stderr or login.stdout or "not logged in").strip()
             raise RuntimeError(f"Codex CLI is not authenticated for unattended conversion: {detail}")
@@ -397,6 +409,7 @@ Do not create or deliver audit reports, evidence archives, or material bundles.'
             text=True,
             timeout=self.settings.timeout_seconds,
             check=False,
+            env=self.command_env(),
         )
         (job_dir / "codex.stdout.log").write_text(result.stdout or "", encoding="utf-8")
         (job_dir / "codex.stderr.log").write_text(result.stderr or "", encoding="utf-8")
