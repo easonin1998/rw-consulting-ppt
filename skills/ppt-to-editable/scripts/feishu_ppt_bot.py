@@ -38,6 +38,10 @@ class FeishuApiError(RuntimeError):
     pass
 
 
+class CodexAuthenticationError(RuntimeError):
+    pass
+
+
 def load_env_file(path: Path | None) -> None:
     if not path or not path.exists():
         return
@@ -389,7 +393,7 @@ class CodexRunner:
         )
         if login.returncode != 0:
             detail = (login.stderr or login.stdout or "not logged in").strip()
-            raise RuntimeError(f"Codex CLI is not authenticated for unattended conversion: {detail}")
+            raise CodexAuthenticationError(f"Codex CLI is not authenticated for unattended conversion: {detail}")
         return (result.stdout or "Codex CLI ready").splitlines()[0]
 
     def run(self, source: Path, job_dir: Path) -> Path:
@@ -435,6 +439,10 @@ class FeishuPptBot:
         self.pending_lock = threading.Lock()
         self.event_log_path = settings.runs_dir / "event_decisions.jsonl"
         self.event_log_lock = threading.Lock()
+        self.codex_ready = True
+        self.codex_detail = "not checked"
+        self.codex_status = "ready"
+        self.codex_health_lock = threading.Lock()
 
     def _record(self, decision: str, envelope: MessageEnvelope | None = None, detail: str = "") -> None:
         """Write diagnostic metadata without storing message text or credentials."""
@@ -456,6 +464,16 @@ class FeishuPptBot:
         if not envelope.chat_id or not envelope.sender_id:
             return None
         return envelope.chat_id, envelope.sender_id
+
+    def set_codex_health(self, ready: bool, detail: str, status: str | None = None) -> None:
+        with self.codex_health_lock:
+            self.codex_ready = ready
+            self.codex_detail = detail[:500]
+            self.codex_status = status or ("ready" if ready else "unavailable")
+
+    def get_codex_health(self) -> tuple[bool, str, str]:
+        with self.codex_health_lock:
+            return self.codex_ready, self.codex_detail, self.codex_status
 
     def _arm_for_image(self, envelope: MessageEnvelope) -> bool:
         key = self._pending_key(envelope)
@@ -484,6 +502,21 @@ class FeishuPptBot:
             self.api.reply_text(message_id, f"已准备好，请在 {self.settings.mention_window_seconds // 60} 分钟内发送一张图片。", "awaiting-image")
         except Exception as exc:  # pragma: no cover - diagnostics only.
             self._record("awaiting-image-reply-failed", detail=str(exc))
+
+    def _reply_codex_unavailable(self, message_id: str, status: str = "auth") -> None:
+        text = (
+            "机器人在线，但 Codex CLI 未登录或登录已失效。请在电脑上完成机器人专属 CLI 登录后重启任务。"
+            if status == "auth"
+            else "机器人在线，但 Codex CLI 当前无法运行。请检查后台日志中的 service-preflight-failed 后重启任务。"
+        )
+        try:
+            self.api.reply_text(
+                message_id,
+                text,
+                "codex-unavailable",
+            )
+        except Exception as exc:  # pragma: no cover - diagnostics only.
+            self._record("codex-unavailable-reply-failed", detail=str(exc))
 
     def handle_event(self, data: Any) -> None:
         try:
@@ -514,6 +547,11 @@ class FeishuPptBot:
             return
 
         if envelope.message_type in {"text", "post"} and self._has_mention(envelope):
+            codex_ready, codex_detail, codex_status = self.get_codex_health()
+            if not codex_ready:
+                self._record("codex-unavailable", envelope, codex_detail)
+                self.executor.submit(self._reply_codex_unavailable, envelope.message_id, codex_status)
+                return
             if not self._arm_for_image(envelope):
                 self._record("ignored-mention-without-sender", envelope)
                 return
@@ -527,6 +565,29 @@ class FeishuPptBot:
         job_dir = self.settings.runs_dir / job.message_id
         envelope = MessageEnvelope(job.message_id, job.chat_id, "", job.resource_type, False, True, [])
         try:
+            try:
+                readiness = self.runner.check()
+                self.set_codex_health(True, readiness)
+            except CodexAuthenticationError as exc:
+                self.set_codex_health(False, str(exc), "auth")
+                self.store.update(job.message_id, "failed", str(exc))
+                self._record("codex-unavailable", envelope, str(exc))
+                self.api.reply_text(
+                    job.message_id,
+                    "机器人在线，但 Codex CLI 登录已失效。请重新完成机器人专属 CLI 登录后再发送图片。",
+                    "codex-unavailable",
+                )
+                return
+            except Exception as exc:
+                self.set_codex_health(False, str(exc), "runtime")
+                self.store.update(job.message_id, "failed", str(exc))
+                self._record("codex-runtime-unavailable", envelope, str(exc))
+                self.api.reply_text(
+                    job.message_id,
+                    "机器人在线，但 Codex CLI 当前无法运行。请检查后台日志后重试。",
+                    "codex-unavailable",
+                )
+                return
             self.store.update(job.message_id, "downloading")
             self._record("downloading", envelope)
             self.api.reply_text(job.message_id, "已接收图片，正在生成可编辑 PPT。", "accepted")
@@ -558,10 +619,15 @@ def start_service(settings: Settings) -> None:
     bot._record("service-starting", detail=f"workers={settings.workers}")
     try:
         readiness = bot.runner.check()
+    except CodexAuthenticationError as exc:
+        bot.set_codex_health(False, str(exc), "auth")
+        bot._record("codex-unavailable", detail=str(exc))
     except Exception as exc:
+        bot.set_codex_health(False, str(exc), "runtime")
         bot._record("service-preflight-failed", detail=str(exc))
-        raise
-    bot._record("codex-ready", detail=readiness)
+    else:
+        bot.set_codex_health(True, readiness)
+        bot._record("codex-ready", detail=readiness)
     dispatcher = lark.EventDispatcherHandler.builder("", "").register_p2_im_message_receive_v1(bot.handle_event).build()
     from lark_oapi.core.log import logger as lark_logger
 

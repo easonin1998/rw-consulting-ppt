@@ -180,6 +180,37 @@ class FeishuEventTests(unittest.TestCase):
             self.assertEqual(len(bot.executor.calls), 2)
             self.assertEqual(bot.executor.calls[1][1][0].resource_key, "img_follow_up")
 
+    def test_unavailable_codex_is_reported_when_bot_is_mentioned(self) -> None:
+        class FakeExecutor:
+            def __init__(self) -> None:
+                self.calls: list[tuple[object, tuple[object, ...]]] = []
+
+            def submit(self, func, *args):
+                self.calls.append((func, args))
+
+        with tempfile.TemporaryDirectory() as directory:
+            settings = BOT.Settings("cli_test", "secret", "codex", Path(directory) / "codex-home", Path(directory), 60, 1, 120)
+            bot = BOT.FeishuPptBot(settings)
+            bot.executor.shutdown(wait=False)
+            bot.executor = FakeExecutor()
+            bot.set_codex_health(False, "not logged in", "auth")
+            mention = {
+                "event": {
+                    "sender": {"sender_type": "user", "sender_id": {"open_id": "ou_user"}},
+                    "message": {
+                        "message_id": "om_mention",
+                        "chat_id": "oc_group",
+                        "chat_type": "group",
+                        "message_type": "text",
+                        "mentions": [{"key": "@_user_1"}],
+                        "content": json.dumps({"text": "@_user_1"}),
+                    },
+                }
+            }
+            bot.handle_event(mention)
+            self.assertEqual(len(bot.executor.calls), 1)
+            self.assertEqual(bot.executor.calls[0][0].__name__, "_reply_codex_unavailable")
+
     def test_codex_runner_uses_dedicated_codex_home(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

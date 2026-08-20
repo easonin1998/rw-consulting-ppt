@@ -64,6 +64,10 @@ Get-Content .\outputs\feishu-runs\bot-service.log -Tail 30
 
 After this one-time installation, signing in to Windows starts the bot automatically; opening PowerShell is unnecessary. A Codex CLI login remains a one-time, per-Windows-user operation, though you may need to authenticate interactively again if that login expires or is explicitly revoked. To remove the automatic start later, run `Unregister-ScheduledTask -TaskName SuperChun-Feishu-PPT-Bot -Confirm:$false` in a normal PowerShell window.
 
+## Health Signals In The Group
+
+The bot distinguishes the usual failure modes in its group reply. `已准备好` means Feishu and the bot's Codex CLI preflight are both available. `机器人在线，但 Codex CLI 未登录或登录已失效` means the Feishu listener is healthy and only the bot-specific Codex login needs renewal. No group reply at all means the local task, network, or Feishu long connection should be checked in `outputs/feishu-runs/bot-service.log` and `event_decisions.jsonl`.
+
 ## Security
 
 Do not place App Secrets or incoming Webhook URLs in Git, prompts, or documentation. If a credential has been shared in chat or a screenshot, rotate it in the Feishu developer console after local verification.
