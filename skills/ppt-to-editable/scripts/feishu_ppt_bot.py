@@ -380,6 +380,30 @@ class CodexRunner:
         environment["CODEX_HOME"] = str(self.settings.codex_home)
         return environment
 
+    @staticmethod
+    def _write_run_status(path: Path, state: str, detail: str = "") -> None:
+        path.write_text(
+            json.dumps({"state": state, "updated_at": time.time(), "detail": detail[:1000]}, ensure_ascii=True),
+            encoding="utf-8",
+        )
+
+    @staticmethod
+    def _terminate_process_tree(process: subprocess.Popen[str]) -> None:
+        if process.poll() is not None:
+            return
+        if os.name == "nt":
+            # codex.cmd launches Node. Killing the complete tree prevents a
+            # child process from keeping the captured output pipes open.
+            subprocess.run(
+                ["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                capture_output=True,
+                text=True,
+                timeout=30,
+                check=False,
+            )
+        else:  # pragma: no cover - the deployed service is Windows-based.
+            process.kill()
+
     def check(self) -> str:
         executable = shutil.which(self.settings.codex_executable) or self.settings.codex_executable
         result = subprocess.run(
@@ -409,19 +433,42 @@ Do not edit any skill code or write a per-image Python generator. Create only th
 Deliver exactly one final editable PPTX in this directory: {output_dir}
 Do not create or deliver audit reports, evidence archives, or material bundles.'''
         executable = shutil.which(self.settings.codex_executable) or self.settings.codex_executable
-        result = subprocess.run(
+        status_path = job_dir / "codex_run_status.json"
+        self._write_run_status(status_path, "starting")
+        process = subprocess.Popen(
             [executable, "exec", "--approve-for-me", "--cd", str(REPO_ROOT), prompt],
             cwd=REPO_ROOT,
-            capture_output=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
             text=True,
-            timeout=self.settings.timeout_seconds,
-            check=False,
+            encoding="utf-8",
+            errors="replace",
             env=self.command_env(),
         )
-        (job_dir / "codex.stdout.log").write_text(result.stdout or "", encoding="utf-8")
-        (job_dir / "codex.stderr.log").write_text(result.stderr or "", encoding="utf-8")
-        if result.returncode != 0:
-            raise RuntimeError(f"Codex conversion failed with exit code {result.returncode}.")
+        self._write_run_status(status_path, "running", f"pid={process.pid}; timeout={self.settings.timeout_seconds}s")
+        try:
+            stdout, stderr = process.communicate(timeout=self.settings.timeout_seconds)
+        except subprocess.TimeoutExpired:
+            self._write_run_status(status_path, "timed-out", f"timeout={self.settings.timeout_seconds}s")
+            self._terminate_process_tree(process)
+            try:
+                stdout, stderr = process.communicate(timeout=30)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                try:
+                    stdout, stderr = process.communicate(timeout=10)
+                except subprocess.TimeoutExpired:
+                    stdout, stderr = "", ""
+            (job_dir / "codex.stdout.log").write_text(stdout or "", encoding="utf-8")
+            (job_dir / "codex.stderr.log").write_text(stderr or "", encoding="utf-8")
+            raise TimeoutError(f"Codex conversion exceeded {self.settings.timeout_seconds} seconds and was stopped.")
+
+        (job_dir / "codex.stdout.log").write_text(stdout or "", encoding="utf-8")
+        (job_dir / "codex.stderr.log").write_text(stderr or "", encoding="utf-8")
+        if process.returncode != 0:
+            self._write_run_status(status_path, "failed", f"exit_code={process.returncode}")
+            raise RuntimeError(f"Codex conversion failed with exit code {process.returncode}.")
+        self._write_run_status(status_path, "completed")
         candidates = sorted(output_dir.rglob("*.pptx"), key=lambda path: path.stat().st_mtime, reverse=True)
         if not candidates:
             raise RuntimeError("Codex completed without creating a PPTX in the requested output directory.")
@@ -594,6 +641,7 @@ class FeishuPptBot:
             suffix = Path(job.original_name).suffix or ".png"
             source = self.api.download_resource(job, job_dir / f"source{suffix}")
             self.store.update(job.message_id, "converting")
+            self._record("converting", envelope)
             pptx = self.runner.run(source, job_dir)
             self.store.update(job.message_id, "uploading")
             self._record("uploading", envelope)

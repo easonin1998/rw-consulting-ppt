@@ -219,6 +219,14 @@ class FeishuEventTests(unittest.TestCase):
             self.assertEqual(environment["CODEX_HOME"], str(root / "bot-home"))
             self.assertTrue((root / "bot-home").is_dir())
 
+    def test_codex_run_status_is_machine_readable(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "codex_run_status.json"
+            BOT.CodexRunner._write_run_status(path, "running", "pid=123")
+            status = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(status["state"], "running")
+            self.assertEqual(status["detail"], "pid=123")
+
     def test_message_id_claim_is_idempotent(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             store = BOT.JobStore(Path(directory) / "jobs.sqlite3")
