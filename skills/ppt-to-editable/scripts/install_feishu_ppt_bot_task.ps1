@@ -10,7 +10,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $scriptDirectory = Split-Path -Parent $PSCommandPath
 $repoRoot = (Resolve-Path (Join-Path $scriptDirectory '..\..\..')).Path
-$launcher = Join-Path $scriptDirectory 'run_feishu_ppt_bot_background.ps1'
+$botScript = Join-Path $scriptDirectory 'feishu_ppt_bot.py'
 if ([string]::IsNullOrWhiteSpace($Python)) {
     $Python = Join-Path $repoRoot '.venv-ocr-3-0\Scripts\python.exe'
 }
@@ -18,7 +18,7 @@ if ([string]::IsNullOrWhiteSpace($EnvFile)) {
     $EnvFile = Join-Path (Split-Path -Parent $scriptDirectory) '.env'
 }
 
-foreach ($requiredPath in @($Python, $EnvFile, $launcher)) {
+foreach ($requiredPath in @($Python, $EnvFile, $botScript)) {
     if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) {
         throw "Required file was not found: $requiredPath"
     }
@@ -29,21 +29,20 @@ if ($ValidateOnly) {
         RepoRoot = $repoRoot
         Python = $Python
         EnvFile = $EnvFile
-        Launcher = $launcher
+        BotScript = $botScript
     }
     return
 }
 
-$powershell = (Get-Command powershell.exe -ErrorAction Stop).Source
-$quotedLauncher = '"{0}"' -f $launcher
-$quotedPython = '"{0}"' -f ((Resolve-Path $Python).Path)
+$resolvedPython = (Resolve-Path $Python).Path
+$quotedBotScript = '"{0}"' -f $botScript
 $quotedEnvFile = '"{0}"' -f ((Resolve-Path $EnvFile).Path)
-$arguments = "-NoProfile -NonInteractive -ExecutionPolicy Bypass -File $quotedLauncher -Python $quotedPython -EnvFile $quotedEnvFile"
+$arguments = "-u $quotedBotScript --env-file $quotedEnvFile"
 
 # This must be an interactive, per-user task: Codex ChatGPT credentials are stored
 # for the signed-in Windows user and are deliberately unavailable to SYSTEM.
 $account = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
-$action = New-ScheduledTaskAction -Execute $powershell -Argument $arguments -WorkingDirectory $repoRoot
+$action = New-ScheduledTaskAction -Execute $resolvedPython -Argument $arguments -WorkingDirectory $repoRoot
 $trigger = New-ScheduledTaskTrigger -AtLogOn -User $account
 $settings = New-ScheduledTaskSettingsSet `
     -AllowStartIfOnBatteries `

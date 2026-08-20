@@ -692,6 +692,11 @@ def start_service(settings: Settings) -> None:
 
     if not any(isinstance(item, RedactingLarkLogFilter) for item in lark_logger.filters):
         lark_logger.addFilter(RedactingLarkLogFilter())
+    log_path = (settings.runs_dir / "bot-service.log").resolve()
+    if not any(getattr(item, "baseFilename", "") == str(log_path) for item in lark_logger.handlers):
+        file_handler = logging.FileHandler(log_path, encoding="utf-8")
+        file_handler.setFormatter(logging.Formatter("[Lark] [%(asctime)s] [%(levelname)s] %(message)s"))
+        lark_logger.addHandler(file_handler)
     bot._record("feishu-connecting", detail="long-connection")
     client = lark.ws.Client(settings.app_id, settings.app_secret, event_handler=dispatcher, log_level=lark.LogLevel.INFO)
     try:
@@ -721,7 +726,14 @@ def main() -> None:
         print(CodexRunner(settings).check())
         print(f"Feishu configuration loaded; jobs will be stored in {settings.runs_dir}")
         return
-    start_service(settings)
+    try:
+        start_service(settings)
+    except Exception as exc:
+        error_path = settings.runs_dir / "bot-service.log"
+        error_path.parent.mkdir(parents=True, exist_ok=True)
+        with error_path.open("a", encoding="utf-8") as handle:
+            handle.write(f"[{time.strftime('%Y-%m-%dT%H:%M:%S%z')}] Service exited during startup: {str(exc)[:1000]}\n")
+        raise
 
 
 if __name__ == "__main__":

@@ -45,7 +45,7 @@ The event listener returns immediately and queues the conversion, avoiding the 3
 
 ## Start Automatically After Login
 
-The supplied Task Scheduler installer is the supported persistent setup for a ChatGPT-authenticated Codex CLI. It creates an **At log on** task under the current Windows user, starts it immediately, and restarts it up to three times after an unexpected exit. It deliberately does not run as `SYSTEM` or before sign-in because Codex CLI's ChatGPT credentials belong to the signed-in Windows user.
+The supplied Task Scheduler installer is the supported persistent setup for a ChatGPT-authenticated Codex CLI. It creates an **At log on** task that directly runs the proven Python bot runtime under the current Windows user, starts it immediately, and restarts it up to three times after an unexpected exit. It deliberately does not run as `SYSTEM` or before sign-in because Codex CLI's ChatGPT credentials belong to the signed-in Windows user.
 
 Once, in a normal PowerShell window from the repository root, run:
 
