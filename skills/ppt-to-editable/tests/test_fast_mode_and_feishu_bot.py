@@ -234,12 +234,96 @@ class FeishuEventTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 BOT.CodexRunner(settings).run(root / "missing.png", root / "job")
 
-    def test_codex_exec_command_attaches_downloaded_source_image(self) -> None:
+    def test_codex_spec_command_attaches_downloaded_source_image(self) -> None:
         source = Path(r"F:\jobs\source.png")
-        command = BOT.CodexRunner._build_exec_command("codex", source, "convert this image")
+        workspace = Path(r"F:\jobs\current")
+        response = workspace / "model_fast_spec.json"
+        command = BOT.CodexRunner._build_spec_command("codex", source, "convert this image", workspace, response)
         self.assertEqual(command[0:2], ["codex", "exec"])
+        self.assertEqual(command[command.index("--sandbox") + 1], "read-only")
+        self.assertIn("--skip-git-repo-check", command)
+        self.assertEqual(command[command.index("--cd") + 1], str(workspace))
+        self.assertEqual(command[command.index("--output-schema") + 1], str(BOT.FAST_SPEC_SCHEMA))
+        self.assertEqual(command[command.index("--output-last-message") + 1], str(response))
         self.assertEqual(command[command.index("--image") + 1], str(source))
         self.assertEqual(command[-2:], ["--", "convert this image"])
+
+        repair_command = BOT.CodexRunner._build_spec_command(
+            "codex", source, "repair this JSON", workspace, response, include_source_image=False, response_schema=None
+        )
+        self.assertNotIn("--image", repair_command)
+        self.assertNotIn("--output-schema", repair_command)
+
+    def test_fast_prompt_uses_precomputed_ocr_without_tool_work(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            ocr = root / "ocr.json"
+            ocr.write_text(json.dumps({"image_size_px": [100, 50], "records": [{"id": "ocr_1", "text": "标题", "bbox_px": [1, 2, 30, 10]}]}), encoding="utf-8")
+            prompt = BOT.CodexRunner._build_fast_prompt(root / "source.png", ocr)
+            self.assertIn("OCR_GEOMETRY_JSON", prompt)
+            self.assertIn("Do not call tools", prompt)
+            self.assertIn("标题", prompt)
+
+    def test_write_fast_spec_adds_trusted_source_fields(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            response = root / "response.json"
+            response.write_text(json.dumps({"title": "测试", "elements": [], "assets": []}), encoding="utf-8")
+            ocr = root / "ocr.json"
+            ocr.write_text(json.dumps({"image_size_px": [100, 50], "records": []}), encoding="utf-8")
+            spec = root / "fast_reconstruction_spec.json"
+            BOT.CodexRunner._write_fast_spec(response, root / "source.png", ocr, spec)
+            data = json.loads(spec.read_text(encoding="utf-8"))
+            self.assertEqual(data["source_image"], str(root / "source.png"))
+            self.assertEqual(data["source_ocr"], str(ocr))
+
+    def test_fast_repair_updates_only_existing_text_fields(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            response = root / "repair.json"
+            response.write_text(json.dumps({"patches": [{"id": "title", "set": {"allow_single_character_line": True}}]}), encoding="utf-8")
+            spec = root / "fast_reconstruction_spec.json"
+            spec.write_text(json.dumps({"elements": [{"id": "title", "type": "text", "text": "四"}], "assets": []}), encoding="utf-8")
+            BOT.CodexRunner._apply_fast_spec_patches(response, spec)
+            repaired = json.loads(spec.read_text(encoding="utf-8"))
+            self.assertTrue(repaired["elements"][0]["allow_single_character_line"])
+
+    def test_fast_spec_normalizes_consistent_xywh_asset_crops(self) -> None:
+        assets = [
+            {"id": "first", "crop": [10, 20, 30, 40]},
+            {"id": "second", "crop": [50, 60, 70, 10]},
+        ]
+        BOT.CodexRunner._normalize_asset_crops(assets, 200, 100)
+        self.assertEqual(assets[0]["crop"], [10, 20, 40, 60])
+        self.assertEqual(assets[1]["crop"], [50, 60, 120, 70])
+
+    def test_fast_spec_replaces_single_segment_ring_and_visual_glyph(self) -> None:
+        elements = [
+            {
+                "id": "ring",
+                "type": "ring_chart",
+                "x": 1,
+                "y": 1,
+                "w": 1,
+                "h": 1,
+                "thickness": 0.03,
+                "segments": [{"label": "outline", "value": 100, "fill": "#123456"}],
+            },
+            {"id": "icon", "type": "text", "x": 2, "y": 2, "w": 0.4, "h": 0.4, "text": "▶"},
+        ]
+        assets: list[object] = []
+        BOT.CodexRunner._normalize_single_segment_rings(elements)
+        BOT.CodexRunner._replace_visual_glyphs(elements, assets, 1333, 750)
+        self.assertEqual(elements[0]["type"], "shape")
+        self.assertEqual(elements[0]["shape"], "oval")
+        self.assertEqual(len(elements), 1)
+        self.assertEqual(assets[0]["id"], "icon-source-crop")
+
+    def test_fast_spec_conservatively_fits_cjk_text_to_declared_lines(self) -> None:
+        elements = [{"id": "label", "type": "text", "text": "城市文明演进的\n载体", "w": 1.56, "font_size": 15.5}]
+        BOT.CodexRunner._fit_text_to_declared_lines(elements)
+        self.assertLess(elements[0]["font_size"], 15.5)
+        self.assertGreater(elements[0]["font_size"], 6)
 
     def test_codex_runner_recovers_fresh_reported_pptx_into_job_output(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

@@ -17,8 +17,10 @@ import re
 import shutil
 import sqlite3
 import subprocess
+import sys
 import threading
 import time
+import unicodedata
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -31,6 +33,7 @@ from urllib.request import Request, urlopen
 
 SKILL_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = Path(__file__).resolve().parents[3]
+FAST_SPEC_SCHEMA = SKILL_DIR / "references" / "fast-spec-response.schema.json"
 SUPPORTED_IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}
 
 
@@ -388,6 +391,18 @@ class CodexRunner:
         )
 
     @staticmethod
+    def _record_performance(path: Path, measurements: dict[str, Any]) -> None:
+        path.write_text(json.dumps(measurements, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
+
+    @staticmethod
+    def _tokens_used(path: Path) -> int | None:
+        try:
+            match = re.search(r"tokens used\s*([0-9,]+)", path.read_text(encoding="utf-8"), flags=re.IGNORECASE)
+        except OSError:
+            return None
+        return int(match.group(1).replace(",", "")) if match else None
+
+    @staticmethod
     def _terminate_process_tree(process: subprocess.Popen[str]) -> None:
         if process.poll() is not None:
             return
@@ -405,10 +420,378 @@ class CodexRunner:
             process.kill()
 
     @staticmethod
-    def _build_exec_command(executable: str, source: Path, prompt: str) -> list[str]:
+    def _build_spec_command(
+        executable: str,
+        source: Path,
+        prompt: str,
+        workspace: Path,
+        response_path: Path,
+        *,
+        include_source_image: bool = True,
+        response_schema: Path | None = FAST_SPEC_SCHEMA,
+    ) -> list[str]:
         # --image accepts one or more paths, so -- keeps the prompt from being
         # parsed as another image attachment by the Codex CLI.
-        return [executable, "exec", "--approve-for-me", "--cd", str(REPO_ROOT), "--image", str(source), "--", prompt]
+        command = [
+            executable,
+            "exec",
+            "--sandbox",
+            "read-only",
+            "--skip-git-repo-check",
+            "--cd",
+            str(workspace),
+            "--output-last-message",
+            str(response_path),
+        ]
+        if response_schema is not None:
+            command.extend(["--output-schema", str(response_schema)])
+        if include_source_image:
+            command.extend(["--image", str(source)])
+        command.extend(["--", prompt])
+        return command
+
+    @staticmethod
+    def _build_fast_prompt(source: Path, ocr: Path) -> str:
+        ocr_data = json.loads(ocr.read_text(encoding="utf-8"))
+        compact_ocr = {
+            "image_size_px": ocr_data.get("image_size_px"),
+            "records": [
+                {"id": item.get("id"), "text": item.get("text"), "bbox_px": item.get("bbox_px")}
+                for item in ocr_data.get("records", [])
+                if isinstance(item, dict)
+            ],
+        }
+        return f'''Create one fast editable-PPT reconstruction specification for the attached source image.
+
+Return exactly one valid JSON object, with no Markdown fence or explanation. Do not call tools, inspect directories, read skill files, write files, run OCR, or run packaging commands.
+
+The image is authoritative. It is also at `{source}`. The slide is 13.333333 x 7.5 inches. Use inches for every placement value.
+
+Return this top-level shape: {{"title":"...","elements":[...],"assets":[...]}}.
+Use these element contracts only:
+- Native shape: {{"id":"...","type":"shape","shape":"rect|roundRect|oval|chevron","x":0,"y":0,"w":1,"h":1,"fill":"#RRGGBB|none","stroke":"#RRGGBB|none","stroke_width":0.5}}. A simple native gradient may add {{"gradient":{{"angle":0,"stops":[{{"position":0,"color":"#RRGGBB"}},{{"position":1,"color":"#RRGGBB"}}]}}}}.
+- Native line: {{"id":"...","type":"line","x1":0,"y1":0,"x2":1,"y2":1,"color":"#RRGGBB","width":1,"dash":true,"end_arrow":true}}.
+- Editable text: {{"id":"...","type":"text","x":0,"y":0,"w":1,"h":0.3,"text":"...","font_size":12,"font_face":"Microsoft YaHei","color":"#RRGGBB","bold":false,"align":"left|center|right","valign":"top","word_wrap":false}}.
+- Native infographic ring: {{"id":"...","type":"ring_chart","x":0,"y":0,"w":1,"h":1,"rotation":270,"thickness":0.22,"gap_degrees":1,"segments":[{{"label":"...","value":10,"fill":"#RRGGBB"}},{{"label":"...","value":3,"fill":"#RRGGBB"}}]}}. Use it only for a real multi-segment donut/ring, never for an icon circle or a one-segment outline.
+- `assets` are only complex text-free source visuals: {{"id":"...","crop":[left,top,right,bottom],"x":0,"y":0,"w":1,"h":1,"reason":"..."}}. Crop bounds are source pixels. Keep every readable label, number and sentence out of asset crops when it can be editable text.
+
+Faithfully rebuild simple panels, dividers, bars, arrows, circles, gradients and rings natively. Retain photos, elaborate iconography, dense illustrations, glow-heavy art and complex non-geometric decoration as tight text-free crops. Never use a full-slide source image and never duplicate readable text in a crop and a text box. Never substitute a detailed icon with a Unicode glyph or emoji: use a tight text-free asset crop for it. Use OCR text and its geometry below for editable meaningful text; correct obvious OCR mistakes from the image.
+
+For an intentional isolated Chinese/number title glyph, add `"allow_single_character_line":true` to that text element. Do not use it to suppress an accidental wrapped character.
+
+OCR_GEOMETRY_JSON:
+{json.dumps(compact_ocr, ensure_ascii=False, separators=(",", ":"))}'''
+
+    @staticmethod
+    def _run_precomputed_ocr(source: Path, job_dir: Path) -> Path:
+        ocr = job_dir / "ocr_results.json"
+        result = subprocess.run(
+            [sys.executable, str(SKILL_DIR / "scripts" / "run_rapidocr.py"), str(source), "--out", str(ocr)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=180,
+            check=False,
+        )
+        if result.returncode != 0 or not ocr.is_file() or ocr.stat().st_size == 0:
+            detail = (result.stderr or result.stdout or "OCR produced no result").strip()
+            raise RuntimeError(f"Fast OCR preparation failed: {detail[:1000]}")
+        return ocr.resolve()
+
+    @staticmethod
+    def _write_fast_spec(response_path: Path, source: Path, ocr: Path, spec_path: Path) -> None:
+        try:
+            response = CodexRunner._read_model_json(response_path)
+        except (OSError, json.JSONDecodeError) as exc:
+            raise RuntimeError(f"Codex returned an invalid fast reconstruction specification: {exc}") from exc
+        title = str(response.get("title") or "Editable reconstruction").strip()
+        elements = response.get("elements")
+        assets = response.get("assets")
+        if not isinstance(elements, list) or not isinstance(assets, list):
+            raise RuntimeError("Codex fast specification is missing elements or assets.")
+        try:
+            image_size = json.loads(ocr.read_text(encoding="utf-8")).get("image_size_px") or []
+            image_width, image_height = (int(image_size[0]), int(image_size[1]))
+        except (OSError, ValueError, TypeError, IndexError, json.JSONDecodeError) as exc:
+            raise RuntimeError(f"Fast reconstruction cannot validate source crop bounds: {exc}") from exc
+        CodexRunner._normalize_asset_crops(assets, image_width, image_height)
+        CodexRunner._normalize_single_segment_rings(elements)
+        CodexRunner._replace_visual_glyphs(elements, assets, image_width, image_height)
+        CodexRunner._fit_text_to_declared_lines(elements)
+        asset_ids = {str(asset.get("id")) for asset in assets if isinstance(asset, dict)}
+        elements = [
+            element
+            for element in elements
+            if not (isinstance(element, dict) and str(element.get("type", "")).lower() == "shape" and str(element.get("id")) in asset_ids)
+        ]
+        spec = {
+            "title": title,
+            "source_image": str(source),
+            "source_ocr": str(ocr),
+            "slide": {"width": 13.333333, "height": 7.5, "title": title},
+            "defaults": {"font_face": "Microsoft YaHei", "color": "#111111", "margin": 0.03, "word_wrap": False},
+            "elements": elements,
+            "assets": assets,
+        }
+        spec_path.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    @staticmethod
+    def _normalize_asset_crops(assets: list[Any], image_width: int, image_height: int) -> None:
+        """Accept a consistently mislabelled [x, y, width, height] crop only after validating it."""
+        if image_width <= 0 or image_height <= 0:
+            raise RuntimeError("Source image has invalid dimensions for crop validation.")
+        parsed: list[tuple[dict[str, Any], list[float]]] = []
+        uses_xywh = False
+        for asset in assets:
+            if not isinstance(asset, dict):
+                raise RuntimeError("Each fast reconstruction asset must be an object.")
+            raw_crop = asset.get("crop")
+            if not isinstance(raw_crop, list) or len(raw_crop) != 4:
+                raise RuntimeError("Each fast reconstruction asset needs a four-value crop.")
+            try:
+                crop = [float(value) for value in raw_crop]
+            except (TypeError, ValueError) as exc:
+                raise RuntimeError("Asset crop values must be numeric.") from exc
+            if crop[2] <= crop[0] or crop[3] <= crop[1]:
+                uses_xywh = True
+            parsed.append((asset, crop))
+        for asset, crop in parsed:
+            left, top, right, bottom = crop
+            if uses_xywh:
+                right = left + right
+                bottom = top + bottom
+            left = max(0, min(left, image_width))
+            top = max(0, min(top, image_height))
+            right = max(0, min(right, image_width))
+            bottom = max(0, min(bottom, image_height))
+            if right <= left or bottom <= top:
+                asset_id = str(asset.get("id") or "<unnamed>")
+                raise RuntimeError(f"Asset crop remains empty after validation: {asset_id}.")
+            asset["crop"] = [int(round(left)), int(round(top)), int(round(right)), int(round(bottom))]
+
+    @staticmethod
+    def _normalize_single_segment_rings(elements: list[Any]) -> None:
+        for index, element in enumerate(elements):
+            if not isinstance(element, dict) or str(element.get("type", "")).lower() != "ring_chart":
+                continue
+            segments = element.get("segments")
+            if not isinstance(segments, list) or len(segments) != 1 or not isinstance(segments[0], dict):
+                continue
+            fill = segments[0].get("fill")
+            if isinstance(fill, dict):
+                stops = fill.get("stops") or []
+                fill = stops[0].get("color") if stops and isinstance(stops[0], dict) else "#1D5CC8"
+            replacement = {
+                "id": element.get("id"),
+                "type": "shape",
+                "shape": "oval",
+                "x": element.get("x"),
+                "y": element.get("y"),
+                "w": element.get("w"),
+                "h": element.get("h"),
+                "fill": "none",
+                "stroke": str(fill or "#1D5CC8"),
+                "stroke_width": max(0.75, float(element.get("thickness", 0.02)) * 72.0),
+                "gradient": None,
+            }
+            elements[index] = replacement
+
+    @staticmethod
+    def _replace_visual_glyphs(elements: list[Any], assets: list[Any], image_width: int, image_height: int) -> None:
+        """Preserve detailed source icons instead of emitting low-fidelity Unicode stand-ins."""
+        slide_width, slide_height = 13.333333, 7.5
+        converted: list[dict[str, Any]] = []
+        retained: list[Any] = []
+        for element in elements:
+            if not isinstance(element, dict) or str(element.get("type", "")).lower() != "text":
+                retained.append(element)
+                continue
+            text = str(element.get("text") or "")
+            has_visual_glyph = any(
+                ord(character) > 127 and unicodedata.category(character).startswith("S") for character in text
+            )
+            if not has_visual_glyph:
+                retained.append(element)
+                continue
+            try:
+                x, y = float(element["x"]), float(element["y"])
+                w, h = float(element["w"]), float(element["h"])
+            except (KeyError, TypeError, ValueError):
+                retained.append(element)
+                continue
+            padding = 0.07
+            placed_x = max(0.0, x - padding)
+            placed_y = max(0.0, y - padding)
+            placed_w = min(slide_width - placed_x, w + padding * 2)
+            placed_h = min(slide_height - placed_y, h + padding * 2)
+            left = int(round(placed_x / slide_width * image_width))
+            top = int(round(placed_y / slide_height * image_height))
+            right = int(round((placed_x + placed_w) / slide_width * image_width))
+            bottom = int(round((placed_y + placed_h) / slide_height * image_height))
+            converted.append(
+                {
+                    "id": f"{element.get('id') or 'icon'}-source-crop",
+                    "crop": [left, top, right, bottom],
+                    "x": placed_x,
+                    "y": placed_y,
+                    "w": placed_w,
+                    "h": placed_h,
+                    "reason": "Detailed source icon retained instead of a Unicode placeholder.",
+                }
+            )
+        elements[:] = retained
+        assets.extend(converted)
+
+    @staticmethod
+    def _fit_text_to_declared_lines(elements: list[Any]) -> None:
+        """Use conservative CJK width math so explicit source line breaks stay explicit in PowerPoint."""
+        for element in elements:
+            if not isinstance(element, dict) or str(element.get("type", "")).lower() != "text":
+                continue
+            text = str(element.get("text") or "")
+            if not text:
+                continue
+            try:
+                width = float(element.get("w", 0))
+                current_size = float(element.get("font_size", 14))
+                margin = float(element.get("margin", 0.03))
+            except (TypeError, ValueError):
+                continue
+            line_units = [sum(1.0 if ord(character) > 127 else 0.55 for character in line) for line in text.splitlines()]
+            widest = max(line_units, default=0.0)
+            available_width = max(width - margin * 2, 0.01)
+            if widest <= 0:
+                continue
+            max_safe_size = available_width * 72.0 / widest * 0.94
+            if max_safe_size < current_size:
+                element["font_size"] = round(max(6.0, max_safe_size), 2)
+
+    @staticmethod
+    def _read_model_json(response_path: Path) -> dict[str, Any]:
+        raw_response = response_path.read_text(encoding="utf-8").strip()
+        if raw_response.startswith("```"):
+            raw_response = re.sub(r"^```(?:json)?\\s*|\\s*```$", "", raw_response, flags=re.IGNORECASE)
+        response = json.loads(raw_response)
+        if not isinstance(response, dict):
+            raise json.JSONDecodeError("Model output must be a JSON object", raw_response, 0)
+        return response
+
+    @staticmethod
+    def _build_repair_prompt(warnings: list[dict[str, Any]]) -> str:
+        return f'''A deterministic PPT text-fit verifier rejected the already-created specification. Return exactly one JSON object with no Markdown: {{"patches":[{{"id":"existing-element-id","set":{{...}}}}]}}.
+
+Do not call tools, inspect directories, read files, create files, use images, add elements, delete elements, reorder anything, or change assets. Only patch the named existing editable text elements. Allowed keys inside `set` are `text`, `x`, `y`, `w`, `h`, `font_size`, `font_face`, `color`, `bold`, `italic`, `align`, `valign`, `word_wrap`, `no_wrap`, `margin`, `semantic_block`, `trace_level`, and `allow_single_character_line`.
+
+For a verifier warning `single_character_line`, set `allow_single_character_line` to true only when the element is visibly an intentional standalone title glyph, badge number, or label. Otherwise repair the actual text/layout issue. Make the smallest possible correction.
+
+VERIFIER_WARNINGS_JSON:
+{json.dumps(warnings, ensure_ascii=False, separators=(",", ":"))}'''
+
+    @staticmethod
+    def _apply_fast_spec_patches(response_path: Path, spec_path: Path) -> None:
+        try:
+            response = CodexRunner._read_model_json(response_path)
+        except (OSError, json.JSONDecodeError) as exc:
+            raise RuntimeError(f"Codex returned an invalid fast repair patch: {exc}") from exc
+        patches = response.get("patches")
+        if not isinstance(patches, list) or not patches:
+            raise RuntimeError("Codex fast repair is missing patches.")
+        spec = json.loads(spec_path.read_text(encoding="utf-8"))
+        elements = spec.get("elements")
+        if not isinstance(elements, list):
+            raise RuntimeError("Fast reconstruction spec has no editable elements to repair.")
+        by_id = {str(item.get("id")): item for item in elements if isinstance(item, dict) and item.get("id")}
+        allowed = {
+            "text", "x", "y", "w", "h", "font_size", "font_face", "color", "bold", "italic", "align", "valign",
+            "word_wrap", "no_wrap", "margin", "semantic_block", "trace_level", "allow_single_character_line",
+        }
+        for patch in patches:
+            if not isinstance(patch, dict):
+                raise RuntimeError("Each fast repair patch must be an object.")
+            element_id = str(patch.get("id") or "").strip()
+            updates = patch.get("set")
+            target = by_id.get(element_id)
+            if target is None or str(target.get("type", "")).lower() != "text":
+                raise RuntimeError(f"Fast repair may only target an existing text element: {element_id or '<missing>'}.")
+            if not isinstance(updates, dict) or not updates or set(updates).difference(allowed):
+                raise RuntimeError(f"Fast repair contains unsupported fields for {element_id}.")
+            target.update(updates)
+        spec_path.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    @staticmethod
+    def _run_fast_reconstruction(spec: Path, output: Path, run_dir: Path, job_dir: Path) -> None:
+        result = subprocess.run(
+            [sys.executable, str(SKILL_DIR / "scripts" / "run_fast_reconstruction.py"), str(spec), "--out", str(output), "--run-dir", str(run_dir)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=180,
+            check=False,
+        )
+        (job_dir / "fast_reconstruction.stdout.log").write_text(result.stdout or "", encoding="utf-8")
+        (job_dir / "fast_reconstruction.stderr.log").write_text(result.stderr or "", encoding="utf-8")
+        if result.returncode != 0:
+            detail = (result.stderr or result.stdout or "deterministic fast reconstruction failed").strip()
+            raise RuntimeError(f"Fast reconstruction failed: {detail[:1000]}")
+
+    def _request_fast_spec(
+        self,
+        executable: str,
+        source: Path,
+        prompt: str,
+        job_dir: Path,
+        response_path: Path,
+        status_path: Path,
+        *,
+        state: str,
+        log_stem: str,
+        include_source_image: bool,
+        response_schema: Path | None,
+    ) -> tuple[str, str]:
+        self._write_run_status(status_path, state)
+        process = subprocess.Popen(
+            self._build_spec_command(
+                executable,
+                source,
+                prompt,
+                job_dir,
+                response_path,
+                include_source_image=include_source_image,
+                response_schema=response_schema,
+            ),
+            cwd=job_dir,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            env=self.command_env(),
+        )
+        self._write_run_status(status_path, state, f"pid={process.pid}; timeout={self.settings.timeout_seconds}s")
+        try:
+            stdout, stderr = process.communicate(timeout=self.settings.timeout_seconds)
+        except subprocess.TimeoutExpired:
+            self._write_run_status(status_path, "timed-out", f"timeout={self.settings.timeout_seconds}s")
+            self._terminate_process_tree(process)
+            try:
+                stdout, stderr = process.communicate(timeout=30)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                try:
+                    stdout, stderr = process.communicate(timeout=10)
+                except subprocess.TimeoutExpired:
+                    stdout, stderr = "", ""
+            (job_dir / f"{log_stem}.stdout.log").write_text(stdout or "", encoding="utf-8")
+            (job_dir / f"{log_stem}.stderr.log").write_text(stderr or "", encoding="utf-8")
+            raise TimeoutError(f"Codex conversion exceeded {self.settings.timeout_seconds} seconds and was stopped.")
+        (job_dir / f"{log_stem}.stdout.log").write_text(stdout or "", encoding="utf-8")
+        (job_dir / f"{log_stem}.stderr.log").write_text(stderr or "", encoding="utf-8")
+        if process.returncode != 0:
+            self._write_run_status(status_path, "failed", f"exit_code={process.returncode}")
+            raise RuntimeError(f"Codex conversion failed with exit code {process.returncode}.")
+        return stdout, stderr
 
     @staticmethod
     def _recover_reported_pptx(report: str, output_dir: Path, allowed_root: Path, started_at: float) -> Path | None:
@@ -446,69 +829,100 @@ class CodexRunner:
         return (result.stdout or "Codex CLI ready").splitlines()[0]
 
     def run(self, source: Path, job_dir: Path) -> Path:
+        overall_started = time.perf_counter()
         source = source.resolve()
         if not source.is_file() or source.stat().st_size == 0:
             raise FileNotFoundError(f"Downloaded source image is unavailable: {source}")
+        job_dir = job_dir.resolve()
         output_dir = job_dir / "output"
         output_dir.mkdir(parents=True, exist_ok=True)
         output_dir = output_dir.resolve()
-        prompt = f'''Convert the attached source image into an editable PPTX using the installed ppt-to-editable skill.
-
-The image is explicitly attached to this Codex task with --image and also exists at:
-{source}
-It is the authoritative input for this unattended Feishu job. Do not ask the user to upload or attach an image, and do not claim that the source image is unavailable. Inspect the attached image before planning the conversion.
-
-This is an unattended Feishu job. Use the default fast PPT-only mode and the compact runbook at
-{SKILL_DIR / "references" / "fast-mode-execution.md"}.
-Preserve the normal quality rules: OCR once, native editable text/basic geometry/gradients/rings where faithful, and tight crops only for genuinely complex decorative art. Do not use a full-slide source image behind editable text.
-Do not edit any skill code or write a per-image Python generator. Create only the run-local JSON reconstruction specification and intermediates needed by the existing scripts.
-Deliver exactly one final editable PPTX in this pre-created directory: {output_dir}
-Do not create or deliver audit reports, evidence archives, or material bundles.'''
+        ocr_started = time.perf_counter()
+        ocr = self._run_precomputed_ocr(source, job_dir)
+        ocr_seconds = time.perf_counter() - ocr_started
+        spec = job_dir / "fast_reconstruction_spec.json"
+        output = output_dir / "editable.pptx"
+        response = job_dir / "model_fast_spec.json"
+        prompt = self._build_fast_prompt(source, ocr)
         executable = shutil.which(self.settings.codex_executable) or self.settings.codex_executable
         status_path = job_dir / "codex_run_status.json"
-        self._write_run_status(status_path, "starting")
         started_at = time.time()
-        process = subprocess.Popen(
-            self._build_exec_command(executable, source, prompt),
-            cwd=REPO_ROOT,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            env=self.command_env(),
+        planning_started = time.perf_counter()
+        stdout, stderr = self._request_fast_spec(
+            executable,
+            source,
+            prompt,
+            job_dir,
+            response,
+            status_path,
+            state="planning",
+            log_stem="codex",
+            include_source_image=True,
+            response_schema=FAST_SPEC_SCHEMA,
         )
-        self._write_run_status(status_path, "running", f"pid={process.pid}; timeout={self.settings.timeout_seconds}s")
+        planning_seconds = time.perf_counter() - planning_started
+        self._write_fast_spec(response, source, ocr, spec)
+        self._write_run_status(status_path, "packaging")
+        fast_run_dir = job_dir / ".fast-run"
+        packaging_started = time.perf_counter()
+        packaging_seconds = 0.0
+        repair_seconds = 0.0
         try:
-            stdout, stderr = process.communicate(timeout=self.settings.timeout_seconds)
-        except subprocess.TimeoutExpired:
-            self._write_run_status(status_path, "timed-out", f"timeout={self.settings.timeout_seconds}s")
-            self._terminate_process_tree(process)
+            self._run_fast_reconstruction(spec, output, fast_run_dir, job_dir)
+            packaging_seconds += time.perf_counter() - packaging_started
+        except RuntimeError:
+            packaging_seconds += time.perf_counter() - packaging_started
+            report_path = fast_run_dir / "text_fit_report.json"
+            if not report_path.is_file():
+                raise
             try:
-                stdout, stderr = process.communicate(timeout=30)
-            except subprocess.TimeoutExpired:
-                process.kill()
-                try:
-                    stdout, stderr = process.communicate(timeout=10)
-                except subprocess.TimeoutExpired:
-                    stdout, stderr = "", ""
-            (job_dir / "codex.stdout.log").write_text(stdout or "", encoding="utf-8")
-            (job_dir / "codex.stderr.log").write_text(stderr or "", encoding="utf-8")
-            raise TimeoutError(f"Codex conversion exceeded {self.settings.timeout_seconds} seconds and was stopped.")
-
-        (job_dir / "codex.stdout.log").write_text(stdout or "", encoding="utf-8")
-        (job_dir / "codex.stderr.log").write_text(stderr or "", encoding="utf-8")
-        if process.returncode != 0:
-            self._write_run_status(status_path, "failed", f"exit_code={process.returncode}")
-            raise RuntimeError(f"Codex conversion failed with exit code {process.returncode}.")
-        self._write_run_status(status_path, "completed")
+                warnings = json.loads(report_path.read_text(encoding="utf-8")).get("warnings") or []
+            except (OSError, json.JSONDecodeError):
+                raise
+            if not isinstance(warnings, list) or not warnings:
+                raise
+            repair_response = job_dir / "model_fast_repair.json"
+            repair_started = time.perf_counter()
+            self._request_fast_spec(
+                executable,
+                source,
+                self._build_repair_prompt(warnings),
+                job_dir,
+                repair_response,
+                status_path,
+                state="repairing",
+                log_stem="codex.repair",
+                include_source_image=False,
+                response_schema=None,
+            )
+            repair_seconds = time.perf_counter() - repair_started
+            self._apply_fast_spec_patches(repair_response, spec)
+            self._write_run_status(status_path, "repackaging")
+            repackaging_started = time.perf_counter()
+            self._run_fast_reconstruction(spec, output, fast_run_dir, job_dir)
+            packaging_seconds += time.perf_counter() - repackaging_started
         candidates = sorted(output_dir.rglob("*.pptx"), key=lambda path: path.stat().st_mtime, reverse=True)
         if not candidates:
-            recovered = self._recover_reported_pptx(stdout + "\n" + stderr, output_dir, REPO_ROOT / "outputs", started_at)
+            recovered = self._recover_reported_pptx(stdout + "\n" + stderr, output_dir, job_dir, started_at)
             if recovered is not None:
                 candidates = [recovered]
         if not candidates:
             raise RuntimeError("Codex completed without creating a PPTX in the requested output directory.")
+        repair_tokens = self._tokens_used(job_dir / "codex.repair.stderr.log")
+        self._record_performance(
+            job_dir / "performance.json",
+            {
+                "ocr_seconds": round(ocr_seconds, 3),
+                "planning_seconds": round(planning_seconds, 3),
+                "packaging_seconds": round(packaging_seconds, 3),
+                "repair_seconds": round(repair_seconds, 3),
+                "total_seconds": round(time.perf_counter() - overall_started, 3),
+                "planning_tokens": self._tokens_used(job_dir / "codex.stderr.log"),
+                "repair_tokens": repair_tokens,
+                "total_model_tokens": sum(value for value in (self._tokens_used(job_dir / "codex.stderr.log"), repair_tokens) if value is not None),
+            },
+        )
+        self._write_run_status(status_path, "completed")
         return candidates[0]
 
 

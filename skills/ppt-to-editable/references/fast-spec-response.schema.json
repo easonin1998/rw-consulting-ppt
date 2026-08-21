@@ -1,0 +1,129 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "elements", "assets"],
+  "$defs": {
+    "gradient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["angle", "stops"],
+      "properties": {
+        "angle": {"type": "number"},
+        "stops": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["position", "color"],
+            "properties": {
+              "position": {"type": "number"},
+              "color": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "shape", "x", "y", "w", "h", "fill", "stroke", "stroke_width", "gradient"],
+      "properties": {
+        "id": {"type": "string"},
+        "type": {"type": "string", "const": "shape"},
+        "shape": {"type": "string", "enum": ["rect", "roundRect", "oval", "chevron"]},
+        "x": {"type": "number", "minimum": 0, "maximum": 13.333333},
+        "y": {"type": "number", "minimum": 0, "maximum": 7.5},
+        "w": {"type": "number", "minimum": 0, "maximum": 13.333333},
+        "h": {"type": "number", "minimum": 0, "maximum": 7.5},
+        "fill": {"type": "string"},
+        "stroke": {"type": "string"},
+        "stroke_width": {"type": "number"},
+        "gradient": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/gradient"}]}
+      }
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "x1", "y1", "x2", "y2", "color", "width", "dash", "end_arrow"],
+      "properties": {
+        "id": {"type": "string"},
+        "type": {"type": "string", "const": "line"},
+        "x1": {"type": "number", "minimum": 0, "maximum": 13.333333},
+        "y1": {"type": "number", "minimum": 0, "maximum": 7.5},
+        "x2": {"type": "number", "minimum": 0, "maximum": 13.333333},
+        "y2": {"type": "number", "minimum": 0, "maximum": 7.5},
+        "color": {"type": "string"},
+        "width": {"type": "number"},
+        "dash": {"type": "boolean"},
+        "end_arrow": {"type": "boolean"}
+      }
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "x", "y", "w", "h", "text", "font_size", "color", "bold", "align", "word_wrap", "allow_single_character_line"],
+      "properties": {
+        "id": {"type": "string"},
+        "type": {"type": "string", "const": "text"},
+        "x": {"type": "number", "minimum": 0, "maximum": 13.333333},
+        "y": {"type": "number", "minimum": 0, "maximum": 7.5},
+        "w": {"type": "number", "minimum": 0, "maximum": 13.333333},
+        "h": {"type": "number", "minimum": 0, "maximum": 7.5},
+        "text": {"type": "string"},
+        "font_size": {"type": "number"},
+        "color": {"type": "string"},
+        "bold": {"type": "boolean"},
+        "align": {"type": "string"},
+        "word_wrap": {"type": "boolean"},
+        "allow_single_character_line": {"type": "boolean"}
+      }
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "value", "fill"],
+      "properties": {
+        "label": {"type": "string"},
+        "value": {"type": "number"},
+        "fill": {"anyOf": [{"type": "string"}, {"$ref": "#/$defs/gradient"}]}
+      }
+    },
+    "ring": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "x", "y", "w", "h", "rotation", "thickness", "gap_degrees", "segments"],
+      "properties": {
+        "id": {"type": "string"},
+        "type": {"type": "string", "const": "ring_chart"},
+        "x": {"type": "number", "minimum": 0, "maximum": 13.333333},
+        "y": {"type": "number", "minimum": 0, "maximum": 7.5},
+        "w": {"type": "number", "minimum": 0, "maximum": 13.333333},
+        "h": {"type": "number", "minimum": 0, "maximum": 7.5},
+        "rotation": {"type": "number"},
+        "thickness": {"type": "number"},
+        "gap_degrees": {"type": "number"},
+        "segments": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/segment"}}
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "crop", "x", "y", "w", "h", "reason"],
+      "properties": {
+        "id": {"type": "string"},
+        "crop": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+        "x": {"type": "number", "minimum": 0, "maximum": 13.333333},
+        "y": {"type": "number", "minimum": 0, "maximum": 7.5},
+        "w": {"type": "number", "minimum": 0, "maximum": 13.333333},
+        "h": {"type": "number", "minimum": 0, "maximum": 7.5},
+        "reason": {"type": "string"}
+      }
+    }
+  },
+  "properties": {
+    "title": {"type": "string"},
+    "elements": {"type": "array", "items": {"anyOf": [{"$ref": "#/$defs/shape"}, {"$ref": "#/$defs/line"}, {"$ref": "#/$defs/text"}, {"$ref": "#/$defs/ring"}]}},
+    "assets": {"type": "array", "items": {"$ref": "#/$defs/asset"}}
+  }
+}

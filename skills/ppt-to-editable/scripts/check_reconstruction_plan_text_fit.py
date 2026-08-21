@@ -269,7 +269,11 @@ def check_element(element: dict[str, Any]) -> list[dict[str, Any]]:
                     "text_preview": stripped[:20],
                 }
             )
-        elif len(stripped) == 1 and ord(stripped) > 127:
+        elif (
+            len(stripped) == 1
+            and ord(stripped) > 127
+            and not as_bool(element.get("allow_single_character_line"), False)
+        ):
             warnings.append(
                 {
                     "id": element_id,
