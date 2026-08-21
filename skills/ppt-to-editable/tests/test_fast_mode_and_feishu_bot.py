@@ -227,6 +227,20 @@ class FeishuEventTests(unittest.TestCase):
             self.assertEqual(status["state"], "running")
             self.assertEqual(status["detail"], "pid=123")
 
+    def test_codex_runner_rejects_missing_downloaded_source(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            settings = BOT.Settings("cli_test", "secret", "codex", root / "bot-home", root / "runs", 60, 1, 120)
+            with self.assertRaises(FileNotFoundError):
+                BOT.CodexRunner(settings).run(root / "missing.png", root / "job")
+
+    def test_codex_exec_command_attaches_downloaded_source_image(self) -> None:
+        source = Path(r"F:\jobs\source.png")
+        command = BOT.CodexRunner._build_exec_command("codex", source, "convert this image")
+        self.assertEqual(command[0:2], ["codex", "exec"])
+        self.assertEqual(command[command.index("--image") + 1], str(source))
+        self.assertEqual(command[-2:], ["--", "convert this image"])
+
     def test_message_id_claim_is_idempotent(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             store = BOT.JobStore(Path(directory) / "jobs.sqlite3")

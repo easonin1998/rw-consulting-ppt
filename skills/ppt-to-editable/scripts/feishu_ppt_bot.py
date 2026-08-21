@@ -404,6 +404,12 @@ class CodexRunner:
         else:  # pragma: no cover - the deployed service is Windows-based.
             process.kill()
 
+    @staticmethod
+    def _build_exec_command(executable: str, source: Path, prompt: str) -> list[str]:
+        # --image accepts one or more paths, so -- keeps the prompt from being
+        # parsed as another image attachment by the Codex CLI.
+        return [executable, "exec", "--approve-for-me", "--cd", str(REPO_ROOT), "--image", str(source), "--", prompt]
+
     def check(self) -> str:
         executable = shutil.which(self.settings.codex_executable) or self.settings.codex_executable
         result = subprocess.run(
@@ -421,22 +427,29 @@ class CodexRunner:
         return (result.stdout or "Codex CLI ready").splitlines()[0]
 
     def run(self, source: Path, job_dir: Path) -> Path:
+        source = source.resolve()
+        if not source.is_file() or source.stat().st_size == 0:
+            raise FileNotFoundError(f"Downloaded source image is unavailable: {source}")
         output_dir = job_dir / "output"
         output_dir.mkdir(parents=True, exist_ok=True)
-        prompt = f'''Use the installed ppt-to-editable skill to convert this single source image into an editable PPTX:
+        output_dir = output_dir.resolve()
+        prompt = f'''Convert the attached source image into an editable PPTX using the installed ppt-to-editable skill.
+
+The image is explicitly attached to this Codex task with --image and also exists at:
 {source}
+It is the authoritative input for this unattended Feishu job. Do not ask the user to upload or attach an image, and do not claim that the source image is unavailable. Inspect the attached image before planning the conversion.
 
 This is an unattended Feishu job. Use the default fast PPT-only mode and the compact runbook at
 {SKILL_DIR / "references" / "fast-mode-execution.md"}.
 Preserve the normal quality rules: OCR once, native editable text/basic geometry/gradients/rings where faithful, and tight crops only for genuinely complex decorative art. Do not use a full-slide source image behind editable text.
 Do not edit any skill code or write a per-image Python generator. Create only the run-local JSON reconstruction specification and intermediates needed by the existing scripts.
-Deliver exactly one final editable PPTX in this directory: {output_dir}
+Deliver exactly one final editable PPTX in this pre-created directory: {output_dir}
 Do not create or deliver audit reports, evidence archives, or material bundles.'''
         executable = shutil.which(self.settings.codex_executable) or self.settings.codex_executable
         status_path = job_dir / "codex_run_status.json"
         self._write_run_status(status_path, "starting")
         process = subprocess.Popen(
-            [executable, "exec", "--approve-for-me", "--cd", str(REPO_ROOT), prompt],
+            self._build_exec_command(executable, source, prompt),
             cwd=REPO_ROOT,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,

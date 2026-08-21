@@ -43,6 +43,8 @@ The second step is needed because Feishu normally sends `@机器人` and an imag
 
 The event listener returns immediately and queues the conversion, avoiding the 3-second event timeout. It stores message IDs in `outputs/feishu-runs/jobs.sqlite3` for idempotency. Source images, logs, and PPTX files are kept under `outputs/feishu-runs/` and are ignored by Git.
 
+For every queued job, the downloaded local image is both checked on disk and passed to `codex exec` with its native `--image` option. This is intentional: a plain text file path is not treated as a reliable visual attachment by every Codex session. If a conversion reports that an image is missing, inspect that job's `source.*`, `codex.stdout.log`, and `codex.stderr.log` together before retrying.
+
 ## Start Automatically After Login
 
 The supplied Task Scheduler installer is the supported persistent setup for a ChatGPT-authenticated Codex CLI. It creates an **At log on** task that directly runs the proven Python bot runtime under the current Windows user, starts it immediately, and restarts it up to three times after an unexpected exit. It deliberately does not run as `SYSTEM` or before sign-in because Codex CLI's ChatGPT credentials belong to the signed-in Windows user.
