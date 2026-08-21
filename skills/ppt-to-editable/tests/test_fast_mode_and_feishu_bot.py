@@ -241,6 +241,20 @@ class FeishuEventTests(unittest.TestCase):
         self.assertEqual(command[command.index("--image") + 1], str(source))
         self.assertEqual(command[-2:], ["--", "convert this image"])
 
+    def test_codex_runner_recovers_fresh_reported_pptx_into_job_output(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            generated = root / "outputs" / "shared" / "generated.pptx"
+            generated.parent.mkdir(parents=True)
+            generated.write_bytes(b"pptx")
+            output_dir = root / "job" / "output"
+            output_dir.mkdir(parents=True)
+            recovered = BOT.CodexRunner._recover_reported_pptx(
+                f"[PPTX](</{generated.as_posix()}>)", output_dir, root / "outputs", generated.stat().st_mtime
+            )
+            self.assertEqual(recovered, output_dir / "generated.pptx")
+            self.assertEqual(recovered.read_bytes(), b"pptx")
+
     def test_message_id_claim_is_idempotent(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             store = BOT.JobStore(Path(directory) / "jobs.sqlite3")

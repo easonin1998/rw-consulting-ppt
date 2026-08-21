@@ -410,6 +410,25 @@ class CodexRunner:
         # parsed as another image attachment by the Codex CLI.
         return [executable, "exec", "--approve-for-me", "--cd", str(REPO_ROOT), "--image", str(source), "--", prompt]
 
+    @staticmethod
+    def _recover_reported_pptx(report: str, output_dir: Path, allowed_root: Path, started_at: float) -> Path | None:
+        """Recover only a fresh, repo-local PPTX that Codex explicitly reported."""
+        allowed_root = allowed_root.resolve()
+        destination_root = output_dir.resolve()
+        for match in re.finditer(r'(?i)([A-Za-z]:[\\/][^\r\n<>"]+?\.pptx)', report):
+            candidate = Path(match.group(1)).resolve()
+            try:
+                candidate.relative_to(allowed_root)
+            except ValueError:
+                continue
+            if not candidate.is_file() or candidate.stat().st_size == 0 or candidate.stat().st_mtime < started_at - 1:
+                continue
+            destination = destination_root / candidate.name
+            if candidate != destination:
+                shutil.copy2(candidate, destination)
+            return destination
+        return None
+
     def check(self) -> str:
         executable = shutil.which(self.settings.codex_executable) or self.settings.codex_executable
         result = subprocess.run(
@@ -448,6 +467,7 @@ Do not create or deliver audit reports, evidence archives, or material bundles.'
         executable = shutil.which(self.settings.codex_executable) or self.settings.codex_executable
         status_path = job_dir / "codex_run_status.json"
         self._write_run_status(status_path, "starting")
+        started_at = time.time()
         process = subprocess.Popen(
             self._build_exec_command(executable, source, prompt),
             cwd=REPO_ROOT,
@@ -483,6 +503,10 @@ Do not create or deliver audit reports, evidence archives, or material bundles.'
             raise RuntimeError(f"Codex conversion failed with exit code {process.returncode}.")
         self._write_run_status(status_path, "completed")
         candidates = sorted(output_dir.rglob("*.pptx"), key=lambda path: path.stat().st_mtime, reverse=True)
+        if not candidates:
+            recovered = self._recover_reported_pptx(stdout + "\n" + stderr, output_dir, REPO_ROOT / "outputs", started_at)
+            if recovered is not None:
+                candidates = [recovered]
         if not candidates:
             raise RuntimeError("Codex completed without creating a PPTX in the requested output directory.")
         return candidates[0]
