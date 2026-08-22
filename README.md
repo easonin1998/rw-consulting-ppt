@@ -1,5 +1,58 @@
 # RW Consulting PPT Skills
 
+> 两个可独立安装、独立调用的 Codex Skills：从业务材料生成咨询风页面，或把现成页面图片还原为更可编辑的 PowerPoint。
+
+## 项目导航
+
+| 组件 | 用途 | 典型输入 | 默认交付 |
+| --- | --- | --- | --- |
+| [`rw-consulting-ppt`](skills/rw-consulting-ppt/SKILL.md) | 将研究、纪要、要点转成咨询风汇报页 | 文本材料、页面大纲 | PNG + image-only PPTX |
+| [`ppt-to-editable`](skills/ppt-to-editable/SKILL.md) | 将单页图片或 image-only PPTX 尽量还原为可编辑 PPT | PNG、JPG、截图、image-only PPTX | editable PPTX |
+| 飞书机器人（可选） | 在飞书群中接收图片并自动回传 editable PPTX | `@机器人` 后发送图片 | 飞书群内 PPTX 文件 |
+
+`ppt-to-editable` 是本项目的可编辑转换主入口。它会 OCR 一次、保留主要文字为原生文本框，恢复简单框线/卡片/图表等原生对象，并将无法由 PowerPoint 基本图形可靠复现的图标或复杂视觉生成透明素材后嵌入 PPTX。默认只交付 PPTX，不额外发送审计包、素材包或中间文件。
+
+## 新电脑快速开始（Windows）
+
+下面是从 GitHub clone 后运行 `ppt-to-editable` 的最短可靠路径。建议使用 Python 3.10+；安装 PowerPoint 可获得更好的渲染检查，但不是启动转换的硬前提。
+
+```powershell
+git clone https://github.com/Pikapika260214/rw-consulting-ppt.git
+Set-Location .\rw-consulting-ppt
+
+py -3.11 -m venv .venv-ocr-3-0
+& .\.venv-ocr-3-0\Scripts\python.exe -m pip install --upgrade pip
+& .\.venv-ocr-3-0\Scripts\python.exe -m pip install -r .\skills\ppt-to-editable\requirements.txt
+& .\.venv-ocr-3-0\Scripts\python.exe .\skills\ppt-to-editable\scripts\check_ocr_runtime.py --json --output-dir .\.ocr-check
+```
+
+然后将 skill 安装到 Codex 的本机 skill 目录：
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.codex\skills\ppt-to-editable" | Out-Null
+Copy-Item -Recurse -Force .\skills\ppt-to-editable\* "$env:USERPROFILE\.codex\skills\ppt-to-editable"
+```
+
+在 Codex 新对话中附上图片，并使用这段提示词：
+
+```text
+请使用 ppt-to-editable，把我上传的单页 slide 图片转换为更可编辑的 PowerPoint。
+使用单页快速 PPT-only 模式；只输出 editable PPTX。
+文字、常见框线和基础图形尽量原生重建；无法可靠原生重建的图标、装饰和复杂视觉请生成透明背景素材并嵌入 PPTX，不要用原图截图代替图标。
+```
+
+完整的多页 image-only PPTX 请选择 Skill 中的“多页多 Agent 高质量模式”；它质量优先，耗时和 token 会随页数增加。
+
+## 飞书机器人（可选）
+
+飞书自动化使用企业自建应用的**长连接**接收事件，因此不需要公网回调地址。它在本机登录后由 Windows 计划任务常驻：收到群内图片后，调用同一套 `ppt-to-editable` 快速转换链路，并将 PPTX 回复到原消息。
+
+部署步骤、飞书开放平台必需事件/权限、独立 Codex CLI 登录、计划任务、群内使用方式和常见故障均在：
+
+**[飞书机器人安装与运维手册](docs/FEISHU_BOT_SETUP.md)**
+
+最关键的顺序是：配置企业自建应用 -> 填写本机 `.env` -> 完成机器人专属 Codex CLI 登录 -> 验证 -> 安装计划任务。密钥只存在本机 `skills/ppt-to-editable/.env`，绝不能提交到 Git。
+
 这个仓库包含两个互相独立的 Codex Skills：
 
 - `rw-consulting-ppt`：把行业报告、会议纪要、访谈笔记和半成品 bullet，转成 `proof-object-first` 的图片版咨询 PPT。
@@ -147,7 +200,7 @@ https://github.com/Pikapika260214/rw-consulting-ppt
 目标：尽量恢复可编辑文字和简单原生形状，同时保持原图版式
 路线：先 OCR 和 OCR review，再判断 clean-background、hybrid 或 reconstruction
 约束：不要做可见文字覆盖；不要额外添加 PowerPoint 阴影、发光、浮雕、反射等效果
-交付：editable PPTX + editability_report.json
+交付：只输出 editable PPTX；质量检查文件保留在运行目录，不作为默认交付物
 ```
 
 如果要转换整份 image-only PPTX：
@@ -218,12 +271,12 @@ https://github.com/Pikapika260214/rw-consulting-ppt
 - OCR 辅助文字恢复；
 - `clean-background + editable text`；
 - 对结构简单的页面，可使用 `hybrid / reconstruction` 重建部分原生对象；
-- 对复杂图标、照片、曲线路径、渐变箭头等高风险视觉，优先使用紧裁剪 crop 或 textless crop，不强行原生重画；
+- 对复杂图标、曲线路径、渐变箭头等高风险视觉，优先生成透明背景素材后嵌入；源图专属照片或无法替代的装饰才使用紧裁剪 crop；
 - 多页 image-only PPTX 可按页拆分，交给独立 worker 处理，再组装成 final deck；
-- 输出 `editability_report.json`，用于验证文字框、原生形状、图片裁剪等结构；
+- 运行时生成 `editability_report.json` 验证文字框、原生形状、图片裁剪等结构；默认不作为交付附件；
 - 默认不额外添加 PowerPoint 阴影、发光、浮雕、反射等效果，除非原图明确需要复刻。
 
-它不是从材料生成 deck 的工具，也不承诺任意图片都能全对象原生重建。实际可编辑范围以 `editability_report.json` 和最终 PPTX 为准。
+它不是从材料生成 deck 的工具，也不承诺任意图片都能全对象原生重建。实际可编辑范围以最终 PPTX 为准；如需查看 `editability_report.json`，可显式提出审计请求。
 
 以下能力目前不作为公开稳定能力承诺：
 
@@ -451,9 +504,9 @@ runs/my-deck/
 当前输入：单张 PNG / JPG / 截图图片
 优先目标：让标题、正文、标签、数字等主要文字可编辑
 版式目标：尽量贴近原图，不要把原图文字留在背景下再叠一层可编辑文字
-处理路线：请先 OCR，保存 OCR 结果和 review；如果页面结构由卡片、表格、行列、流程、图标容器或简单线条组成，优先考虑 hybrid / reconstruction；复杂图片、照片、纹理或细节图标可以保留为紧裁剪图片
+处理路线：请先 OCR；如果页面结构由卡片、表格、行列、流程、图标容器或简单线条组成，优先考虑 hybrid / reconstruction；复杂图片、照片或纹理可以保留为紧裁剪图片，细节图标请生成透明背景素材后嵌入 PPTX
 样式约束：默认使用扁平 PowerPoint 对象，不要额外添加阴影、发光、浮雕、反射、柔边或主题效果，除非原图明确有这个效果
-交付物：单页 editable PPTX、预览图、editability_report.json，并说明哪些元素可编辑、哪些元素仍是图片裁剪
+交付物：只输出单页 editable PPTX；不要发送预览图、审计报告或素材包
 ```
 
 ### 多页多 Agent 高质量模式
@@ -475,10 +528,10 @@ runs/my-deck/
 - 文字尽量变成可编辑文本框；
 - 表格或明显行列结构尽量重建为原生 PowerPoint table；
 - 简单矩形、圆形、线条、分隔线尽量重建为原生 PowerPoint shape / line；
-- 图标、照片、复杂纹理可以用紧裁剪图片保留；
+- 图标请生成透明背景素材后嵌入；照片、复杂纹理或无法替代的源图装饰可以用紧裁剪图片保留；
 - 不要使用整页背景伪装 reconstruction；
 - 不要添加原图没有的阴影或 PowerPoint 特效；
-- 输出 editability_report.json 证明 editable text、native shapes、native tables、source crops 的数量和限制。
+- 默认只输出 editable PPTX；仅在我明确要求时再输出 editability_report.json。
 ```
 
 ## 目录结构
@@ -523,7 +576,7 @@ rw-consulting-ppt/
 - 如果你把某些关键页面再交给 `ppt-to-editable` 单页模式转换，那么这些页面会变成单页 editable PPTX；其中被恢复为 PowerPoint 文本框、原生形状、原生表格的部分可以修改，仍作为图片裁剪保留的复杂视觉元素不能逐对象编辑。
 - 如果你把整份 image-only PPTX 交给 `ppt-to-editable` 多页多 Agent 高质量模式，它会生成一份 final deck；不同页面的可编辑范围可能不同。
 
-实际可编辑范围以 `editability_report.json` 为准。需要改大段内容时，通常仍建议回到 slide brief 或 prompt 层重生成；需要小范围改字、改数字、改标签时，适合使用 `ppt-to-editable`。
+需要改大段内容时，通常仍建议回到 slide brief 或 prompt 层重生成；需要小范围改字、改数字、改标签时，适合使用 `ppt-to-editable`。如需核对细节，可显式要求输出 `editability_report.json`。
 
 ### 为什么一定要先确认样页？
 

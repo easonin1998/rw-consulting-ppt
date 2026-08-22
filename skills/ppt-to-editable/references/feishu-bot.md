@@ -8,7 +8,7 @@ It deliberately uses the Feishu enterprise-app long connection rather than an in
 
 1. Copy `.env.example` to `.env` in this skill directory and set `FEISHU_APP_ID` and `FEISHU_APP_SECRET`. The real file is Git-ignored.
 2. Install the skill requirements in the existing `.venv-ocr-3-0` Python environment used to launch the service. This is the proven OCR/PPTX runtime; do not probe or fall back to the lightweight project `.venv`.
-3. Run `scripts/run_feishu_ppt_bot.ps1 -verify-feishu` to check the SDK and app credentials without sending a message. Then ensure a standalone `codex` CLI is executable for the service account and is already authenticated; run `scripts/run_feishu_ppt_bot.ps1 -check` before starting the service. The bot invokes Codex with `--approve-for-me` inside this repository, so it can write the per-message conversion run under `outputs/feishu-runs/`.
+3. Run `scripts/run_feishu_ppt_bot.ps1 --verify-feishu` to check the SDK and app credentials without sending a message. Then ensure a standalone `codex` CLI is executable for the service account and is already authenticated; run `scripts/run_feishu_ppt_bot.ps1 --check` before starting the service. The bot invokes Codex with `--approve-for-me` inside this repository, so it can write the per-message conversion run under `outputs/feishu-runs/`.
 4. Start `scripts/run_feishu_ppt_bot.ps1`. Keep this process running; use a Windows service or Task Scheduler for persistent operation.
 
 If `-check` reports that Codex is not authenticated, log in once to the bot's dedicated CLI directory in a visible terminal. From the repository root, run:

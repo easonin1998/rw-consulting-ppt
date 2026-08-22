@@ -27,4 +27,8 @@ worker_logs/
 
 # Per-message Feishu conversion runs can contain source images and PPTX files.
 outputs/feishu-runs/
+# Local delivery folders from interactive conversions. The repository keeps only
+# the curated, already-tracked fixtures under outputs/.
+outputs/editable-pptx/
+outputs/wechat_20260810_fast/
 /.tooling/

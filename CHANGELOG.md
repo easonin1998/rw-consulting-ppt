@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- 将 README 收束为项目入口：说明两个 Skill 的分工、Windows 新机安装、PPT-only 快速调用方式与飞书机器人入口。
+- 新增 `docs/FEISHU_BOT_SETUP.md`，覆盖飞书企业自建应用、长连接事件、权限、本机 `.env`、机器人专属 Codex CLI 登录、计划任务与排障路径。
+- 修正文档中的飞书验证参数为 `--verify-feishu` 和 `--check`，与现有脚本参数保持一致。
+
 ## v3 Two-Mode Preview
 
 - `ppt-to-editable` 合并回 `rw-consulting-ppt` 仓库，仍作为 `skills/ppt-to-editable` 下的独立 skill 发布；不会覆盖 `skills/rw-consulting-ppt`。
