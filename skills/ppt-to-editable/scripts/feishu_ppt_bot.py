@@ -513,9 +513,9 @@ Use these element contracts only:
 - Native line: {{"id":"...","type":"line","x1":0,"y1":0,"x2":1,"y2":1,"color":"#RRGGBB","width":1,"dash":true,"end_arrow":true}}.
 - Editable text: {{"id":"...","type":"text","x":0,"y":0,"w":1,"h":0.3,"text":"...","font_size":12,"font_face":"Microsoft YaHei","color":"#RRGGBB","bold":false,"align":"left|center|right","valign":"top","word_wrap":false}}.
 - Native infographic ring: {{"id":"...","type":"ring_chart","x":0,"y":0,"w":1,"h":1,"rotation":270,"thickness":0.22,"gap_degrees":1,"segments":[{{"label":"...","value":10,"fill":"#RRGGBB"}},{{"label":"...","value":3,"fill":"#RRGGBB"}}]}}. Use it only for a real multi-segment donut/ring, never for an icon circle or a one-segment outline.
-- Asset: {{"id":"...","crop":[left,top,right,bottom],"x":0,"y":0,"w":1,"h":1,"reason":"...","asset_mode":"source_crop|generated_icon","semantic":"...","accent":"#RRGGBB","foreground":"#RRGGBB","container":"circle|hexagon|none"}}. Crop bounds are source pixels and are only a source reference for `generated_icon`; all fields are required. Keep every readable label, number and sentence out of asset crops when it can be editable text.
+- Asset: {{"id":"...","crop":[left,top,right,bottom],"x":0,"y":0,"w":1,"h":1,"reason":"...","asset_mode":"source_crop|generated_icon","semantic":"...","accent":"#RRGGBB","foreground":"#RRGGBB","container":"circle|hexagon|none","layer":"base|foreground","clip_path_px":[[x,y],...]}}. `layer` and `clip_path_px` are optional; when present, `clip_path_px` is a 3+ point source-pixel polygon defining the visible alpha silhouette. Crop bounds are source pixels and are only a source reference for `generated_icon`; all fields through `container` are required. Keep every readable label, number and sentence out of asset crops when it can be editable text.
 
-Faithfully rebuild simple panels, dividers, bars, arrows, circles, gradients and true multi-segment rings natively. Use `generated_icon` for every pictogram, badge, emblem, logo-like mark, decorative one-segment ring, or non-geometric visual that is not faithfully editable with the listed native elements. It creates fresh transparent artwork in the PPT; select a concise semantic such as `clipboard`, `lightbulb`, `home_heart`, `tree`, `shield`, `columns`, `cloud_network`, `target`, `trend`, `wrench`, `city`, `metro`, `people`, `antenna`, `network`, or `ring`. Use `source_crop` only for photographs, complex illustrative hero art, or detailed source-specific decoration that cannot be reconstructed as a transparent icon. Never use a full-slide source image, duplicate readable text in a crop and a text box, or substitute a detailed icon with a Unicode glyph or emoji. Use OCR text and its geometry below for editable meaningful text; correct obvious OCR mistakes from the image.
+Faithfully rebuild simple panels, dividers, bars, arrows, circles, gradients and true multi-segment rings natively. Use `generated_icon` for every pictogram, badge, emblem, logo-like mark, decorative one-segment ring, or non-geometric visual that is not faithfully editable with the listed native elements. It creates fresh transparent artwork in the PPT; select a concise semantic such as `clipboard`, `lightbulb`, `home_heart`, `tree`, `shield`, `columns`, `cloud_network`, `target`, `trend`, `wrench`, `city`, `metro`, `people`, `antenna`, `network`, or `ring`. Use `source_crop` only for photographs, complex illustrative hero art, or detailed source-specific decoration that cannot be reconstructed as a transparent icon. When adjacent photo panels belong to one continuous visual strip, describe each local crop normally; the compiler will preserve their source-faithful seams as a composite. When an illustration, wave, vehicle, or decorative foreground overlaps another region with a diagonal, curved, or irregular edge, return it as `layer:"foreground"` with a 8-24 point `clip_path_px` tracing its visible silhouette. Never represent such an overlay as an unmasked rectangle. Never use a full-slide source image, duplicate readable text in a crop and a text box, or substitute a detailed icon with a Unicode glyph or emoji. Use OCR text and its geometry below for editable meaningful text; correct obvious OCR mistakes from the image.
 
 For an intentional isolated Chinese/number title glyph, add `"allow_single_character_line":true` to that text element. Do not use it to suppress an accidental wrapped character.
 
@@ -557,6 +557,7 @@ OCR_GEOMETRY_JSON:
             raise RuntimeError(f"Fast reconstruction cannot validate source crop bounds: {exc}") from exc
         CodexRunner._normalize_asset_metadata(assets)
         CodexRunner._normalize_asset_crops(assets, image_width, image_height)
+        CodexRunner._normalize_asset_clip_paths(assets, image_width, image_height)
         CodexRunner._normalize_slide_coordinates(elements, assets)
         CodexRunner._backfill_three_sided_crop_seams(elements, assets, image_width, image_height)
         CodexRunner._normalize_single_segment_rings(elements, assets, image_width, image_height)
@@ -659,6 +660,8 @@ OCR_GEOMETRY_JSON:
             asset["foreground"] = str(asset.get("foreground") or "#FFFFFF")
             container = str(asset.get("container") or "none").strip().lower()
             asset["container"] = container if container in {"circle", "hexagon", "none"} else "none"
+            layer = str(asset.get("layer") or "base").strip().lower()
+            asset["layer"] = "foreground" if layer == "foreground" else "base"
 
     @staticmethod
     def _normalize_asset_crops(assets: list[Any], image_width: int, image_height: int) -> None:
@@ -693,6 +696,35 @@ OCR_GEOMETRY_JSON:
                 asset_id = str(asset.get("id") or "<unnamed>")
                 raise RuntimeError(f"Asset crop remains empty after validation: {asset_id}.")
             asset["crop"] = [int(round(left)), int(round(top)), int(round(right)), int(round(bottom))]
+
+    @staticmethod
+    def _normalize_asset_clip_paths(assets: list[Any], image_width: int, image_height: int) -> None:
+        """Validate optional foreground polygons without letting them affect crop bounds."""
+        for asset in assets:
+            if not isinstance(asset, dict) or str(asset.get("asset_mode") or "source_crop").lower() != "source_crop":
+                continue
+            raw = asset.get("clip_path_px")
+            if raw is None:
+                continue
+            if not isinstance(raw, list) or len(raw) < 3:
+                asset.pop("clip_path_px", None)
+                continue
+            points: list[list[int]] = []
+            for point in raw:
+                if not isinstance(point, (list, tuple)) or len(point) != 2:
+                    continue
+                try:
+                    x = max(0, min(image_width, int(round(float(point[0])))))
+                    y = max(0, min(image_height, int(round(float(point[1])))))
+                except (TypeError, ValueError):
+                    continue
+                if not points or [x, y] != points[-1]:
+                    points.append([x, y])
+            if len(points) < 3:
+                asset.pop("clip_path_px", None)
+                continue
+            asset["clip_path_px"] = points
+            asset["layer"] = "foreground"
 
     @staticmethod
     def _backfill_three_sided_crop_seams(

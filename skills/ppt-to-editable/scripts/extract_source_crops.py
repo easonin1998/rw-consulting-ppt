@@ -195,6 +195,31 @@ def circular_alpha(crop: Image.Image, inset_px: float = 1.0) -> Image.Image:
     return crop
 
 
+def polygon_alpha(
+    crop: Image.Image,
+    crop_box: tuple[int, int, int, int],
+    points_px: list[Any],
+    feather_px: float = 0.35,
+) -> Image.Image:
+    """Apply an antialiased source-coordinate polygon as a transparent matte."""
+    if len(points_px) < 3:
+        raise ValueError("polygon alpha needs at least three points")
+    scale = 4
+    local_points: list[tuple[float, float]] = []
+    for point in points_px:
+        if not isinstance(point, (list, tuple)) or len(point) != 2:
+            raise ValueError("polygon alpha point must contain x and y")
+        local_points.append(((float(point[0]) - crop_box[0]) * scale, (float(point[1]) - crop_box[1]) * scale))
+    mask_large = Image.new("L", (crop.width * scale, crop.height * scale), 0)
+    ImageDraw.Draw(mask_large).polygon(local_points, fill=255)
+    mask = mask_large.resize(crop.size, Image.Resampling.LANCZOS)
+    if feather_px > 0:
+        mask = mask.filter(ImageFilter.GaussianBlur(float(feather_px)))
+    result = crop.convert("RGBA")
+    result.putalpha(mask)
+    return result
+
+
 def checkerboard(size: tuple[int, int], cell: int = 10) -> Image.Image:
     image = Image.new("RGB", size, (255, 255, 255))
     draw = ImageDraw.Draw(image)
@@ -299,7 +324,15 @@ def extract(
             raise ValueError(f"crop {crop_id} has empty bbox after clipping: {crop_box}")
 
         alpha_mode = str(spec.get("alpha", "")).lower()
-        if alpha_mode == "circle" or spec.get("circular"):
+        if alpha_mode == "polygon" or spec.get("clip_path_px"):
+            alpha_inset_px = None
+            crop = polygon_alpha(
+                source.crop(crop_box),
+                crop_box,
+                list(spec.get("clip_path_px") or []),
+                float(spec.get("mask_feather_px", 0.35)),
+            )
+        elif alpha_mode == "circle" or spec.get("circular"):
             alpha_inset_px = float(spec.get("alpha_inset_px", spec.get("circle_inset_px", 1.0)))
             crop = circular_alpha(source.crop(crop_box), alpha_inset_px)
         elif spec.get("transparent") or alpha_mode == "background":
@@ -326,7 +359,7 @@ def extract(
         if spec.get("expect_square") and crop.width != crop.height:
             warnings.append("not_square")
         stats = alpha_stats(crop)
-        if (spec.get("transparent") or alpha_mode in {"background", "circle"}) and stats["edge_nontransparent_fraction"] > 0.15:
+        if (spec.get("transparent") or alpha_mode in {"background", "circle", "polygon"}) and stats["edge_nontransparent_fraction"] > 0.15:
             warnings.append("nontransparent_pixels_touch_crop_edge")
         ocr_warnings = ocr_overlap_warnings(
             crop_id,

@@ -25,6 +25,7 @@ COMPILER = load_module("compile_fast_reconstruction_spec")
 BOT = load_module("feishu_ppt_bot")
 TEXT_FIT = load_module("check_reconstruction_plan_text_fit")
 ASSET_RENDERER = load_module("generate_transparent_visual_assets")
+CROP_EXTRACTOR = load_module("extract_source_crops")
 
 
 class FastSpecTests(unittest.TestCase):
@@ -372,6 +373,17 @@ class FeishuEventTests(unittest.TestCase):
         self.assertAlmostEqual(assets[0]["h"], 0.9, places=5)
         self.assertEqual(assets[0]["crop"], [10, 20, 30, 40])
 
+    def test_fast_spec_normalizes_foreground_clip_paths(self) -> None:
+        assets = [{
+            "id": "foreground", "asset_mode": "source_crop", "crop": [10, 20, 80, 90],
+            "clip_path_px": [[-5, 20], [80, 20], [120, 90], [10, 110]],
+        }]
+        BOT.CodexRunner._normalize_asset_metadata(assets)
+        BOT.CodexRunner._normalize_asset_crops(assets, 100, 100)
+        BOT.CodexRunner._normalize_asset_clip_paths(assets, 100, 100)
+        self.assertEqual(assets[0]["layer"], "foreground")
+        self.assertEqual(assets[0]["clip_path_px"], [[0, 20], [80, 20], [100, 90], [10, 100]])
+
     def test_fast_spec_keeps_inch_coordinates_unchanged(self) -> None:
         elements = [{"id": "background", "type": "shape", "x": 0, "y": 0, "w": 13.333333, "h": 7.5}]
         assets = [{"id": "icon", "x": 1.2, "y": 0.3, "w": 0.7, "h": 0.8}]
@@ -413,11 +425,11 @@ class FeishuEventTests(unittest.TestCase):
                 ],
             }
             plan, crops = COMPILER.compile_spec(spec, root / "spec.json")
-            repaired_band = next(item["bbox"] for item in crops["crops"] if item["id"] == "band")
+            repaired_band = next(item["bbox"] for item in crops["crops"] if item["id"] == "source-composite-interchange")
             self.assertGreaterEqual(repaired_band[2], 1672)
             self.assertGreaterEqual(repaired_band[3], 858)
             ids = [item["id"] for item in plan["slides"][0]["elements"]]
-            self.assertLess(ids.index("band"), ids.index("train"))
+            self.assertIn("source-composite-interchange", ids)
 
     def test_compiler_infers_transparent_outline_badges_from_source(self) -> None:
         from PIL import Image, ImageDraw
@@ -438,6 +450,74 @@ class FeishuEventTests(unittest.TestCase):
             plan, _crops = COMPILER.compile_spec(spec, root / "spec.json")
             picture = plan["slides"][0]["elements"][0]
             self.assertEqual(picture["source"]["container"], "circle_outline")
+
+    def test_compiler_composites_a_continuous_visual_band(self) -> None:
+        from PIL import Image, ImageDraw
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.png"
+            image = Image.new("RGB", (400, 200), "white")
+            draw = ImageDraw.Draw(image)
+            draw.rectangle((0, 80, 99, 150), fill="#1D75CE")
+            draw.rectangle((100, 80, 199, 150), fill="#12A2A0")
+            draw.rectangle((200, 80, 299, 150), fill="#E88C17")
+            image.save(source)
+            spec = {
+                "source_image": str(source),
+                "elements": [],
+                "assets": [
+                    {"id": "panel-a", "asset_mode": "source_crop", "crop": [0, 80, 100, 151], "x": 0, "y": 3, "w": 3.33, "h": 2.66},
+                    {"id": "panel-b", "asset_mode": "source_crop", "crop": [100, 80, 200, 151], "x": 3.33, "y": 3, "w": 3.33, "h": 2.66},
+                    {"id": "panel-c", "asset_mode": "source_crop", "crop": [200, 80, 300, 151], "x": 6.66, "y": 3, "w": 3.33, "h": 2.66},
+                ],
+            }
+            plan, crops = COMPILER.compile_spec(spec, root / "spec.json")
+            self.assertEqual(crops["crops"], [{"id": "source-composite-panel-a", "bbox": [0, 80, 300, 151]}])
+            pictures = [element for element in plan["slides"][0]["elements"] if element["type"] == "picture"]
+            self.assertEqual([picture["id"] for picture in pictures], ["source-composite-panel-a"])
+
+    def test_compiler_keeps_masked_foreground_above_native_objects(self) -> None:
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.png"
+            Image.new("RGB", (400, 200), "white").save(source)
+            spec = {
+                "source_image": str(source),
+                "elements": [{"id": "native-cover", "type": "shape", "shape": "rect", "x": 0, "y": 5, "w": 13.3, "h": 2.5, "fill": "#FFFFFF", "stroke": "none"}],
+                "assets": [
+                    {"id": "base-a", "asset_mode": "source_crop", "crop": [0, 60, 100, 130], "x": 0, "y": 2.25, "w": 3.33, "h": 2.6},
+                    {"id": "base-b", "asset_mode": "source_crop", "crop": [100, 60, 200, 130], "x": 3.33, "y": 2.25, "w": 3.33, "h": 2.6},
+                    {"id": "base-c", "asset_mode": "source_crop", "crop": [200, 60, 300, 130], "x": 6.66, "y": 2.25, "w": 3.33, "h": 2.6},
+                    {"id": "foreground", "asset_mode": "source_crop", "crop": [240, 100, 400, 200], "x": 8, "y": 3.75, "w": 5.33, "h": 3.75, "layer": "foreground", "clip_path_px": [[240, 130], [300, 100], [400, 100], [400, 200], [240, 200]]},
+                ],
+            }
+            plan, crops = COMPILER.compile_spec(spec, root / "spec.json")
+            crop = next(item for item in crops["crops"] if item["id"] == "foreground")
+            self.assertEqual(crop["alpha"], "polygon")
+            ids = [item["id"] for item in plan["slides"][0]["elements"]]
+            self.assertLess(ids.index("source-composite-base-a"), ids.index("native-cover"))
+            self.assertLess(ids.index("native-cover"), ids.index("foreground"))
+
+    def test_polygon_source_crop_has_a_real_transparent_matte(self) -> None:
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.png"
+            Image.new("RGB", (100, 100), "#1765BD").save(source)
+            manifest = root / "crops.json"
+            manifest.write_text(json.dumps({
+                "source_image": str(source),
+                "crops": [{"id": "overlay", "bbox": [0, 0, 100, 100], "alpha": "polygon", "clip_path_px": [[0, 0], [100, 0], [0, 100]], "mask_feather_px": 0}],
+            }), encoding="utf-8")
+            out_dir = root / "out"
+            CROP_EXTRACTOR.extract(manifest, str(out_dir), str(root / "report.json"), None)
+            with Image.open(out_dir / "overlay.png").convert("RGBA") as image:
+                self.assertGreater(image.getpixel((20, 20))[3], 245)
+                self.assertEqual(image.getpixel((80, 80))[3], 0)
 
     def test_fast_spec_does_not_backfill_over_editable_text(self) -> None:
         elements = [

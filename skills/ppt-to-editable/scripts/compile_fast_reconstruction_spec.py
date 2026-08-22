@@ -88,8 +88,19 @@ def normalize_asset(asset: dict[str, Any]) -> tuple[dict[str, Any], dict[str, An
             }
         )
         return picture, None
-    picture["source"]["source_crop_px"] = bbox
-    return picture, {"id": asset_id, "bbox": bbox}
+    layer = str(asset.get("layer") or "base").strip().lower()
+    picture["source"].update({"source_crop_px": bbox, "layer": "foreground" if layer == "foreground" else "base"})
+    crop_spec: dict[str, Any] = {"id": asset_id, "bbox": bbox}
+    clip_path = _clip_path(asset)
+    if clip_path:
+        crop_spec.update(
+            {
+                "alpha": "polygon",
+                "clip_path_px": clip_path,
+                "mask_feather_px": float(asset.get("mask_feather_px") or 0.35),
+            }
+        )
+    return picture, crop_spec
 
 
 def _source_crop(asset: dict[str, Any]) -> tuple[int, int, int, int] | None:
@@ -103,6 +114,40 @@ def _source_crop(asset: dict[str, Any]) -> tuple[int, int, int, int] | None:
     except (TypeError, ValueError):
         return None
     return (left, top, right, bottom) if right > left and bottom > top else None
+
+
+def _clip_path(asset: dict[str, Any]) -> list[list[int]] | None:
+    """Return a validated source-coordinate polygon for a transparent crop."""
+    raw = asset.get("clip_path_px")
+    if not isinstance(raw, list) or len(raw) < 3:
+        return None
+    points: list[list[int]] = []
+    for point in raw:
+        if not isinstance(point, (list, tuple)) or len(point) != 2:
+            return None
+        try:
+            parsed = [int(round(float(point[0]))), int(round(float(point[1])))]
+        except (TypeError, ValueError):
+            return None
+        if not points or parsed != points[-1]:
+            points.append(parsed)
+    return points if len(points) >= 3 else None
+
+
+def _normalize_source_clip_paths(assets: list[dict[str, Any]], image_width: int, image_height: int) -> None:
+    """Clamp optional masks for direct specs as well as Feishu-generated ones."""
+    for asset in assets:
+        if _source_crop(asset) is None:
+            continue
+        points = _clip_path(asset)
+        if points is None:
+            asset.pop("clip_path_px", None)
+            continue
+        asset["clip_path_px"] = [
+            [max(0, min(image_width, point[0])), max(0, min(image_height, point[1]))]
+            for point in points
+        ]
+        asset["layer"] = "foreground"
 
 
 def _place_source_crop(asset: dict[str, Any], rect: tuple[int, int, int, int], image_width: int, image_height: int) -> None:
@@ -151,7 +196,9 @@ def _repair_source_crop_coverage(elements: list[dict[str, Any]], assets: list[di
     records: list[tuple[dict[str, Any], tuple[int, int, int, int]]] = []
     for asset in assets:
         rect = _source_crop(asset)
-        if rect is None:
+        # A clipped foreground overlay is not an opaque source tile. Its
+        # bounding box must never be used to fill or extend a visual band.
+        if rect is None or _clip_path(asset):
             continue
         _place_source_crop(asset, rect, image_width, image_height)
         records.append((asset, rect))
@@ -253,6 +300,91 @@ def _repair_source_crop_coverage(elements: list[dict[str, Any]], assets: list[di
     assets.extend(additions)
 
 
+def _collapse_continuous_crop_bands(assets: list[dict[str, Any]], image_width: int, image_height: int) -> None:
+    """Preserve non-rectangular seams by collapsing a horizontal photo strip.
+
+    A row of source crops is often deliberately separated by diagonal cuts,
+    curved gutters, or white polygonal gaps. Reassembling its members as
+    independent PowerPoint rectangles makes the seams vulnerable to rounding
+    and overlap repairs. A single source-aligned composite keeps all of those
+    boundaries as pixels from the original artwork.
+    """
+    records: list[tuple[int, dict[str, Any], tuple[int, int, int, int]]] = []
+    for index, asset in enumerate(assets):
+        rect = _source_crop(asset)
+        layer = str(asset.get("layer") or "base").strip().lower()
+        if rect is None or layer == "foreground" or _clip_path(asset):
+            continue
+        records.append((index, asset, rect))
+    if len(records) < 3:
+        return
+
+    tolerance = max(2, min(12, round(min(image_width, image_height) * 0.006)))
+    min_member_width = max(32, round(image_width * 0.025))
+    min_composite_width = max(160, round(image_width * 0.20))
+
+    def related(a: tuple[int, int, int, int], b: tuple[int, int, int, int]) -> bool:
+        a_height, b_height = a[3] - a[1], b[3] - b[1]
+        if min(a_height, b_height) <= 0:
+            return False
+        vertically_aligned = _overlap(a[1], a[3], b[1], b[3]) >= min(a_height, b_height) * 0.72
+        horizontal_gap = max(a[0], b[0]) - min(a[2], b[2])
+        return vertically_aligned and horizontal_gap <= tolerance
+
+    parent = list(range(len(records)))
+
+    def find(index: int) -> int:
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = parent[index]
+        return index
+
+    def join(first: int, second: int) -> None:
+        root_a, root_b = find(first), find(second)
+        if root_a != root_b:
+            parent[root_b] = root_a
+
+    for first, (_, _asset_a, rect_a) in enumerate(records):
+        for second, (_, _asset_b, rect_b) in enumerate(records[first + 1 :], start=first + 1):
+            if related(rect_a, rect_b):
+                join(first, second)
+
+    groups: dict[int, list[tuple[int, dict[str, Any], tuple[int, int, int, int]]]] = {}
+    for index, record in enumerate(records):
+        groups.setdefault(find(index), []).append(record)
+
+    remove_indices: set[int] = set()
+    additions: list[dict[str, Any]] = []
+    for members in groups.values():
+        if len(members) < 3:
+            continue
+        rects = [member[2] for member in members]
+        left, top = min(rect[0] for rect in rects), min(rect[1] for rect in rects)
+        right, bottom = max(rect[2] for rect in rects), max(rect[3] for rect in rects)
+        if right - left < min_composite_width or any(rect[2] - rect[0] < min_member_width for rect in rects):
+            continue
+        member_ids = [str(member[1].get("id") or "source") for member in members]
+        composite = {
+            "id": f"source-composite-{member_ids[0]}",
+            "crop": [left, top, right, bottom],
+            "reason": "A connected source visual band is retained as one composite so diagonal or curved separators stay source-faithful.",
+            "asset_mode": "source_crop",
+            "semantic": "continuous source visual band",
+            "accent": "#1F66CA",
+            "foreground": "#FFFFFF",
+            "container": "none",
+            "layer": "base",
+            "composite_members": member_ids,
+        }
+        _place_source_crop(composite, (left, top, right, bottom), image_width, image_height)
+        additions.append(composite)
+        remove_indices.update(member[0] for member in members)
+
+    if remove_indices:
+        assets[:] = [asset for index, asset in enumerate(assets) if index not in remove_indices]
+        assets.extend(additions)
+
+
 def _median_channel(values: list[int]) -> int:
     ordered = sorted(values)
     return ordered[len(ordered) // 2] if ordered else 255
@@ -316,7 +448,9 @@ def enforce_visual_integrity(elements: list[dict[str, Any]], assets: list[dict[s
         return
     if image_width <= 0 or image_height <= 0:
         return
+    _normalize_source_clip_paths(assets, image_width, image_height)
     _repair_source_crop_coverage(elements, assets, image_width, image_height)
+    _collapse_continuous_crop_bands(assets, image_width, image_height)
     _infer_generated_icon_container_styles(assets, source)
 
 
@@ -356,17 +490,23 @@ def compile_spec(spec: dict[str, Any], spec_path: Path) -> tuple[dict[str, Any],
         (backgrounds if is_background else native_foreground).append(element)
 
     source_pictures: list[dict[str, Any]] = []
+    foreground_source_pictures: list[dict[str, Any]] = []
     generated_pictures: list[dict[str, Any]] = []
     crops: list[dict[str, Any]] = []
     for raw_asset in assets:
         picture, crop = normalize_asset(raw_asset)
-        (generated_pictures if crop is None else source_pictures).append(picture)
+        if crop is None:
+            generated_pictures.append(picture)
+        elif picture["source"].get("layer") == "foreground":
+            foreground_source_pictures.append(picture)
+        else:
+            source_pictures.append(picture)
         if crop is not None:
             crops.append(crop)
 
     # Source fragments form the visual base; native text and geometry must stay
     # above them, while transparent regenerated icons remain the topmost layer.
-    elements = backgrounds + source_pictures + native_foreground + generated_pictures
+    elements = backgrounds + source_pictures + native_foreground + foreground_source_pictures + generated_pictures
 
     plan = {
         "title": str(slide.get("title") or spec.get("title") or "Editable reconstruction"),

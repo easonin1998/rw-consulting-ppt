@@ -122,7 +122,19 @@
         "semantic": {"type": "string"},
         "accent": {"type": "string"},
         "foreground": {"type": "string"},
-        "container": {"type": "string", "enum": ["circle", "hexagon", "none"]}
+        "container": {"type": "string", "enum": ["circle", "hexagon", "none"]},
+        "layer": {"type": "string", "enum": ["base", "foreground"]},
+        "clip_path_px": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {"type": "number"}
+          }
+        },
+        "mask_feather_px": {"type": "number", "minimum": 0, "maximum": 4}
       }
     }
   },
