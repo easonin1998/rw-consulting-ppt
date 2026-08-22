@@ -23,6 +23,7 @@ def load_module(name: str):
 
 COMPILER = load_module("compile_fast_reconstruction_spec")
 BOT = load_module("feishu_ppt_bot")
+TEXT_FIT = load_module("check_reconstruction_plan_text_fit")
 
 
 class FastSpecTests(unittest.TestCase):
@@ -77,6 +78,37 @@ class FastSpecTests(unittest.TestCase):
             )
             self.assertTrue(pptx.exists())
             self.assertTrue((root / "output" / ".fast-run" / "editability_report.json").exists())
+
+    def test_fast_runner_embeds_generated_transparent_icon(self) -> None:
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.png"
+            Image.new("RGB", (160, 90), "white").save(source)
+            spec = {
+                "title": "Generated icon smoke test",
+                "source_image": str(source),
+                "elements": [{"id": "background", "type": "shape", "shape": "rect", "x": 0, "y": 0, "w": 13.333333, "h": 7.5, "fill": "#FFFFFF", "stroke": "none"}],
+                "assets": [{
+                    "id": "city-icon", "crop": [0, 0, 30, 30], "x": 0.3, "y": 0.3, "w": 0.8, "h": 0.8,
+                    "reason": "test", "asset_mode": "generated_icon", "semantic": "city", "accent": "#1765BD", "foreground": "#FFFFFF", "container": "hexagon",
+                }],
+            }
+            spec_path = root / "fast_reconstruction_spec.json"
+            spec_path.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+            pptx = root / "output" / "editable.pptx"
+            subprocess.run(
+                [sys.executable, str(SCRIPTS / "run_fast_reconstruction.py"), str(spec_path), "--out", str(pptx)],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            icon = root / "output" / ".fast-run" / "generated_assets" / "city-icon.png"
+            self.assertTrue(pptx.exists())
+            self.assertTrue(icon.exists())
+            with Image.open(icon).convert("RGBA") as image:
+                self.assertEqual(image.getpixel((0, 0))[3], 0)
 
 
 class FeishuEventTests(unittest.TestCase):
@@ -312,18 +344,43 @@ class FeishuEventTests(unittest.TestCase):
             {"id": "icon", "type": "text", "x": 2, "y": 2, "w": 0.4, "h": 0.4, "text": "▶"},
         ]
         assets: list[object] = []
-        BOT.CodexRunner._normalize_single_segment_rings(elements)
+        BOT.CodexRunner._normalize_single_segment_rings(elements, assets, 1333, 750)
         BOT.CodexRunner._replace_visual_glyphs(elements, assets, 1333, 750)
-        self.assertEqual(elements[0]["type"], "shape")
-        self.assertEqual(elements[0]["shape"], "oval")
-        self.assertEqual(len(elements), 1)
-        self.assertEqual(assets[0]["id"], "icon-source-crop")
+        self.assertEqual(elements, [])
+        self.assertEqual(len(assets), 2)
+        self.assertEqual(assets[0]["asset_mode"], "generated_icon")
+        self.assertEqual(assets[1]["id"], "icon-generated")
+
+    def test_fast_spec_rebuilds_chinese_icon_placeholder_with_its_container(self) -> None:
+        elements = [
+            {"id": "right5_icon", "type": "shape", "shape": "chevron", "x": 8.38, "y": 3.71, "w": 0.9, "h": 0.77, "fill": "#8041C4"},
+            {"id": "right5_icon_text", "type": "text", "x": 8.56, "y": 3.86, "w": 0.5, "h": 0.35, "text": "鼎"},
+            {"id": "right5_title", "type": "text", "x": 9.36, "y": 3.65, "w": 1.8, "h": 0.34, "text": "5. 文明城市"},
+        ]
+        assets: list[object] = []
+        BOT.CodexRunner._replace_visual_glyphs(elements, assets, 1333, 750)
+        self.assertEqual(elements, [{"id": "right5_title", "type": "text", "x": 9.36, "y": 3.65, "w": 1.8, "h": 0.34, "text": "5. 文明城市"}])
+        self.assertEqual(assets[0]["id"], "right5_icon-generated")
+        self.assertEqual(assets[0]["semantic"], "columns")
+        self.assertEqual(assets[0]["container"], "hexagon")
+        self.assertEqual(assets[0]["asset_mode"], "generated_icon")
 
     def test_fast_spec_conservatively_fits_cjk_text_to_declared_lines(self) -> None:
         elements = [{"id": "label", "type": "text", "text": "城市文明演进的\n载体", "w": 1.56, "font_size": 15.5}]
         BOT.CodexRunner._fit_text_to_declared_lines(elements)
         self.assertLess(elements[0]["font_size"], 15.5)
         self.assertGreater(elements[0]["font_size"], 6)
+
+    def test_whole_single_character_title_is_not_treated_as_a_wrap_failure(self) -> None:
+        standalone = {"slides": [{"elements": [{"id": "title-part", "type": "text", "text": "十", "x": 1, "y": 1, "w": 0.8, "h": 0.8, "font_size": 32, "word_wrap": False}]}]}
+        split_line = {"slides": [{"elements": [{"id": "bad-wrap", "type": "text", "text": "四\n十", "x": 1, "y": 1, "w": 0.8, "h": 1.2, "font_size": 20, "word_wrap": True}]}]}
+        self.assertEqual(TEXT_FIT.check_plan(standalone)["status"], "pass")
+        self.assertEqual(TEXT_FIT.check_plan(split_line)["warnings"][0]["warning"], "single_character_line")
+
+    def test_short_or_rate_limited_codex_failures_are_retried(self) -> None:
+        self.assertTrue(BOT.CodexRunner._is_retriable_request_failure("", ""))
+        self.assertTrue(BOT.CodexRunner._is_retriable_request_failure("", "rate limit exceeded"))
+        self.assertFalse(BOT.CodexRunner._is_retriable_request_failure("", "The reconstruction schema omitted a required assets field and must be fixed before retrying."))
 
     def test_codex_runner_recovers_fresh_reported_pptx_into_job_output(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

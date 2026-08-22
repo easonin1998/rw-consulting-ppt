@@ -44,6 +44,25 @@ visual_asset_workflow = load_module("run_visual_asset_workflow", VISUAL_ASSET_WO
 
 
 class NativeGradientAndDoughnutTests(unittest.TestCase):
+    def test_packager_parses_rgba_tokens_and_keeps_zero_alpha_fill_transparent(self) -> None:
+        self.assertEqual(packager.color_token("#FFFFFF00"), ("FFFFFF", 0.0))
+        self.assertEqual(packager.color_token("#1765BD80"), ("1765BD", 128 / 255))
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            plan = {
+                "slides": [{"elements": [{
+                    "id": "transparent-orbit", "type": "shape", "shape": "oval",
+                    "x": 1, "y": 1, "w": 2, "h": 2,
+                    "fill": "#FFFFFF00", "stroke": "#5799FA",
+                }]}],
+            }
+            out = root / "transparent-fill.pptx"
+            packager.build(plan, out, root)
+            with zipfile.ZipFile(out) as deck:
+                slide_xml = deck.read("ppt/slides/slide1.xml").decode("utf-8")
+            self.assertIn("<a:noFill/>", slide_xml)
+            self.assertNotIn('val="000000"', slide_xml)
+
     def test_packager_writes_native_gradient_and_editable_doughnut_chart(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)

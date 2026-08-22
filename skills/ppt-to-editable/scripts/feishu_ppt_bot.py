@@ -66,6 +66,7 @@ class Settings:
     timeout_seconds: int
     workers: int
     mention_window_seconds: int
+    codex_attempts: int = 2
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -82,6 +83,7 @@ class Settings:
             timeout_seconds=max(60, int(os.environ.get("CODEX_TIMEOUT_SECONDS", "1800"))),
             workers=max(1, int(os.environ.get("FEISHU_WORKERS", "1"))),
             mention_window_seconds=max(30, int(os.environ.get("FEISHU_MENTION_WINDOW_SECONDS", "120"))),
+            codex_attempts=max(1, min(3, int(os.environ.get("FEISHU_CODEX_MAX_ATTEMPTS", "2")))),
         )
 
 
@@ -403,6 +405,22 @@ class CodexRunner:
         return int(match.group(1).replace(",", "")) if match else None
 
     @staticmethod
+    def _request_tokens(job_dir: Path, log_stem: str) -> int | None:
+        paths = [job_dir / f"{log_stem}.stderr.log", *sorted(job_dir.glob(f"{log_stem}.attempt-*.stderr.log"))]
+        values = [CodexRunner._tokens_used(path) for path in paths]
+        observed = [value for value in values if value is not None]
+        return sum(observed) if observed else None
+
+    @staticmethod
+    def _is_retriable_request_failure(stdout: str, stderr: str) -> bool:
+        diagnostic = f"{stdout}\n{stderr}".strip().lower()
+        return (
+            not diagnostic
+            or len(diagnostic) < 80
+            or any(token in diagnostic for token in ("rate limit", "too many", "reconnecting", "transport", "timeout", "temporar"))
+        )
+
+    @staticmethod
     def _terminate_process_tree(process: subprocess.Popen[str]) -> None:
         if process.poll() is not None:
             return
@@ -473,9 +491,9 @@ Use these element contracts only:
 - Native line: {{"id":"...","type":"line","x1":0,"y1":0,"x2":1,"y2":1,"color":"#RRGGBB","width":1,"dash":true,"end_arrow":true}}.
 - Editable text: {{"id":"...","type":"text","x":0,"y":0,"w":1,"h":0.3,"text":"...","font_size":12,"font_face":"Microsoft YaHei","color":"#RRGGBB","bold":false,"align":"left|center|right","valign":"top","word_wrap":false}}.
 - Native infographic ring: {{"id":"...","type":"ring_chart","x":0,"y":0,"w":1,"h":1,"rotation":270,"thickness":0.22,"gap_degrees":1,"segments":[{{"label":"...","value":10,"fill":"#RRGGBB"}},{{"label":"...","value":3,"fill":"#RRGGBB"}}]}}. Use it only for a real multi-segment donut/ring, never for an icon circle or a one-segment outline.
-- `assets` are only complex text-free source visuals: {{"id":"...","crop":[left,top,right,bottom],"x":0,"y":0,"w":1,"h":1,"reason":"..."}}. Crop bounds are source pixels. Keep every readable label, number and sentence out of asset crops when it can be editable text.
+- Asset: {{"id":"...","crop":[left,top,right,bottom],"x":0,"y":0,"w":1,"h":1,"reason":"...","asset_mode":"source_crop|generated_icon","semantic":"...","accent":"#RRGGBB","foreground":"#RRGGBB","container":"circle|hexagon|none"}}. Crop bounds are source pixels and are only a source reference for `generated_icon`; all fields are required. Keep every readable label, number and sentence out of asset crops when it can be editable text.
 
-Faithfully rebuild simple panels, dividers, bars, arrows, circles, gradients and rings natively. Retain photos, elaborate iconography, dense illustrations, glow-heavy art and complex non-geometric decoration as tight text-free crops. Never use a full-slide source image and never duplicate readable text in a crop and a text box. Never substitute a detailed icon with a Unicode glyph or emoji: use a tight text-free asset crop for it. Use OCR text and its geometry below for editable meaningful text; correct obvious OCR mistakes from the image.
+Faithfully rebuild simple panels, dividers, bars, arrows, circles, gradients and true multi-segment rings natively. Use `generated_icon` for every pictogram, badge, emblem, logo-like mark, decorative one-segment ring, or non-geometric visual that is not faithfully editable with the listed native elements. It creates fresh transparent artwork in the PPT; select a concise semantic such as `clipboard`, `lightbulb`, `home_heart`, `tree`, `shield`, `columns`, `cloud_network`, `target`, `trend`, `wrench`, `city`, `metro`, `people`, `antenna`, `network`, or `ring`. Use `source_crop` only for photographs, complex illustrative hero art, or detailed source-specific decoration that cannot be reconstructed as a transparent icon. Never use a full-slide source image, duplicate readable text in a crop and a text box, or substitute a detailed icon with a Unicode glyph or emoji. Use OCR text and its geometry below for editable meaningful text; correct obvious OCR mistakes from the image.
 
 For an intentional isolated Chinese/number title glyph, add `"allow_single_character_line":true` to that text element. Do not use it to suppress an accidental wrapped character.
 
@@ -515,9 +533,11 @@ OCR_GEOMETRY_JSON:
             image_width, image_height = (int(image_size[0]), int(image_size[1]))
         except (OSError, ValueError, TypeError, IndexError, json.JSONDecodeError) as exc:
             raise RuntimeError(f"Fast reconstruction cannot validate source crop bounds: {exc}") from exc
+        CodexRunner._normalize_asset_metadata(assets)
         CodexRunner._normalize_asset_crops(assets, image_width, image_height)
-        CodexRunner._normalize_single_segment_rings(elements)
+        CodexRunner._normalize_single_segment_rings(elements, assets, image_width, image_height)
         CodexRunner._replace_visual_glyphs(elements, assets, image_width, image_height)
+        CodexRunner._promote_source_icon_assets(elements, assets)
         CodexRunner._fit_text_to_declared_lines(elements)
         asset_ids = {str(asset.get("id")) for asset in assets if isinstance(asset, dict)}
         elements = [
@@ -535,6 +555,22 @@ OCR_GEOMETRY_JSON:
             "assets": assets,
         }
         spec_path.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    @staticmethod
+    def _normalize_asset_metadata(assets: list[Any]) -> None:
+        """Keep old model responses compatible while enforcing visual routing."""
+        for asset in assets:
+            if not isinstance(asset, dict):
+                raise RuntimeError("Each fast reconstruction asset must be an object.")
+            mode = str(asset.get("asset_mode") or "source_crop").strip().lower()
+            if mode not in {"source_crop", "generated_icon"}:
+                mode = "source_crop"
+            asset["asset_mode"] = mode
+            asset["semantic"] = str(asset.get("semantic") or "")
+            asset["accent"] = str(asset.get("accent") or "#1F66CA")
+            asset["foreground"] = str(asset.get("foreground") or "#FFFFFF")
+            container = str(asset.get("container") or "none").strip().lower()
+            asset["container"] = container if container in {"circle", "hexagon", "none"} else "none"
 
     @staticmethod
     def _normalize_asset_crops(assets: list[Any], image_width: int, image_height: int) -> None:
@@ -571,47 +607,186 @@ OCR_GEOMETRY_JSON:
             asset["crop"] = [int(round(left)), int(round(top)), int(round(right)), int(round(bottom))]
 
     @staticmethod
-    def _normalize_single_segment_rings(elements: list[Any]) -> None:
-        for index, element in enumerate(elements):
+    def _normalized_fill(element: dict[str, Any]) -> str:
+        fill = element.get("fill")
+        if isinstance(fill, dict):
+            stops = fill.get("stops") or []
+            fill = stops[-1].get("color") if stops and isinstance(stops[-1], dict) else None
+        return str(fill or "#1F66CA")
+
+    @staticmethod
+    def _asset_crop_from_box(x: float, y: float, w: float, h: float, image_width: int, image_height: int) -> list[int]:
+        slide_width, slide_height = 13.333333, 7.5
+        return [
+            max(0, min(image_width, int(round(x / slide_width * image_width)))),
+            max(0, min(image_height, int(round(y / slide_height * image_height)))),
+            max(0, min(image_width, int(round((x + w) / slide_width * image_width)))),
+            max(0, min(image_height, int(round((y + h) / slide_height * image_height)))),
+        ]
+
+    @staticmethod
+    def _normalize_single_segment_rings(elements: list[Any], assets: list[Any], image_width: int, image_height: int) -> None:
+        retained: list[Any] = []
+        for element in elements:
             if not isinstance(element, dict) or str(element.get("type", "")).lower() != "ring_chart":
+                retained.append(element)
                 continue
             segments = element.get("segments")
             if not isinstance(segments, list) or len(segments) != 1 or not isinstance(segments[0], dict):
+                retained.append(element)
                 continue
             fill = segments[0].get("fill")
             if isinstance(fill, dict):
                 stops = fill.get("stops") or []
                 fill = stops[0].get("color") if stops and isinstance(stops[0], dict) else "#1D5CC8"
-            replacement = {
-                "id": element.get("id"),
-                "type": "shape",
-                "shape": "oval",
-                "x": element.get("x"),
-                "y": element.get("y"),
-                "w": element.get("w"),
-                "h": element.get("h"),
-                "fill": "none",
-                "stroke": str(fill or "#1D5CC8"),
-                "stroke_width": max(0.75, float(element.get("thickness", 0.02)) * 72.0),
-                "gradient": None,
-            }
-            elements[index] = replacement
+            try:
+                x, y = float(element["x"]), float(element["y"])
+                w, h = float(element["w"]), float(element["h"])
+            except (KeyError, TypeError, ValueError):
+                retained.append(element)
+                continue
+            assets.append(
+                {
+                    "id": f"{element.get('id') or 'ring'}-generated",
+                    "crop": CodexRunner._asset_crop_from_box(x, y, w, h, image_width, image_height),
+                    "x": x,
+                    "y": y,
+                    "w": w,
+                    "h": h,
+                    "reason": "A non-chart ring is rendered as a transparent visual asset instead of a malformed native chart.",
+                    "asset_mode": "generated_icon",
+                    "semantic": "ring",
+                    "accent": str(fill or "#1D5CC8"),
+                    "foreground": "#FFFFFF",
+                    "container": "none",
+                }
+            )
+        elements[:] = retained
+
+    @staticmethod
+    def _is_visual_placeholder(element: dict[str, Any]) -> bool:
+        if str(element.get("type", "")).lower() != "text":
+            return False
+        text = str(element.get("text") or "").strip()
+        if not text or len(text) > 4:
+            return False
+        identifier = str(element.get("id") or "").lower()
+        is_symbol = any(ord(character) > 127 and unicodedata.category(character).startswith("S") for character in text)
+        return is_symbol or any(token in identifier for token in ("icon", "glyph", "symbol", "emblem", "badge"))
+
+    @staticmethod
+    def _find_visual_container(text_element: dict[str, Any], elements: list[Any]) -> dict[str, Any] | None:
+        try:
+            x, y = float(text_element["x"]), float(text_element["y"])
+            w, h = float(text_element["w"]), float(text_element["h"])
+        except (KeyError, TypeError, ValueError):
+            return None
+        text_id = str(text_element.get("id") or "").lower()
+        root = re.sub(r"(?:[_-](?:text|glyph|symbol))+$", "", text_id)
+        center_x, center_y = x + w / 2, y + h / 2
+        candidates: list[tuple[int, float, dict[str, Any]]] = []
+        for element in elements:
+            if not isinstance(element, dict) or str(element.get("type", "")).lower() != "shape":
+                continue
+            try:
+                sx, sy = float(element["x"]), float(element["y"])
+                sw, sh = float(element["w"]), float(element["h"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if sw <= 0 or sh <= 0 or sw > 2.0 or sh > 2.0:
+                continue
+            shape_id = str(element.get("id") or "").lower()
+            contains = sx - 0.08 <= center_x <= sx + sw + 0.08 and sy - 0.08 <= center_y <= sy + sh + 0.08
+            exact = shape_id == root or text_id.startswith(f"{shape_id}_") or text_id.startswith(f"{shape_id}-")
+            icon_named = any(token in shape_id for token in ("icon", "glyph", "symbol", "emblem", "badge"))
+            if exact:
+                score = 0
+            elif contains and icon_named:
+                score = 1
+            elif contains:
+                score = 2
+            else:
+                continue
+            candidates.append((score, sw * sh, element))
+        return min(candidates, key=lambda item: (item[0], item[1]))[2] if candidates else None
+
+    @staticmethod
+    def _semantic_for_icon(element: dict[str, Any], elements: list[Any]) -> str:
+        glyph = str(element.get("text") or "")
+        glyph_map = {
+            "⚙": "lightbulb", "▤": "clipboard", "▥": "city", "♧": "tree", "☁": "cloud_network",
+            "♙": "people", "➤": "metro", "↗": "trend", "◎": "target", "鼎": "columns",
+        }
+        for character, semantic in glyph_map.items():
+            if character in glyph:
+                return semantic
+        try:
+            center_x = float(element.get("x", 0)) + float(element.get("w", 0)) / 2
+            center_y = float(element.get("y", 0)) + float(element.get("h", 0)) / 2
+        except (TypeError, ValueError):
+            center_x, center_y = 0.0, 0.0
+        nearby: list[tuple[float, str]] = []
+        for candidate in elements:
+            if not isinstance(candidate, dict) or str(candidate.get("type", "")).lower() != "text" or candidate is element:
+                continue
+            text = str(candidate.get("text") or "").strip()
+            if not text or CodexRunner._is_visual_placeholder(candidate):
+                continue
+            try:
+                distance = abs((float(candidate.get("x", 0)) + float(candidate.get("w", 0)) / 2) - center_x) * 0.35 + abs((float(candidate.get("y", 0)) + float(candidate.get("h", 0)) / 2) - center_y)
+            except (TypeError, ValueError):
+                continue
+            nearby.append((distance, text))
+        keyword_map = (
+            ("总体要求", "clipboard"), ("创新", "lightbulb"), ("宜居", "home_heart"), ("美丽", "tree"),
+            ("韧性", "shield"), ("文明", "columns"), ("智慧", "cloud_network"), ("目标", "target"),
+            ("主线", "trend"), ("抓手", "wrench"), ("空间", "city"), ("城市文明", "metro"),
+            ("民生", "people"), ("高质量", "trend"), ("通信", "antenna"), ("5G", "antenna"),
+            ("网络", "network"),
+        )
+        for _distance, context in sorted(nearby):
+            for keyword, semantic in keyword_map:
+                if keyword in context:
+                    return semantic
+        return "network"
+
+    @staticmethod
+    def _visual_asset_record(
+        asset_id: str,
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        image_width: int,
+        image_height: int,
+        semantic: str,
+        accent: str,
+        container: str,
+        reason: str,
+    ) -> dict[str, Any]:
+        return {
+            "id": asset_id,
+            "crop": CodexRunner._asset_crop_from_box(x, y, w, h, image_width, image_height),
+            "x": x,
+            "y": y,
+            "w": w,
+            "h": h,
+            "reason": reason,
+            "asset_mode": "generated_icon",
+            "semantic": semantic,
+            "accent": accent,
+            "foreground": "#FFFFFF",
+            "container": container,
+        }
 
     @staticmethod
     def _replace_visual_glyphs(elements: list[Any], assets: list[Any], image_width: int, image_height: int) -> None:
-        """Preserve detailed source icons instead of emitting low-fidelity Unicode stand-ins."""
-        slide_width, slide_height = 13.333333, 7.5
+        """Replace text-glyph icon stand-ins and their bases with fresh transparent assets."""
         converted: list[dict[str, Any]] = []
         retained: list[Any] = []
+        remove_shape_ids: set[str] = set()
         for element in elements:
-            if not isinstance(element, dict) or str(element.get("type", "")).lower() != "text":
-                retained.append(element)
-                continue
-            text = str(element.get("text") or "")
-            has_visual_glyph = any(
-                ord(character) > 127 and unicodedata.category(character).startswith("S") for character in text
-            )
-            if not has_visual_glyph:
+            if not isinstance(element, dict) or not CodexRunner._is_visual_placeholder(element):
                 retained.append(element)
                 continue
             try:
@@ -620,28 +795,63 @@ OCR_GEOMETRY_JSON:
             except (KeyError, TypeError, ValueError):
                 retained.append(element)
                 continue
-            padding = 0.07
-            placed_x = max(0.0, x - padding)
-            placed_y = max(0.0, y - padding)
-            placed_w = min(slide_width - placed_x, w + padding * 2)
-            placed_h = min(slide_height - placed_y, h + padding * 2)
-            left = int(round(placed_x / slide_width * image_width))
-            top = int(round(placed_y / slide_height * image_height))
-            right = int(round((placed_x + placed_w) / slide_width * image_width))
-            bottom = int(round((placed_y + placed_h) / slide_height * image_height))
+            container = CodexRunner._find_visual_container(element, elements)
+            if container is not None:
+                x, y, w, h = (float(container["x"]), float(container["y"]), float(container["w"]), float(container["h"]))
+                container_shape = str(container.get("shape") or "").lower()
+                container_type = "circle" if container_shape in {"oval", "ellipse", "circle"} else "hexagon"
+                accent = CodexRunner._normalized_fill(container)
+                remove_shape_ids.add(str(container.get("id") or ""))
+                asset_id = f"{container.get('id') or element.get('id') or 'icon'}-generated"
+            else:
+                padding = 0.07
+                x, y, w, h = max(0.0, x - padding), max(0.0, y - padding), min(13.333333 - max(0.0, x - padding), w + padding * 2), min(7.5 - max(0.0, y - padding), h + padding * 2)
+                container_type = "none"
+                accent = str(element.get("color") or "#1F66CA")
+                asset_id = f"{element.get('id') or 'icon'}-generated"
             converted.append(
-                {
-                    "id": f"{element.get('id') or 'icon'}-source-crop",
-                    "crop": [left, top, right, bottom],
-                    "x": placed_x,
-                    "y": placed_y,
-                    "w": placed_w,
-                    "h": placed_h,
-                    "reason": "Detailed source icon retained instead of a Unicode placeholder.",
-                }
+                CodexRunner._visual_asset_record(
+                    asset_id,
+                    x,
+                    y,
+                    w,
+                    h,
+                    image_width,
+                    image_height,
+                    CodexRunner._semantic_for_icon(element, elements),
+                    accent,
+                    container_type,
+                    "A non-geometric icon is rebuilt as a new transparent visual asset instead of a glyph or source screenshot.",
+                )
             )
-        elements[:] = retained
+        elements[:] = [
+            item
+            for item in retained
+            if not (isinstance(item, dict) and str(item.get("type", "")).lower() == "shape" and str(item.get("id") or "") in remove_shape_ids)
+        ]
         assets.extend(converted)
+
+    @staticmethod
+    def _promote_source_icon_assets(elements: list[Any], assets: list[Any]) -> None:
+        """Apply the same generated-asset route when the planner submitted an icon crop directly."""
+        for asset in assets:
+            if not isinstance(asset, dict) or str(asset.get("asset_mode") or "source_crop").lower() != "source_crop":
+                continue
+            identifier = str(asset.get("id") or "").lower()
+            try:
+                small = float(asset.get("w", 0)) <= 1.6 and float(asset.get("h", 0)) <= 1.6
+            except (TypeError, ValueError):
+                small = False
+            if not small or not any(token in identifier for token in ("icon", "glyph", "symbol", "emblem", "badge")):
+                continue
+            proxy = {"type": "text", "id": identifier, "x": asset.get("x"), "y": asset.get("y"), "w": asset.get("w"), "h": asset.get("h"), "text": ""}
+            asset["asset_mode"] = "generated_icon"
+            asset["semantic"] = str(asset.get("semantic") or CodexRunner._semantic_for_icon(proxy, elements))
+            container = str(asset.get("container") or "").lower()
+            asset["container"] = container if container in {"circle", "hexagon"} else "hexagon"
+            asset["accent"] = str(asset.get("accent") or "#1F66CA")
+            asset["foreground"] = str(asset.get("foreground") or "#FFFFFF")
+            asset["reason"] = "A compact icon crop is rebuilt as a new transparent visual asset rather than inserted as a source screenshot."
 
     @staticmethod
     def _fit_text_to_declared_lines(elements: list[Any]) -> None:
@@ -750,48 +960,68 @@ VERIFIER_WARNINGS_JSON:
         include_source_image: bool,
         response_schema: Path | None,
     ) -> tuple[str, str]:
-        self._write_run_status(status_path, state)
-        process = subprocess.Popen(
-            self._build_spec_command(
-                executable,
-                source,
-                prompt,
-                job_dir,
-                response_path,
-                include_source_image=include_source_image,
-                response_schema=response_schema,
-            ),
-            cwd=job_dir,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            env=self.command_env(),
-        )
-        self._write_run_status(status_path, state, f"pid={process.pid}; timeout={self.settings.timeout_seconds}s")
-        try:
-            stdout, stderr = process.communicate(timeout=self.settings.timeout_seconds)
-        except subprocess.TimeoutExpired:
-            self._write_run_status(status_path, "timed-out", f"timeout={self.settings.timeout_seconds}s")
-            self._terminate_process_tree(process)
+        def write_logs(stem: str, stdout: str, stderr: str) -> None:
+            (job_dir / f"{stem}.stdout.log").write_text(stdout or "", encoding="utf-8")
+            (job_dir / f"{stem}.stderr.log").write_text(stderr or "", encoding="utf-8")
+
+        for attempt in range(1, self.settings.codex_attempts + 1):
+            response_path.unlink(missing_ok=True)
+            self._write_run_status(status_path, state, f"attempt={attempt}/{self.settings.codex_attempts}")
+            process = subprocess.Popen(
+                self._build_spec_command(
+                    executable,
+                    source,
+                    prompt,
+                    job_dir,
+                    response_path,
+                    include_source_image=include_source_image,
+                    response_schema=response_schema,
+                ),
+                cwd=job_dir,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                env=self.command_env(),
+            )
+            self._write_run_status(
+                status_path,
+                state,
+                f"pid={process.pid}; attempt={attempt}/{self.settings.codex_attempts}; timeout={self.settings.timeout_seconds}s",
+            )
             try:
-                stdout, stderr = process.communicate(timeout=30)
+                stdout, stderr = process.communicate(timeout=self.settings.timeout_seconds)
             except subprocess.TimeoutExpired:
-                process.kill()
+                self._write_run_status(status_path, "timed-out", f"timeout={self.settings.timeout_seconds}s")
+                self._terminate_process_tree(process)
                 try:
-                    stdout, stderr = process.communicate(timeout=10)
+                    stdout, stderr = process.communicate(timeout=30)
                 except subprocess.TimeoutExpired:
-                    stdout, stderr = "", ""
-            (job_dir / f"{log_stem}.stdout.log").write_text(stdout or "", encoding="utf-8")
-            (job_dir / f"{log_stem}.stderr.log").write_text(stderr or "", encoding="utf-8")
-            raise TimeoutError(f"Codex conversion exceeded {self.settings.timeout_seconds} seconds and was stopped.")
-        (job_dir / f"{log_stem}.stdout.log").write_text(stdout or "", encoding="utf-8")
-        (job_dir / f"{log_stem}.stderr.log").write_text(stderr or "", encoding="utf-8")
-        if process.returncode != 0:
-            self._write_run_status(status_path, "failed", f"exit_code={process.returncode}")
-            raise RuntimeError(f"Codex conversion failed with exit code {process.returncode}.")
-        return stdout, stderr
+                    process.kill()
+                    try:
+                        stdout, stderr = process.communicate(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        stdout, stderr = "", ""
+                write_logs(log_stem, stdout, stderr)
+                raise TimeoutError(f"Codex conversion exceeded {self.settings.timeout_seconds} seconds and was stopped.")
+            if process.returncode == 0:
+                write_logs(log_stem, stdout, stderr)
+                return stdout, stderr
+
+            write_logs(f"{log_stem}.attempt-{attempt:02d}", stdout, stderr)
+            combined = f"{stdout}\n{stderr}".strip().lower()
+            retriable = self._is_retriable_request_failure(stdout, stderr)
+            if retriable and attempt < self.settings.codex_attempts:
+                delay = 12 * attempt
+                self._write_run_status(status_path, "retrying", f"attempt={attempt}/{self.settings.codex_attempts}; retry_in={delay}s")
+                time.sleep(delay)
+                continue
+            write_logs(log_stem, stdout, stderr)
+            self._write_run_status(status_path, "failed", f"exit_code={process.returncode}; attempts={attempt}")
+            detail = combined[:500] or "no diagnostic output"
+            raise RuntimeError(f"Codex conversion failed with exit code {process.returncode}: {detail}")
+        raise RuntimeError("Codex conversion exhausted all attempts.")
 
     @staticmethod
     def _recover_reported_pptx(report: str, output_dir: Path, allowed_root: Path, started_at: float) -> Path | None:
@@ -908,7 +1138,8 @@ VERIFIER_WARNINGS_JSON:
                 candidates = [recovered]
         if not candidates:
             raise RuntimeError("Codex completed without creating a PPTX in the requested output directory.")
-        repair_tokens = self._tokens_used(job_dir / "codex.repair.stderr.log")
+        planning_tokens = self._request_tokens(job_dir, "codex")
+        repair_tokens = self._request_tokens(job_dir, "codex.repair")
         self._record_performance(
             job_dir / "performance.json",
             {
@@ -917,9 +1148,9 @@ VERIFIER_WARNINGS_JSON:
                 "packaging_seconds": round(packaging_seconds, 3),
                 "repair_seconds": round(repair_seconds, 3),
                 "total_seconds": round(time.perf_counter() - overall_started, 3),
-                "planning_tokens": self._tokens_used(job_dir / "codex.stderr.log"),
+                "planning_tokens": planning_tokens,
                 "repair_tokens": repair_tokens,
-                "total_model_tokens": sum(value for value in (self._tokens_used(job_dir / "codex.stderr.log"), repair_tokens) if value is not None),
+                "total_model_tokens": sum(value for value in (planning_tokens, repair_tokens) if value is not None),
             },
         )
         self._write_run_status(status_path, "completed")

@@ -272,6 +272,10 @@ def check_element(element: dict[str, Any]) -> list[dict[str, Any]]:
         elif (
             len(stripped) == 1
             and ord(stripped) > 127
+            # A whole one-character text element is not a wrap defect. It is
+            # commonly an intentional typographic title fragment or badge.
+            # Continue checking a one-character *line* inside longer content.
+            and len(str(element.get("text", "")).strip()) > 1
             and not as_bool(element.get("allow_single_character_line"), False)
         ):
             warnings.append(

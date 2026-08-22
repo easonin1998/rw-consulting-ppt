@@ -20,19 +20,35 @@ def add_pptx_deps(path: Path | None) -> None:
         sys.path.insert(0, str(path.resolve()))
 
 
+def color_token(value: Any) -> tuple[str, float]:
+    """Parse #RRGGBB and #RRGGBBAA while retaining legacy six-digit input."""
+    token = str(value or "000000").strip().lstrip("#")
+    if len(token) == 8:
+        try:
+            int(token, 16)
+        except ValueError:
+            return "000000", 1.0
+        return token[:6].upper(), int(token[6:8], 16) / 255.0
+    if len(token) == 6:
+        try:
+            int(token, 16)
+        except ValueError:
+            return "000000", 1.0
+        return token.upper(), 1.0
+    return "000000", 1.0
+
+
 def rgb(value: str):
     from pptx.dml.color import RGBColor
 
-    value = str(value or "000000").strip().lstrip("#")
-    if len(value) != 6:
-        value = "000000"
-    return RGBColor(int(value[0:2], 16), int(value[2:4], 16), int(value[4:6], 16))
+    token, _alpha = color_token(value)
+    return RGBColor(int(token[0:2], 16), int(token[2:4], 16), int(token[4:6], 16))
 
 
 def hex_color(value: Any) -> str:
     """Return a six-digit RGB token suitable for DrawingML XML."""
-    value = str(value or "000000").strip().lstrip("#")
-    return value.upper() if len(value) == 6 else "000000"
+    token, _alpha = color_token(value)
+    return token
 
 
 def inches(value: float):
@@ -100,7 +116,11 @@ def gradient_stops(spec: dict[str, Any]) -> list[dict[str, Any]]:
             position = max(0.0, min(1.0, float(position)))
         except (TypeError, ValueError):
             position = index / max(len(raw_stops) - 1, 1)
-        stops.append({"position": position, "color": hex_color(raw.get("color")), "transparency": raw.get("transparency")})
+        _token, alpha = color_token(raw.get("color"))
+        transparency = raw.get("transparency")
+        if transparency is None and alpha < 1.0:
+            transparency = 1.0 - alpha
+        stops.append({"position": position, "color": hex_color(raw.get("color")), "transparency": transparency})
     if len(stops) == 1:
         stops.append({**stops[0], "position": 1.0})
     if len(stops) >= 2:
@@ -231,10 +251,16 @@ def set_fill(shape, element: dict[str, Any], counts: dict[str, int]) -> None:
     if not fill_color or str(fill_color).lower() == "none":
         shape.fill.background()
         return
+    _token, alpha = color_token(fill_color)
+    if alpha <= 0.001:
+        shape.fill.background()
+        return
     shape.fill.solid()
     shape.fill.fore_color.rgb = rgb(fill_color)
     if "fill_transparency" in element:
         shape.fill.transparency = float(element["fill_transparency"])
+    elif alpha < 1.0:
+        shape.fill.transparency = 1.0 - alpha
 
 
 def set_line(line, element: dict[str, Any]) -> None:
@@ -242,7 +268,13 @@ def set_line(line, element: dict[str, Any]) -> None:
     if not line_color or str(line_color).lower() == "none":
         line.fill.background()
         return
+    _token, alpha = color_token(line_color)
+    if alpha <= 0.001:
+        line.fill.background()
+        return
     line.color.rgb = rgb(line_color)
+    if alpha < 1.0:
+        line.transparency = 1.0 - alpha
     line.width = pt(float(element.get("stroke_width", element.get("width", 1.0))))
     if element.get("dash"):
         from pptx.enum.dml import MSO_LINE_DASH_STYLE

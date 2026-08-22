@@ -31,6 +31,8 @@ def main() -> None:
     crop_manifest = run_dir / "source_crops.json"
     crop_dir = run_dir / "crops"
     crop_report = run_dir / "crop_report.json"
+    generated_asset_dir = run_dir / "generated_assets"
+    generated_asset_report = run_dir / "generated_asset_report.json"
     text_fit = run_dir / "text_fit_report.json"
     editability = run_dir / "editability_report.json"
 
@@ -38,6 +40,7 @@ def main() -> None:
     crop_data = json.loads(crop_manifest.read_text(encoding="utf-8"))
     if crop_data.get("crops"):
         run("extract_source_crops.py", str(crop_manifest), "--out-dir", str(crop_dir), "--report", str(crop_report))
+    run("generate_transparent_visual_assets.py", str(args.spec), "--out-dir", str(generated_asset_dir), "--report", str(generated_asset_report))
     run("check_reconstruction_plan_text_fit.py", str(plan), "--out", str(text_fit))
     fit_data = json.loads(text_fit.read_text(encoding="utf-8"))
     warnings = fit_data.get("warnings") or []
@@ -51,6 +54,7 @@ def main() -> None:
         "plan": str(plan),
         "editability_report": str(editability),
         "crop_count": len(crop_data.get("crops") or []),
+        "generated_asset_report": str(generated_asset_report),
     }
     (run_dir / "fast_delivery.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False))

@@ -50,26 +50,39 @@ def normalize_text(element: dict[str, Any], defaults: dict[str, Any]) -> dict[st
     return result
 
 
-def normalize_asset(asset: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+def normalize_asset(asset: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any] | None]:
     asset_id = str(asset.get("id", "")).strip()
     crop = asset.get("crop")
     if not asset_id or not isinstance(crop, list) or len(crop) != 4:
         raise ValueError("Each asset needs an id and [left, top, right, bottom] crop.")
+    mode = str(asset.get("asset_mode") or "source_crop").strip().lower()
+    if mode not in {"source_crop", "generated_icon"}:
+        raise ValueError(f"Unsupported fast reconstruction asset mode: {mode}")
     bbox = [int(value) for value in crop]
+    is_generated = mode == "generated_icon"
     picture = {
         "id": asset_id,
         "type": "picture",
-        "path": str(asset.get("path") or f"crops/{asset_id}.png"),
+        "path": str(asset.get("path") or (f"generated_assets/{asset_id}.png" if is_generated else f"crops/{asset_id}.png")),
         "x": float(asset["x"]),
         "y": float(asset["y"]),
         "w": float(asset["w"]),
         "h": float(asset["h"]),
         "source": {
-            "kind": "tight_source_crop",
-            "source_crop_px": bbox,
+            "kind": "generated_transparent_asset" if is_generated else "tight_source_crop",
             "reason": str(asset.get("reason") or "Source-specific decorative artwork retained as a tight crop."),
         },
     }
+    if is_generated:
+        picture["source"].update(
+            {
+                "semantic": str(asset.get("semantic") or "network"),
+                "container": str(asset.get("container") or "hexagon"),
+                "accent": str(asset.get("accent") or "#1F66CA"),
+            }
+        )
+        return picture, None
+    picture["source"]["source_crop_px"] = bbox
     return picture, {"id": asset_id, "bbox": bbox}
 
 
@@ -97,7 +110,8 @@ def compile_spec(spec: dict[str, Any], spec_path: Path) -> tuple[dict[str, Any],
             raise ValueError("Each asset must be an object.")
         picture, crop = normalize_asset(raw_asset)
         elements.append(picture)
-        crops.append(crop)
+        if crop is not None:
+            crops.append(crop)
 
     plan = {
         "title": str(slide.get("title") or spec.get("title") or "Editable reconstruction"),

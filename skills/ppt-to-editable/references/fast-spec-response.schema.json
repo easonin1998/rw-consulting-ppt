@@ -109,7 +109,7 @@
     "asset": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "crop", "x", "y", "w", "h", "reason"],
+      "required": ["id", "crop", "x", "y", "w", "h", "reason", "asset_mode", "semantic", "accent", "foreground", "container"],
       "properties": {
         "id": {"type": "string"},
         "crop": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
@@ -117,7 +117,12 @@
         "y": {"type": "number", "minimum": 0, "maximum": 7.5},
         "w": {"type": "number", "minimum": 0, "maximum": 13.333333},
         "h": {"type": "number", "minimum": 0, "maximum": 7.5},
-        "reason": {"type": "string"}
+        "reason": {"type": "string"},
+        "asset_mode": {"type": "string", "enum": ["source_crop", "generated_icon"]},
+        "semantic": {"type": "string"},
+        "accent": {"type": "string"},
+        "foreground": {"type": "string"},
+        "container": {"type": "string", "enum": ["circle", "hexagon", "none"]}
       }
     }
   },
