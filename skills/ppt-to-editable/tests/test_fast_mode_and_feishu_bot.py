@@ -352,6 +352,49 @@ class FeishuEventTests(unittest.TestCase):
         self.assertEqual(elements[0]["w"], 13.333333)
         self.assertEqual(assets[0]["x"], 1.2)
 
+    def test_fast_spec_backfills_a_three_sided_source_crop_seam(self) -> None:
+        elements = [{"id": "background", "type": "shape", "x": 0, "y": 0, "w": 13.333333, "h": 7.5}]
+        assets = [
+            {"id": "top", "asset_mode": "source_crop", "crop": [810, 0, 1672, 645]},
+            {"id": "left", "asset_mode": "source_crop", "crop": [0, 645, 1270, 880]},
+            {"id": "bottom", "asset_mode": "source_crop", "crop": [1150, 760, 1672, 941]},
+        ]
+        BOT.CodexRunner._backfill_three_sided_crop_seams(elements, assets, 1672, 941)
+        self.assertEqual(len(assets), 3)
+        self.assertEqual(assets[1]["crop"], [0, 645, 1672, 880])
+        self.assertAlmostEqual(assets[1]["w"], 13.333333, places=5)
+
+    def test_fast_spec_does_not_backfill_over_editable_text(self) -> None:
+        elements = [
+            {"id": "background", "type": "shape", "x": 0, "y": 0, "w": 13.333333, "h": 7.5},
+            {"id": "label", "type": "text", "x": 10.2, "y": 5.2, "w": 2.5, "h": 0.5, "text": "保留文字"},
+        ]
+        assets = [
+            {"id": "top", "asset_mode": "source_crop", "crop": [810, 0, 1672, 645]},
+            {"id": "left", "asset_mode": "source_crop", "crop": [0, 645, 1270, 880]},
+            {"id": "bottom", "asset_mode": "source_crop", "crop": [1150, 760, 1672, 941]},
+        ]
+        BOT.CodexRunner._backfill_three_sided_crop_seams(elements, assets, 1672, 941)
+        self.assertEqual(len(assets), 3)
+
+    def test_promoted_icon_crop_preserves_a_none_container(self) -> None:
+        elements = [{"id": "icon_ring", "type": "shape", "shape": "oval", "x": 1.0, "y": 1.0, "w": 0.7, "h": 0.7}]
+        assets = [{"id": "icon_city", "asset_mode": "source_crop", "semantic": "city skyline", "container": "none", "x": 1.1, "y": 1.1, "w": 0.45, "h": 0.45, "crop": [10, 10, 50, 50]}]
+        BOT.CodexRunner._promote_source_icon_assets(elements, assets)
+        self.assertEqual(assets[0]["asset_mode"], "generated_icon")
+        self.assertEqual(assets[0]["container"], "none")
+
+    def test_transparent_icon_without_container_uses_the_accent_colour(self) -> None:
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "city.png"
+            ASSET_RENDERER.make_icon({"id": "city", "semantic": "city", "container": "none", "accent": "#0759C8", "foreground": "#FFFFFF", "w": 0.5, "h": 0.5}, path)
+            with Image.open(path).convert("RGBA") as icon:
+                pixels = icon.load()
+                visible = [pixels[x, y] for y in range(icon.height) for x in range(icon.width) if pixels[x, y][3] > 0]
+            self.assertTrue(any(pixel[2] > pixel[0] and pixel[2] > pixel[1] for pixel in visible))
+
     def test_fast_spec_replaces_single_segment_ring_and_visual_glyph(self) -> None:
         elements = [
             {

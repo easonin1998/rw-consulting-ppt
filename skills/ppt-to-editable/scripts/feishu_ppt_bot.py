@@ -536,6 +536,7 @@ OCR_GEOMETRY_JSON:
         CodexRunner._normalize_asset_metadata(assets)
         CodexRunner._normalize_asset_crops(assets, image_width, image_height)
         CodexRunner._normalize_slide_coordinates(elements, assets)
+        CodexRunner._backfill_three_sided_crop_seams(elements, assets, image_width, image_height)
         CodexRunner._normalize_single_segment_rings(elements, assets, image_width, image_height)
         CodexRunner._replace_visual_glyphs(elements, assets, image_width, image_height)
         CodexRunner._promote_source_icon_assets(elements, assets)
@@ -670,6 +671,134 @@ OCR_GEOMETRY_JSON:
                 asset_id = str(asset.get("id") or "<unnamed>")
                 raise RuntimeError(f"Asset crop remains empty after validation: {asset_id}.")
             asset["crop"] = [int(round(left)), int(round(top)), int(round(right)), int(round(bottom))]
+
+    @staticmethod
+    def _backfill_three_sided_crop_seams(
+        elements: list[Any], assets: list[Any], image_width: int, image_height: int
+    ) -> None:
+        """Extend a continuous source band or add a tile when three adjacent crops leave a seam."""
+        if image_width <= 0 or image_height <= 0:
+            return
+        source_records: list[tuple[dict[str, Any], tuple[int, int, int, int]]] = []
+        for asset in assets:
+            if (
+                not isinstance(asset, dict)
+                or str(asset.get("asset_mode") or "source_crop").lower() != "source_crop"
+                or not isinstance(asset.get("crop"), list)
+                or len(asset["crop"]) != 4
+            ):
+                continue
+            try:
+                left, top, right, bottom = (int(value) for value in asset["crop"])
+            except (TypeError, ValueError):
+                continue
+            if right > left and bottom > top:
+                source_records.append((asset, (left, top, right, bottom)))
+        if len(source_records) < 3:
+            return
+        source_rects = [record[1] for record in source_records]
+
+        x_edges = sorted({0, image_width, *(edge for rect in source_rects for edge in (rect[0], rect[2]))})
+        y_edges = sorted({0, image_height, *(edge for rect in source_rects for edge in (rect[1], rect[3]))})
+        min_width = max(64, int(image_width * 0.04))
+        min_height = max(48, int(image_height * 0.05))
+
+        def overlap(start_a: int, end_a: int, start_b: int, end_b: int) -> int:
+            return max(0, min(end_a, end_b) - max(start_a, start_b))
+
+        def source_cell_is_covered(left: int, top: int, right: int, bottom: int) -> bool:
+            return any(rect[0] <= left and rect[1] <= top and rect[2] >= right and rect[3] >= bottom for rect in source_rects)
+
+        def destination_is_clear(x: float, y: float, w: float, h: float) -> bool:
+            for element in elements:
+                if not isinstance(element, dict):
+                    continue
+                item_type = str(element.get("type") or "").lower()
+                if item_type not in {"shape", "text", "line", "ring_chart"}:
+                    continue
+                if item_type == "line":
+                    try:
+                        ex1, ey1 = float(element["x1"]), float(element["y1"])
+                        ex2, ey2 = float(element["x2"]), float(element["y2"])
+                    except (KeyError, TypeError, ValueError):
+                        continue
+                    ex, ey, ew, eh = min(ex1, ex2), min(ey1, ey2), abs(ex2 - ex1), abs(ey2 - ey1)
+                else:
+                    try:
+                        ex, ey, ew, eh = (float(element["x"]), float(element["y"]), float(element["w"]), float(element["h"]))
+                    except (KeyError, TypeError, ValueError):
+                        continue
+                is_background = item_type == "shape" and ex <= 0.01 and ey <= 0.01 and ew >= 13.3 and eh >= 7.45
+                if is_background:
+                    continue
+                if overlap(int(ex * 1000), int((ex + ew) * 1000), int(x * 1000), int((x + w) * 1000)) and overlap(int(ey * 1000), int((ey + eh) * 1000), int(y * 1000), int((y + h) * 1000)):
+                    return False
+            return True
+
+        additions: list[dict[str, Any]] = []
+        for left, right in zip(x_edges, x_edges[1:]):
+            for top, bottom in zip(y_edges, y_edges[1:]):
+                if right - left < min_width or bottom - top < min_height or source_cell_is_covered(left, top, right, bottom):
+                    continue
+                horizontal_coverage = right - left
+                vertical_coverage = bottom - top
+                adjacent_sides = 0
+                if any(rect[3] == top and overlap(rect[0], rect[2], left, right) >= horizontal_coverage * 0.8 for rect in source_rects):
+                    adjacent_sides += 1
+                if any(rect[1] == bottom and overlap(rect[0], rect[2], left, right) >= horizontal_coverage * 0.8 for rect in source_rects):
+                    adjacent_sides += 1
+                if any(rect[2] == left and overlap(rect[1], rect[3], top, bottom) >= vertical_coverage * 0.8 for rect in source_rects):
+                    adjacent_sides += 1
+                if any(rect[0] == right and overlap(rect[1], rect[3], top, bottom) >= vertical_coverage * 0.8 for rect in source_rects):
+                    adjacent_sides += 1
+                if adjacent_sides < 3:
+                    continue
+                x = left / image_width * 13.333333
+                y = top / image_height * 7.5
+                w = (right - left) / image_width * 13.333333
+                h = (bottom - top) / image_height * 7.5
+                if not destination_is_clear(x, y, w, h):
+                    continue
+                # If a crop already starts at this seam's top edge and fills its
+                # full height on the left, extend that band. This preserves an
+                # original diagonal/curve at the boundary instead of creating a
+                # visibly rectangular seam tile.
+                band_index = next(
+                    (
+                        index
+                        for index, rect in enumerate(source_rects)
+                        if rect[2] == left and rect[1] == top and rect[3] >= bottom
+                    ),
+                    None,
+                )
+                if band_index is not None:
+                    asset, rect = source_records[band_index]
+                    extended = (rect[0], rect[1], right, rect[3])
+                    asset["crop"] = list(extended)
+                    asset["x"] = round(extended[0] / image_width * 13.333333, 6)
+                    asset["y"] = round(extended[1] / image_height * 7.5, 6)
+                    asset["w"] = round((extended[2] - extended[0]) / image_width * 13.333333, 6)
+                    asset["h"] = round((extended[3] - extended[1]) / image_height * 7.5, 6)
+                    source_records[band_index] = (asset, extended)
+                    source_rects[band_index] = extended
+                    continue
+                additions.append(
+                    {
+                        "id": f"crop-seam-{left}-{top}",
+                        "crop": [left, top, right, bottom],
+                        "x": round(x, 6),
+                        "y": round(y, 6),
+                        "w": round(w, 6),
+                        "h": round(h, 6),
+                        "reason": "A source-specific visual tile fills the three-sided seam between adjacent source crops.",
+                        "asset_mode": "source_crop",
+                        "semantic": "continuous source decoration",
+                        "accent": "#1F66CA",
+                        "foreground": "#FFFFFF",
+                        "container": "none",
+                    }
+                )
+        assets.extend(additions)
 
     @staticmethod
     def _normalized_fill(element: dict[str, Any]) -> str:
@@ -913,7 +1042,7 @@ OCR_GEOMETRY_JSON:
             asset["asset_mode"] = "generated_icon"
             asset["semantic"] = str(asset.get("semantic") or CodexRunner._semantic_for_icon(proxy, elements))
             container = str(asset.get("container") or "").lower()
-            asset["container"] = container if container in {"circle", "hexagon"} else "hexagon"
+            asset["container"] = container if container in {"circle", "hexagon", "none"} else "none"
             asset["accent"] = str(asset.get("accent") or "#1F66CA")
             asset["foreground"] = str(asset.get("foreground") or "#FFFFFF")
             asset["reason"] = "A compact icon crop is rebuilt as a new transparent visual asset rather than inserted as a source screenshot."

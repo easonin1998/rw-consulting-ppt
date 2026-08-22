@@ -187,19 +187,49 @@ def draw_city(draw: ImageDraw.ImageDraw, cx: float, cy: float, radius: float, fg
 
 
 def draw_metro(draw: ImageDraw.ImageDraw, cx: float, cy: float, radius: float, fg: tuple[int, int, int, int]) -> None:
-    draw.rounded_rectangle((cx - radius * 0.56, cy - radius * 0.5, cx + radius * 0.56, cy + radius * 0.45), radius=radius * 0.18, outline=fg, width=max(2, round(radius * 0.1)))
-    draw.rounded_rectangle((cx - radius * 0.38, cy - radius * 0.28, cx + radius * 0.38, cy + radius * 0.04), radius=radius * 0.08, outline=fg, width=max(2, round(radius * 0.075)))
-    for dx in (-0.27, 0.27):
-        draw.ellipse((cx + radius * (dx - 0.08), cy + radius * 0.21, cx + radius * (dx + 0.08), cy + radius * 0.37), fill=fg)
-    stroke(draw, [(cx - radius * 0.34, cy + radius * 0.65), (cx - radius * 0.08, cy + radius * 0.42)], radius * 0.06, fg)
-    stroke(draw, [(cx + radius * 0.34, cy + radius * 0.65), (cx + radius * 0.08, cy + radius * 0.42)], radius * 0.06, fg)
+    """A long, streamlined train profile rather than a generic front-facing rail car."""
+    left, right = cx - radius * 0.96, cx + radius * 0.96
+    top, bottom = cy - radius * 0.34, cy + radius * 0.31
+    body = [
+        (left, bottom), (left + radius * 0.12, top + radius * 0.13),
+        (right - radius * 0.28, top), (right, cy - radius * 0.02),
+        (right - radius * 0.17, bottom),
+    ]
+    stroke(draw, body + [body[0]], radius * 0.09, fg)
+    window_left, window_right = left + radius * 0.25, right - radius * 0.31
+    draw.rounded_rectangle(
+        (window_left, top + radius * 0.12, window_right, cy - radius * 0.01),
+        radius=radius * 0.06,
+        outline=fg,
+        width=max(2, round(radius * 0.065)),
+    )
+    for ratio in (0.34, 0.62):
+        divider = window_left + (window_right - window_left) * ratio
+        stroke(draw, [(divider, top + radius * 0.14), (divider, cy - radius * 0.03)], radius * 0.05, fg)
+    draw.arc((right - radius * 0.43, top + radius * 0.06, right - radius * 0.08, cy + radius * 0.22), start=255, end=80, fill=fg, width=max(2, round(radius * 0.06)))
+    stroke(draw, [(left + radius * 0.05, bottom + radius * 0.14), (right - radius * 0.16, bottom + radius * 0.14)], radius * 0.06, fg)
 
 
 def draw_people(draw: ImageDraw.ImageDraw, cx: float, cy: float, radius: float, fg: tuple[int, int, int, int]) -> None:
-    for dx, scale in ((-0.3, 0.78), (0.0, 1.0), (0.3, 0.78)):
+    """Two outlined people mirror the paired wellbeing symbol used in civic slides."""
+    for dx, scale in ((-0.25, 1.0), (0.3, 0.8)):
         head = radius * 0.15 * scale
-        draw.ellipse((cx + radius * dx - head, cy - radius * 0.34 - head, cx + radius * dx + head, cy - radius * 0.34 + head), outline=fg, width=max(2, round(radius * 0.07)))
-        draw.arc((cx + radius * dx - radius * 0.28 * scale, cy - radius * 0.17, cx + radius * dx + radius * 0.28 * scale, cy + radius * 0.42), start=195, end=345, fill=fg, width=max(2, round(radius * 0.08)))
+        center_x = cx + radius * dx
+        head_y = cy - radius * (0.37 if scale == 1.0 else 0.28)
+        draw.ellipse(
+            (center_x - head, head_y - head, center_x + head, head_y + head),
+            outline=fg,
+            width=max(2, round(radius * 0.075)),
+        )
+        shoulder = radius * 0.3 * scale
+        body_top = head_y + head + radius * 0.08
+        draw.arc(
+            (center_x - shoulder, body_top - radius * 0.05, center_x + shoulder, cy + radius * 0.48),
+            start=194,
+            end=346,
+            fill=fg,
+            width=max(2, round(radius * 0.085)),
+        )
 
 
 def draw_antenna(draw: ImageDraw.ImageDraw, cx: float, cy: float, radius: float, fg: tuple[int, int, int, int]) -> None:
@@ -294,7 +324,10 @@ def make_icon(asset: dict[str, Any], path: Path) -> dict[str, Any]:
         container = "hexagon"
     image, draw, cx, cy, radius = draw_container(size, accent, container)
     drawer = DRAWERS[normalized_semantic(asset.get("semantic"))]
-    drawer(draw, cx, cy, radius * (0.9 if container != "none" else 1.0), foreground)
+    # A transparent pictogram placed inside an already-native frame must use the
+    # frame colour. White artwork is appropriate only when it sits on a filled badge.
+    symbol_color = foreground if container != "none" else (*accent, 255)
+    drawer(draw, cx, cy, radius * (0.9 if container != "none" else 1.28), symbol_color)
     path.parent.mkdir(parents=True, exist_ok=True)
     image.save(path, "PNG", optimize=True)
     alpha = image.getchannel("A")
