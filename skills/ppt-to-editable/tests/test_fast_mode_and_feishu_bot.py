@@ -24,6 +24,7 @@ def load_module(name: str):
 COMPILER = load_module("compile_fast_reconstruction_spec")
 BOT = load_module("feishu_ppt_bot")
 TEXT_FIT = load_module("check_reconstruction_plan_text_fit")
+ASSET_RENDERER = load_module("generate_transparent_visual_assets")
 
 
 class FastSpecTests(unittest.TestCase):
@@ -329,6 +330,28 @@ class FeishuEventTests(unittest.TestCase):
         self.assertEqual(assets[0]["crop"], [10, 20, 40, 60])
         self.assertEqual(assets[1]["crop"], [50, 60, 120, 70])
 
+    def test_fast_spec_scales_normalized_slide_coordinates_without_touching_crops(self) -> None:
+        elements = [
+            {"id": "background", "type": "shape", "x": 0, "y": 0, "w": 1, "h": 1},
+            {"id": "title", "type": "text", "x": 0.1, "y": 0.2, "w": 0.5, "h": 0.08},
+            {"id": "divider", "type": "line", "x1": 0.1, "y1": 0.5, "x2": 0.7, "y2": 0.5},
+        ]
+        assets = [{"id": "icon", "x": 0.2, "y": 0.3, "w": 0.07, "h": 0.12, "crop": [10, 20, 30, 40]}]
+        BOT.CodexRunner._normalize_slide_coordinates(elements, assets)
+        self.assertAlmostEqual(elements[0]["w"], 13.333333, places=5)
+        self.assertAlmostEqual(elements[0]["h"], 7.5, places=5)
+        self.assertAlmostEqual(elements[1]["x"], 1.333333, places=5)
+        self.assertAlmostEqual(elements[2]["y1"], 3.75, places=5)
+        self.assertAlmostEqual(assets[0]["h"], 0.9, places=5)
+        self.assertEqual(assets[0]["crop"], [10, 20, 30, 40])
+
+    def test_fast_spec_keeps_inch_coordinates_unchanged(self) -> None:
+        elements = [{"id": "background", "type": "shape", "x": 0, "y": 0, "w": 13.333333, "h": 7.5}]
+        assets = [{"id": "icon", "x": 1.2, "y": 0.3, "w": 0.7, "h": 0.8}]
+        BOT.CodexRunner._normalize_slide_coordinates(elements, assets)
+        self.assertEqual(elements[0]["w"], 13.333333)
+        self.assertEqual(assets[0]["x"], 1.2)
+
     def test_fast_spec_replaces_single_segment_ring_and_visual_glyph(self) -> None:
         elements = [
             {
@@ -381,6 +404,21 @@ class FeishuEventTests(unittest.TestCase):
         self.assertTrue(BOT.CodexRunner._is_retriable_request_failure("", ""))
         self.assertTrue(BOT.CodexRunner._is_retriable_request_failure("", "rate limit exceeded"))
         self.assertFalse(BOT.CodexRunner._is_retriable_request_failure("", "The reconstruction schema omitted a required assets field and must be fixed before retrying."))
+
+    def test_fast_spec_merges_adjacent_body_lines_without_a_model_repair(self) -> None:
+        elements = [
+            {"id": "line-one", "type": "text", "x": 2.3, "y": 3.0, "w": 2.7, "h": 0.22, "text": "舒适便利，优化空间结构", "font_size": 11.5, "color": "#252525", "align": "left", "bold": False},
+            {"id": "line-two", "type": "text", "x": 2.3, "y": 3.25, "w": 2.7, "h": 0.22, "text": "提升公共服务，稳步推进城市更新", "font_size": 11.5, "color": "#252525", "align": "left", "bold": False},
+        ]
+        BOT.CodexRunner._merge_adjacent_text_lines(elements)
+        self.assertEqual(len(elements), 1)
+        self.assertEqual(elements[0]["text"], "舒适便利，优化空间结构\n提升公共服务，稳步推进城市更新")
+        self.assertEqual(elements[0]["trace_level"], "paragraph")
+
+    def test_transparent_asset_renderer_accepts_descriptive_model_semantics(self) -> None:
+        self.assertEqual(ASSET_RENDERER.normalized_semantic("innovation lightbulb gears"), "lightbulb")
+        self.assertEqual(ASSET_RENDERER.normalized_semantic("livable home heart"), "home_heart")
+        self.assertEqual(ASSET_RENDERER.normalized_semantic("urban renewal tool"), "wrench")
 
     def test_codex_runner_recovers_fresh_reported_pptx_into_job_output(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

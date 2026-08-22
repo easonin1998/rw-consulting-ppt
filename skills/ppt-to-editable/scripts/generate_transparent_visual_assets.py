@@ -255,7 +255,28 @@ def normalized_semantic(value: Any) -> str:
         "citizens": "people", "skyline": "city", "building": "city", "5g": "antenna",
         "telecom": "antenna", "graph": "network", "diagram": "network", "donut": "ring",
     }
-    return aliases.get(raw, raw if raw in DRAWERS else "network")
+    if raw in aliases:
+        return aliases[raw]
+    if raw in DRAWERS:
+        return raw
+    keyword_map = (
+        ("clipboard", "clipboard"), ("requirement", "clipboard"), ("document", "clipboard"),
+        ("innovation", "lightbulb"), ("lightbulb", "lightbulb"), ("gear", "lightbulb"),
+        ("livable", "home_heart"), ("home", "home_heart"), ("heart", "home_heart"),
+        ("beautiful", "tree"), ("ecolog", "tree"), ("tree", "tree"),
+        ("resilien", "shield"), ("shield", "shield"), ("check", "shield"),
+        ("civilized", "columns"), ("culture", "columns"), ("heritage", "columns"), ("column", "columns"),
+        ("smart", "cloud_network"), ("cloud", "cloud_network"), ("digital", "cloud_network"),
+        ("target", "target"), ("goal", "target"), ("growth", "trend"), ("develop", "trend"),
+        ("trend", "trend"), ("renewal", "wrench"), ("tool", "wrench"), ("wrench", "wrench"),
+        ("metro", "metro"), ("transport", "metro"), ("people", "people"), ("citizen", "people"),
+        ("city", "city"), ("skyline", "city"), ("5g", "antenna"), ("antenna", "antenna"),
+        ("network", "network"), ("ring", "ring"),
+    )
+    for keyword, semantic in keyword_map:
+        if keyword in raw:
+            return semantic
+    return "network"
 
 
 def make_icon(asset: dict[str, Any], path: Path) -> dict[str, Any]:

@@ -535,9 +535,11 @@ OCR_GEOMETRY_JSON:
             raise RuntimeError(f"Fast reconstruction cannot validate source crop bounds: {exc}") from exc
         CodexRunner._normalize_asset_metadata(assets)
         CodexRunner._normalize_asset_crops(assets, image_width, image_height)
+        CodexRunner._normalize_slide_coordinates(elements, assets)
         CodexRunner._normalize_single_segment_rings(elements, assets, image_width, image_height)
         CodexRunner._replace_visual_glyphs(elements, assets, image_width, image_height)
         CodexRunner._promote_source_icon_assets(elements, assets)
+        CodexRunner._merge_adjacent_text_lines(elements)
         CodexRunner._fit_text_to_declared_lines(elements)
         asset_ids = {str(asset.get("id")) for asset in assets if isinstance(asset, dict)}
         elements = [
@@ -555,6 +557,69 @@ OCR_GEOMETRY_JSON:
             "assets": assets,
         }
         spec_path.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    @staticmethod
+    def _normalize_slide_coordinates(elements: list[Any], assets: list[Any]) -> None:
+        """Convert an occasional 0..1 planner canvas into the fixed 13.333 x 7.5 slide canvas."""
+        horizontal: list[float] = []
+        vertical: list[float] = []
+        rect_targets: list[dict[str, Any]] = []
+        line_targets: list[dict[str, Any]] = []
+
+        for collection in (elements, assets):
+            for item in collection:
+                if not isinstance(item, dict):
+                    continue
+                item_type = str(item.get("type") or "").lower()
+                if item_type == "line":
+                    keys = (("x1", horizontal), ("x2", horizontal), ("y1", vertical), ("y2", vertical))
+                    line_targets.append(item)
+                else:
+                    keys = (("x", horizontal), ("w", horizontal), ("y", vertical), ("h", vertical))
+                    rect_targets.append(item)
+                for key, target in keys:
+                    try:
+                        target.append(float(item[key]))
+                    except (KeyError, TypeError, ValueError):
+                        continue
+
+        if not horizontal or not vertical:
+            return
+        # A near-full-slide rectangle is an unambiguous unit marker.  Requiring every
+        # placement value to be normalized keeps ordinary compact icons in inches intact.
+        normalized_canvas = any(
+            0.88 <= float(item.get("w", 0)) <= 1.05 and 0.88 <= float(item.get("h", 0)) <= 1.05
+            for item in rect_targets
+        )
+        if not normalized_canvas or max(horizontal) > 1.05 or max(vertical) > 1.05:
+            return
+
+        for item in rect_targets:
+            for key in ("x", "w"):
+                if key in item:
+                    try:
+                        item[key] = round(float(item[key]) * 13.333333, 6)
+                    except (TypeError, ValueError):
+                        pass
+            for key in ("y", "h"):
+                if key in item:
+                    try:
+                        item[key] = round(float(item[key]) * 7.5, 6)
+                    except (TypeError, ValueError):
+                        pass
+        for item in line_targets:
+            for key in ("x1", "x2"):
+                if key in item:
+                    try:
+                        item[key] = round(float(item[key]) * 13.333333, 6)
+                    except (TypeError, ValueError):
+                        pass
+            for key in ("y1", "y2"):
+                if key in item:
+                    try:
+                        item[key] = round(float(item[key]) * 7.5, 6)
+                    except (TypeError, ValueError):
+                        pass
 
     @staticmethod
     def _normalize_asset_metadata(assets: list[Any]) -> None:
@@ -852,6 +917,69 @@ OCR_GEOMETRY_JSON:
             asset["accent"] = str(asset.get("accent") or "#1F66CA")
             asset["foreground"] = str(asset.get("foreground") or "#FFFFFF")
             asset["reason"] = "A compact icon crop is rebuilt as a new transparent visual asset rather than inserted as a source screenshot."
+
+    @staticmethod
+    def _merge_adjacent_text_lines(elements: list[Any]) -> None:
+        """Merge model-split body lines locally before the text-fit gate requests a repair."""
+        candidates: list[tuple[int, dict[str, Any]]] = []
+        for index, element in enumerate(elements):
+            if not isinstance(element, dict) or str(element.get("type", "")).lower() != "text" or CodexRunner._is_visual_placeholder(element):
+                continue
+            text = str(element.get("text") or "").strip()
+            if "\n" in text or len(text) < 6:
+                continue
+            try:
+                if float(element.get("w", 0)) < 1.6:
+                    continue
+                float(element["x"]), float(element["y"]), float(element["w"]), float(element["h"]), float(element.get("font_size", 14))
+            except (KeyError, TypeError, ValueError):
+                continue
+            candidates.append((index, element))
+
+        consumed: set[int] = set()
+        for index, first in sorted(candidates, key=lambda item: (float(item[1]["x"]), float(item[1]["y"]), item[0])):
+            if index in consumed:
+                continue
+            group = [(index, first)]
+            while True:
+                previous = group[-1][1]
+                try:
+                    px, py, pw, ph, psize = (float(previous["x"]), float(previous["y"]), float(previous["w"]), float(previous["h"]), float(previous.get("font_size", 14)))
+                except (KeyError, TypeError, ValueError):
+                    break
+                compatible: list[tuple[float, int, dict[str, Any]]] = []
+                for candidate_index, candidate in candidates:
+                    if candidate_index in consumed or candidate_index == index or any(candidate_index == existing[0] for existing in group):
+                        continue
+                    try:
+                        cx, cy, cw, ch, csize = (float(candidate["x"]), float(candidate["y"]), float(candidate["w"]), float(candidate["h"]), float(candidate.get("font_size", 14)))
+                    except (KeyError, TypeError, ValueError):
+                        continue
+                    same_style = (
+                        abs(csize - psize) <= 0.15
+                        and str(candidate.get("color") or "#111111").lower() == str(previous.get("color") or "#111111").lower()
+                        and bool(candidate.get("bold", False)) == bool(previous.get("bold", False))
+                        and str(candidate.get("align") or "left").lower() == str(previous.get("align") or "left").lower()
+                    )
+                    same_column = abs(cx - px) <= 0.12 and abs(cw - pw) <= max(0.35, min(cw, pw) * 0.35)
+                    gap = cy - (py + ph)
+                    if same_style and same_column and -0.03 <= gap <= max(0.08, psize * 1.15 / 72.0):
+                        compatible.append((cy, candidate_index, candidate))
+                if not compatible:
+                    break
+                _y, candidate_index, candidate = min(compatible, key=lambda item: item[0])
+                group.append((candidate_index, candidate))
+            if len(group) < 2:
+                continue
+            base_index, base = group[0]
+            base["text"] = "\n".join(str(item.get("text") or "").strip() for _item_index, item in group)
+            base["h"] = max(float(item["y"]) + float(item["h"]) for _item_index, item in group) - float(base["y"])
+            base["word_wrap"] = True
+            base["semantic_block"] = True
+            base["trace_level"] = "paragraph"
+            consumed.update(item_index for item_index, _item in group[1:])
+        if consumed:
+            elements[:] = [element for index, element in enumerate(elements) if index not in consumed]
 
     @staticmethod
     def _fit_text_to_declared_lines(elements: list[Any]) -> None:
