@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import locale
 import logging
 import mimetypes
 import os
@@ -43,6 +44,10 @@ class FeishuApiError(RuntimeError):
 
 class CodexAuthenticationError(RuntimeError):
     pass
+
+
+class CodexTransientError(RuntimeError):
+    """A short-lived Codex request failure that is safe to retry without user input."""
 
 
 def load_env_file(path: Path | None) -> None:
@@ -83,7 +88,7 @@ class Settings:
             timeout_seconds=max(60, int(os.environ.get("CODEX_TIMEOUT_SECONDS", "1800"))),
             workers=max(1, int(os.environ.get("FEISHU_WORKERS", "1"))),
             mention_window_seconds=max(30, int(os.environ.get("FEISHU_MENTION_WINDOW_SECONDS", "120"))),
-            codex_attempts=max(1, min(3, int(os.environ.get("FEISHU_CODEX_MAX_ATTEMPTS", "2")))),
+            codex_attempts=max(1, min(3, int(os.environ.get("FEISHU_CODEX_MAX_ATTEMPTS", "3")))),
         )
 
 
@@ -412,6 +417,20 @@ class CodexRunner:
         return sum(observed) if observed else None
 
     @staticmethod
+    def _decode_codex_output(raw: bytes | str | None) -> str:
+        """Decode Windows Codex CLI output without destroying cp936 diagnostics."""
+        if raw is None:
+            return ""
+        if isinstance(raw, str):
+            return raw
+        for encoding in ("utf-8", "gb18030", locale.getpreferredencoding(False)):
+            try:
+                return raw.decode(encoding)
+            except (LookupError, UnicodeDecodeError):
+                continue
+        return raw.decode("utf-8", errors="replace")
+
+    @staticmethod
     def _is_retriable_request_failure(stdout: str, stderr: str) -> bool:
         diagnostic = f"{stdout}\n{stderr}".strip().lower()
         return (
@@ -465,7 +484,10 @@ class CodexRunner:
             command.extend(["--output-schema", str(response_schema)])
         if include_source_image:
             command.extend(["--image", str(source)])
-        command.extend(["--", prompt])
+        # The complete OCR geometry can exceed Windows .cmd's command-line
+        # limit. Codex officially accepts '-' to read the initial prompt from
+        # stdin, so keep the command compact and pass the text separately.
+        command.extend(["--", "-"])
         return command
 
     @staticmethod
@@ -1235,11 +1257,9 @@ VERIFIER_WARNINGS_JSON:
                     response_schema=response_schema,
                 ),
                 cwd=job_dir,
+                stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
-                text=True,
-                encoding="utf-8",
-                errors="replace",
                 env=self.command_env(),
             )
             self._write_run_status(
@@ -1248,20 +1268,24 @@ VERIFIER_WARNINGS_JSON:
                 f"pid={process.pid}; attempt={attempt}/{self.settings.codex_attempts}; timeout={self.settings.timeout_seconds}s",
             )
             try:
-                stdout, stderr = process.communicate(timeout=self.settings.timeout_seconds)
+                stdout_raw, stderr_raw = process.communicate(input=prompt.encode("utf-8"), timeout=self.settings.timeout_seconds)
             except subprocess.TimeoutExpired:
                 self._write_run_status(status_path, "timed-out", f"timeout={self.settings.timeout_seconds}s")
                 self._terminate_process_tree(process)
                 try:
-                    stdout, stderr = process.communicate(timeout=30)
+                    stdout_raw, stderr_raw = process.communicate(timeout=30)
                 except subprocess.TimeoutExpired:
                     process.kill()
                     try:
-                        stdout, stderr = process.communicate(timeout=10)
+                        stdout_raw, stderr_raw = process.communicate(timeout=10)
                     except subprocess.TimeoutExpired:
-                        stdout, stderr = "", ""
+                        stdout_raw, stderr_raw = b"", b""
+                stdout = self._decode_codex_output(stdout_raw)
+                stderr = self._decode_codex_output(stderr_raw)
                 write_logs(log_stem, stdout, stderr)
                 raise TimeoutError(f"Codex conversion exceeded {self.settings.timeout_seconds} seconds and was stopped.")
+            stdout = self._decode_codex_output(stdout_raw)
+            stderr = self._decode_codex_output(stderr_raw)
             if process.returncode == 0:
                 write_logs(log_stem, stdout, stderr)
                 return stdout, stderr
@@ -1277,6 +1301,8 @@ VERIFIER_WARNINGS_JSON:
             write_logs(log_stem, stdout, stderr)
             self._write_run_status(status_path, "failed", f"exit_code={process.returncode}; attempts={attempt}")
             detail = combined[:500] or "no diagnostic output"
+            if retriable:
+                raise CodexTransientError(f"Codex conversion failed with exit code {process.returncode}: {detail}")
             raise RuntimeError(f"Codex conversion failed with exit code {process.returncode}: {detail}")
         raise RuntimeError("Codex conversion exhausted all attempts.")
 
@@ -1504,6 +1530,28 @@ class FeishuPptBot:
         except Exception as exc:  # pragma: no cover - diagnostics only.
             self._record("codex-unavailable-reply-failed", detail=str(exc))
 
+    def _run_conversion_with_recovery(self, source: Path, job_dir: Path, envelope: MessageEnvelope) -> Path:
+        """Give short-lived Codex transport failures one delayed full recovery run."""
+        for recovery_attempt in range(1, 3):
+            attempt_dir = job_dir if recovery_attempt == 1 else job_dir / f"recovery-{recovery_attempt:02d}"
+            try:
+                return self.runner.run(source, attempt_dir)
+            except CodexTransientError as exc:
+                if recovery_attempt == 2:
+                    raise
+                self.store.update(envelope.message_id, "retrying", str(exc))
+                self._record("codex-transient-retry", envelope, str(exc))
+                try:
+                    self.api.reply_text(
+                        envelope.message_id,
+                        "Codex 服务短暂波动，正在自动重试一次，无需重新发送图片。",
+                        "retrying",
+                    )
+                except Exception as reply_exc:  # pragma: no cover - recovery must continue even if this notice fails.
+                    self._record("retry-notice-failed", envelope, str(reply_exc))
+                time.sleep(35)
+        raise RuntimeError("Codex transient recovery exhausted unexpectedly.")
+
     def handle_event(self, data: Any) -> None:
         try:
             envelope = extract_message_envelope(data)
@@ -1581,7 +1629,7 @@ class FeishuPptBot:
             source = self.api.download_resource(job, job_dir / f"source{suffix}")
             self.store.update(job.message_id, "converting")
             self._record("converting", envelope)
-            pptx = self.runner.run(source, job_dir)
+            pptx = self._run_conversion_with_recovery(source, job_dir, envelope)
             self.store.update(job.message_id, "uploading")
             self._record("uploading", envelope)
             file_key = self.api.upload_pptx(pptx)

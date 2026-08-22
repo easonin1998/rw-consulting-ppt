@@ -279,7 +279,8 @@ class FeishuEventTests(unittest.TestCase):
         self.assertEqual(command[command.index("--output-schema") + 1], str(BOT.FAST_SPEC_SCHEMA))
         self.assertEqual(command[command.index("--output-last-message") + 1], str(response))
         self.assertEqual(command[command.index("--image") + 1], str(source))
-        self.assertEqual(command[-2:], ["--", "convert this image"])
+        self.assertEqual(command[-2:], ["--", "-"])
+        self.assertNotIn("convert this image", command)
 
         repair_command = BOT.CodexRunner._build_spec_command(
             "codex", source, "repair this JSON", workspace, response, include_source_image=False, response_schema=None
@@ -447,6 +448,45 @@ class FeishuEventTests(unittest.TestCase):
         self.assertTrue(BOT.CodexRunner._is_retriable_request_failure("", ""))
         self.assertTrue(BOT.CodexRunner._is_retriable_request_failure("", "rate limit exceeded"))
         self.assertFalse(BOT.CodexRunner._is_retriable_request_failure("", "The reconstruction schema omitted a required assets field and must be fixed before retrying."))
+
+    def test_codex_output_preserves_gb18030_error_diagnostics(self) -> None:
+        self.assertEqual(BOT.CodexRunner._decode_codex_output("请求过于频繁".encode("gb18030")), "请求过于频繁")
+
+    def test_bot_retries_a_transient_codex_failure_without_a_new_image(self) -> None:
+        class FakeRunner:
+            def __init__(self) -> None:
+                self.calls: list[Path] = []
+
+            def run(self, _source: Path, run_dir: Path) -> Path:
+                self.calls.append(run_dir)
+                if len(self.calls) == 1:
+                    raise BOT.CodexTransientError("temporary upstream request failure")
+                return run_dir / "output" / "editable.pptx"
+
+        class FakeApi:
+            def __init__(self) -> None:
+                self.notices: list[str] = []
+
+            def reply_text(self, _message_id: str, text: str, _kind: str) -> None:
+                self.notices.append(text)
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            settings = BOT.Settings("cli_test", "secret", "codex", root / "bot-home", root / "runs", 60, 1, 120)
+            bot = BOT.FeishuPptBot(settings)
+            bot.runner = FakeRunner()
+            bot.api = FakeApi()
+            envelope = BOT.MessageEnvelope("om_retry", "oc_group", "", "image", False, True, [])
+            original_sleep = BOT.time.sleep
+            try:
+                BOT.time.sleep = lambda _seconds: None
+                result = bot._run_conversion_with_recovery(root / "source.png", root / "job", envelope)
+            finally:
+                BOT.time.sleep = original_sleep
+                bot.executor.shutdown(wait=False)
+            self.assertEqual(result, root / "job" / "recovery-02" / "output" / "editable.pptx")
+            self.assertEqual(len(bot.runner.calls), 2)
+            self.assertEqual(len(bot.api.notices), 1)
 
     def test_fast_spec_merges_adjacent_body_lines_without_a_model_repair(self) -> None:
         elements = [
