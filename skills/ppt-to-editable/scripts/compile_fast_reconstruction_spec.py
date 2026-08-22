@@ -9,6 +9,8 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
+from PIL import Image
+
 
 DEFAULTS: dict[str, Any] = {
     "font_face": "Microsoft YaHei",
@@ -17,6 +19,9 @@ DEFAULTS: dict[str, Any] = {
     "word_wrap": False,
     "auto_min_height": True,
 }
+
+SLIDE_WIDTH_IN = 13.333333
+SLIDE_HEIGHT_IN = 7.5
 
 
 def read_json(path: Path) -> dict[str, Any]:
@@ -79,11 +84,240 @@ def normalize_asset(asset: dict[str, Any]) -> tuple[dict[str, Any], dict[str, An
                 "semantic": str(asset.get("semantic") or "network"),
                 "container": str(asset.get("container") or "hexagon"),
                 "accent": str(asset.get("accent") or "#1F66CA"),
+                "foreground": str(asset.get("foreground") or "#FFFFFF"),
             }
         )
         return picture, None
     picture["source"]["source_crop_px"] = bbox
     return picture, {"id": asset_id, "bbox": bbox}
+
+
+def _source_crop(asset: dict[str, Any]) -> tuple[int, int, int, int] | None:
+    if str(asset.get("asset_mode") or "source_crop").strip().lower() != "source_crop":
+        return None
+    raw = asset.get("crop")
+    if not isinstance(raw, list) or len(raw) != 4:
+        return None
+    try:
+        left, top, right, bottom = (int(value) for value in raw)
+    except (TypeError, ValueError):
+        return None
+    return (left, top, right, bottom) if right > left and bottom > top else None
+
+
+def _place_source_crop(asset: dict[str, Any], rect: tuple[int, int, int, int], image_width: int, image_height: int) -> None:
+    left, top, right, bottom = rect
+    asset["crop"] = [left, top, right, bottom]
+    asset["x"] = round(left / image_width * SLIDE_WIDTH_IN, 6)
+    asset["y"] = round(top / image_height * SLIDE_HEIGHT_IN, 6)
+    asset["w"] = round((right - left) / image_width * SLIDE_WIDTH_IN, 6)
+    asset["h"] = round((bottom - top) / image_height * SLIDE_HEIGHT_IN, 6)
+
+
+def _overlap(start_a: int, end_a: int, start_b: int, end_b: int) -> int:
+    return max(0, min(end_a, end_b) - max(start_a, start_b))
+
+
+def _source_destination_is_protected(elements: list[dict[str, Any]], x: float, y: float, w: float, h: float) -> bool:
+    """Do not put a source crop behind editable text or an opaque native panel."""
+    for element in elements:
+        kind = str(element.get("type") or "").lower()
+        if kind not in {"text", "shape", "ring_chart"}:
+            continue
+        try:
+            ex, ey, ew, eh = (float(element["x"]), float(element["y"]), float(element["w"]), float(element["h"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+        is_background = kind == "shape" and ex <= 0.01 and ey <= 0.01 and ew >= SLIDE_WIDTH_IN - 0.03 and eh >= SLIDE_HEIGHT_IN - 0.03
+        if is_background:
+            continue
+        if kind == "shape" and str(element.get("fill") or "none").strip().lower() == "none":
+            continue
+        if _overlap(round(ex * 1000), round((ex + ew) * 1000), round(x * 1000), round((x + w) * 1000)) and _overlap(
+            round(ey * 1000), round((ey + eh) * 1000), round(y * 1000), round((y + h) * 1000)
+        ):
+            return True
+    return False
+
+
+def _repair_source_crop_coverage(elements: list[dict[str, Any]], assets: list[dict[str, Any]], image_width: int, image_height: int) -> None:
+    """Close meaningful seams between source crops on every fast reconstruction.
+
+    The planner describes crops in source pixels but can round neighbouring edges
+    independently. This pass derives placement from source geometry, tolerates
+    small pixel differences, and restores a visually connected source band before
+    the native text and geometry are layered over it.
+    """
+    records: list[tuple[dict[str, Any], tuple[int, int, int, int]]] = []
+    for asset in assets:
+        rect = _source_crop(asset)
+        if rect is None:
+            continue
+        _place_source_crop(asset, rect, image_width, image_height)
+        records.append((asset, rect))
+    if len(records) < 2:
+        return
+
+    rects = [record[1] for record in records]
+    tolerance = max(2, min(8, round(min(image_width, image_height) * 0.004)))
+    min_width = max(32, round(image_width * 0.025))
+    min_height = max(32, round(image_height * 0.025))
+    x_edges = sorted({0, image_width, *(edge for rect in rects for edge in (rect[0], rect[2]))})
+    y_edges = sorted({0, image_height, *(edge for rect in rects for edge in (rect[1], rect[3]))})
+    additions: list[dict[str, Any]] = []
+
+    def covered(left: int, top: int, right: int, bottom: int) -> bool:
+        return any(
+            rect[0] <= left + tolerance
+            and rect[1] <= top + tolerance
+            and rect[2] >= right - tolerance
+            and rect[3] >= bottom - tolerance
+            for rect in rects
+        )
+
+    def adjacent_side_count(left: int, top: int, right: int, bottom: int) -> int:
+        horizontal = right - left
+        vertical = bottom - top
+        required_horizontal = horizontal * 0.78
+        required_vertical = vertical * 0.78
+        sides = 0
+        if any(abs(rect[3] - top) <= tolerance and _overlap(rect[0], rect[2], left, right) >= required_horizontal for rect in rects):
+            sides += 1
+        if any(abs(rect[1] - bottom) <= tolerance and _overlap(rect[0], rect[2], left, right) >= required_horizontal for rect in rects):
+            sides += 1
+        if any(abs(rect[2] - left) <= tolerance and _overlap(rect[1], rect[3], top, bottom) >= required_vertical for rect in rects):
+            sides += 1
+        if any(abs(rect[0] - right) <= tolerance and _overlap(rect[1], rect[3], top, bottom) >= required_vertical for rect in rects):
+            sides += 1
+        return sides
+
+    for left, right in zip(x_edges, x_edges[1:]):
+        for top, bottom in zip(y_edges, y_edges[1:]):
+            if right - left < min_width or bottom - top < min_height or covered(left, top, right, bottom):
+                continue
+            if adjacent_side_count(left, top, right, bottom) < 2:
+                continue
+            x = left / image_width * SLIDE_WIDTH_IN
+            y = top / image_height * SLIDE_HEIGHT_IN
+            w = (right - left) / image_width * SLIDE_WIDTH_IN
+            h = (bottom - top) / image_height * SLIDE_HEIGHT_IN
+            if _source_destination_is_protected(elements, x, y, w, h):
+                continue
+
+            horizontal_band = next(
+                (
+                    index
+                    for index, rect in enumerate(rects)
+                    if abs(rect[2] - left) <= tolerance and abs(rect[1] - top) <= tolerance and rect[3] >= bottom - tolerance
+                ),
+                None,
+            )
+            if horizontal_band is not None:
+                asset, rect = records[horizontal_band]
+                extended = (rect[0], rect[1], max(rect[2], right), rect[3])
+                _place_source_crop(asset, extended, image_width, image_height)
+                records[horizontal_band] = (asset, extended)
+                rects[horizontal_band] = extended
+                continue
+
+            vertical_band = next(
+                (
+                    index
+                    for index, rect in enumerate(rects)
+                    if abs(rect[3] - top) <= tolerance and abs(rect[0] - left) <= tolerance and rect[2] >= right - tolerance
+                ),
+                None,
+            )
+            if vertical_band is not None:
+                asset, rect = records[vertical_band]
+                extended = (rect[0], rect[1], rect[2], max(rect[3], bottom))
+                _place_source_crop(asset, extended, image_width, image_height)
+                records[vertical_band] = (asset, extended)
+                rects[vertical_band] = extended
+                continue
+
+            tile = {
+                "id": f"source-coverage-{left}-{top}",
+                "crop": [left, top, right, bottom],
+                "reason": "A source-specific visual tile restores continuous coverage between neighbouring source crops.",
+                "asset_mode": "source_crop",
+                "semantic": "continuous source decoration",
+                "accent": "#1F66CA",
+                "foreground": "#FFFFFF",
+                "container": "none",
+            }
+            _place_source_crop(tile, (left, top, right, bottom), image_width, image_height)
+            additions.append(tile)
+            records.append((tile, (left, top, right, bottom)))
+            rects.append((left, top, right, bottom))
+    assets.extend(additions)
+
+
+def _median_channel(values: list[int]) -> int:
+    ordered = sorted(values)
+    return ordered[len(ordered) // 2] if ordered else 255
+
+
+def _infer_generated_icon_container_styles(assets: list[dict[str, Any]], source: Path) -> None:
+    """Turn an outlined source badge into a transparent outlined generated asset."""
+    if not source.is_file():
+        return
+    try:
+        with Image.open(source).convert("RGB") as image:
+            for asset in assets:
+                if str(asset.get("asset_mode") or "source_crop").lower() != "generated_icon":
+                    continue
+                container = str(asset.get("container") or "none").lower()
+                if container not in {"circle", "hexagon"}:
+                    continue
+                rect = asset.get("crop")
+                if not isinstance(rect, list) or len(rect) != 4:
+                    continue
+                try:
+                    left, top, right, bottom = (max(0, int(value)) for value in rect)
+                except (TypeError, ValueError):
+                    continue
+                right, bottom = min(image.width, right), min(image.height, bottom)
+                if right - left < 12 or bottom - top < 12:
+                    continue
+                crop = image.crop((left, top, right, bottom))
+                width, height = crop.size
+                pixels = crop.load()
+                corners = [pixels[x, y] for x, y in ((1, 1), (width - 2, 1), (1, height - 2), (width - 2, height - 2))]
+                background = tuple(_median_channel([pixel[channel] for pixel in corners]) for channel in range(3))
+                active, samples = 0, 0
+                cx, cy = (width - 1) / 2, (height - 1) / 2
+                inner_radius = min(width, height) * 0.22
+                outer_radius = min(width, height) * 0.34
+                for y in range(height):
+                    for x in range(width):
+                        distance_squared = (x - cx) ** 2 + (y - cy) ** 2
+                        if distance_squared < inner_radius ** 2 or distance_squared > outer_radius ** 2:
+                            continue
+                        samples += 1
+                        pixel = pixels[x, y]
+                        if sum(abs(pixel[channel] - background[channel]) for channel in range(3)) >= 80:
+                            active += 1
+                # An outlined badge retains a mostly empty annulus between its
+                # glyph and outer edge. A filled badge remains coloured there.
+                if samples and active / samples < 0.38:
+                    asset["container"] = f"{container}_outline"
+                    asset["foreground"] = str(asset.get("accent") or "#1F66CA")
+    except OSError:
+        return
+
+
+def enforce_visual_integrity(elements: list[dict[str, Any]], assets: list[dict[str, Any]], source: Path) -> None:
+    """Apply deterministic visual safeguards shared by every fast conversion entry point."""
+    try:
+        with Image.open(source) as image:
+            image_width, image_height = image.size
+    except OSError:
+        return
+    if image_width <= 0 or image_height <= 0:
+        return
+    _repair_source_crop_coverage(elements, assets, image_width, image_height)
+    _infer_generated_icon_container_styles(assets, source)
 
 
 def compile_spec(spec: dict[str, Any], spec_path: Path) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -104,14 +338,35 @@ def compile_spec(spec: dict[str, Any], spec_path: Path) -> tuple[dict[str, Any],
             item = normalize_text(item, defaults)
         elements.append(item)
 
+    assets = [deepcopy(raw_asset) for raw_asset in spec.get("assets", []) if isinstance(raw_asset, dict)]
+    if len(assets) != len(spec.get("assets", [])):
+        raise ValueError("Each asset must be an object.")
+    enforce_visual_integrity(elements, assets, Path(str(source_image)).expanduser())
+
+    backgrounds: list[dict[str, Any]] = []
+    native_foreground: list[dict[str, Any]] = []
+    for element in elements:
+        is_background = (
+            str(element.get("type") or "").lower() == "shape"
+            and float(element.get("x", 1)) <= 0.01
+            and float(element.get("y", 1)) <= 0.01
+            and float(element.get("w", 0)) >= width - 0.03
+            and float(element.get("h", 0)) >= height - 0.03
+        )
+        (backgrounds if is_background else native_foreground).append(element)
+
+    source_pictures: list[dict[str, Any]] = []
+    generated_pictures: list[dict[str, Any]] = []
     crops: list[dict[str, Any]] = []
-    for raw_asset in spec.get("assets", []):
-        if not isinstance(raw_asset, dict):
-            raise ValueError("Each asset must be an object.")
+    for raw_asset in assets:
         picture, crop = normalize_asset(raw_asset)
-        elements.append(picture)
+        (generated_pictures if crop is None else source_pictures).append(picture)
         if crop is not None:
             crops.append(crop)
+
+    # Source fragments form the visual base; native text and geometry must stay
+    # above them, while transparent regenerated icons remain the topmost layer.
+    elements = backgrounds + source_pictures + native_foreground + generated_pictures
 
     plan = {
         "title": str(slide.get("title") or spec.get("title") or "Editable reconstruction"),

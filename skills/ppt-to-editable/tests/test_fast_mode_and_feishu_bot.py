@@ -43,8 +43,8 @@ class FastSpecTests(unittest.TestCase):
                 ],
             }
             plan, crops = COMPILER.compile_spec(spec, root / "fast_reconstruction_spec.json")
-            title = plan["slides"][0]["elements"][0]
-            picture = plan["slides"][0]["elements"][1]
+            title = next(item for item in plan["slides"][0]["elements"] if item["id"] == "title")
+            picture = next(item for item in plan["slides"][0]["elements"] if item["id"] == "ornament")
 
             self.assertEqual(title["font_face"], "Microsoft YaHei")
             self.assertGreater(title["h"], 0.05)
@@ -110,6 +110,32 @@ class FastSpecTests(unittest.TestCase):
             self.assertTrue(icon.exists())
             with Image.open(icon).convert("RGBA") as image:
                 self.assertEqual(image.getpixel((0, 0))[3], 0)
+
+    def test_fast_runner_generates_the_compiled_outline_icon_variant(self) -> None:
+        from PIL import Image, ImageDraw
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.png"
+            image = Image.new("RGB", (160, 90), "white")
+            draw = ImageDraw.Draw(image)
+            draw.ellipse((12, 8, 78, 74), outline="#1765BD", width=4)
+            draw.rectangle((40, 30, 50, 56), fill="#1765BD")
+            image.save(source)
+            spec = {
+                "title": "Outline icon smoke test",
+                "source_image": str(source),
+                "elements": [{"id": "background", "type": "shape", "shape": "rect", "x": 0, "y": 0, "w": 13.333333, "h": 7.5, "fill": "#FFFFFF", "stroke": "none"}],
+                "assets": [{"id": "city-icon", "crop": [4, 0, 86, 82], "x": 1, "y": 1, "w": 0.8, "h": 0.8, "reason": "test", "asset_mode": "generated_icon", "semantic": "city", "accent": "#1765BD", "foreground": "#FFFFFF", "container": "circle"}],
+            }
+            spec_path = root / "fast_reconstruction_spec.json"
+            spec_path.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+            pptx = root / "output" / "editable.pptx"
+            subprocess.run([sys.executable, str(SCRIPTS / "run_fast_reconstruction.py"), str(spec_path), "--out", str(pptx)], check=True, capture_output=True, text=True)
+            with Image.open(root / "output" / ".fast-run" / "generated_assets" / "city-icon.png").convert("RGBA") as icon:
+                data = icon.get_flattened_data() if hasattr(icon, "get_flattened_data") else icon.getdata()
+                visible = sum(1 for pixel in data if pixel[3] > 0)
+                self.assertLess(visible, icon.width * icon.height * 0.45)
 
 
 class FeishuEventTests(unittest.TestCase):
@@ -365,6 +391,54 @@ class FeishuEventTests(unittest.TestCase):
         self.assertEqual(assets[1]["crop"], [0, 645, 1672, 880])
         self.assertAlmostEqual(assets[1]["w"], 13.333333, places=5)
 
+    def test_compiler_repairs_tolerant_multicrop_visual_coverage(self) -> None:
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.png"
+            Image.new("RGB", (1672, 941), "white").save(source)
+            spec = {
+                "source_image": str(source),
+                "slide": {"width": 13.333333, "height": 7.5},
+                "elements": [{"id": "background", "type": "shape", "shape": "rect", "x": 0, "y": 0, "w": 13.333333, "h": 7.5, "fill": "#FFFFFF"}],
+                "assets": [
+                    {"id": "top", "asset_mode": "source_crop", "crop": [798, 0, 1672, 644], "x": 6.36, "y": 0, "w": 6.97, "h": 5.13},
+                    {"id": "interchange", "asset_mode": "source_crop", "crop": [0, 645, 295, 861], "x": 0, "y": 5.14, "w": 2.36, "h": 1.72},
+                    {"id": "metro", "asset_mode": "source_crop", "crop": [296, 645, 548, 858], "x": 2.34, "y": 5.14, "w": 2.03, "h": 1.70},
+                    {"id": "greenway", "asset_mode": "source_crop", "crop": [549, 645, 829, 858], "x": 4.35, "y": 5.14, "w": 2.26, "h": 1.70},
+                    {"id": "public-space", "asset_mode": "source_crop", "crop": [831, 645, 1081, 858], "x": 6.59, "y": 5.14, "w": 2.0, "h": 1.70},
+                    {"id": "band", "asset_mode": "source_crop", "crop": [1083, 645, 1367, 858], "x": 8.56, "y": 5.14, "w": 2.28, "h": 1.70},
+                    {"id": "train", "asset_mode": "source_crop", "crop": [1165, 762, 1672, 941], "x": 9.30, "y": 6.05, "w": 4.03, "h": 1.45},
+                ],
+            }
+            plan, crops = COMPILER.compile_spec(spec, root / "spec.json")
+            repaired_band = next(item["bbox"] for item in crops["crops"] if item["id"] == "band")
+            self.assertGreaterEqual(repaired_band[2], 1672)
+            self.assertGreaterEqual(repaired_band[3], 858)
+            ids = [item["id"] for item in plan["slides"][0]["elements"]]
+            self.assertLess(ids.index("band"), ids.index("train"))
+
+    def test_compiler_infers_transparent_outline_badges_from_source(self) -> None:
+        from PIL import Image, ImageDraw
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.png"
+            image = Image.new("RGB", (120, 120), "white")
+            draw = ImageDraw.Draw(image)
+            draw.ellipse((18, 18, 102, 102), outline="#075EC8", width=5)
+            draw.rectangle((54, 48, 66, 78), fill="#075EC8")
+            image.save(source)
+            spec = {
+                "source_image": str(source),
+                "elements": [],
+                "assets": [{"id": "city", "asset_mode": "generated_icon", "crop": [10, 10, 110, 110], "x": 1, "y": 1, "w": 1, "h": 1, "semantic": "city", "accent": "#075EC8", "foreground": "#FFFFFF", "container": "circle"}],
+            }
+            plan, _crops = COMPILER.compile_spec(spec, root / "spec.json")
+            picture = plan["slides"][0]["elements"][0]
+            self.assertEqual(picture["source"]["container"], "circle_outline")
+
     def test_fast_spec_does_not_backfill_over_editable_text(self) -> None:
         elements = [
             {"id": "background", "type": "shape", "x": 0, "y": 0, "w": 13.333333, "h": 7.5},
@@ -395,6 +469,17 @@ class FeishuEventTests(unittest.TestCase):
                 pixels = icon.load()
                 visible = [pixels[x, y] for y in range(icon.height) for x in range(icon.width) if pixels[x, y][3] > 0]
             self.assertTrue(any(pixel[2] > pixel[0] and pixel[2] > pixel[1] for pixel in visible))
+
+    def test_transparent_icon_with_outline_container_keeps_its_centre_transparent(self) -> None:
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "city-outline.png"
+            ASSET_RENDERER.make_icon({"id": "city", "semantic": "city", "container": "circle_outline", "accent": "#0759C8", "foreground": "#FFFFFF", "w": 0.7, "h": 0.7}, path)
+            with Image.open(path).convert("RGBA") as icon:
+                data = icon.get_flattened_data() if hasattr(icon, "get_flattened_data") else icon.getdata()
+                visible = sum(1 for pixel in data if pixel[3] > 0)
+                self.assertLess(visible, icon.width * icon.height * 0.45)
 
     def test_fast_spec_replaces_single_segment_ring_and_visual_glyph(self) -> None:
         elements = [

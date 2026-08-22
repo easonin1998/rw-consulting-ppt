@@ -58,9 +58,21 @@ def draw_container(size: tuple[int, int], accent: tuple[int, int, int], containe
     if container == "none":
         return image, ImageDraw.Draw(image), cx, cy, radius
 
+    outline_only = container in {"circle_outline", "hexagon_outline"}
+    base_container = container.removesuffix("_outline")
+    if outline_only:
+        edge = ImageDraw.Draw(image)
+        width_px = max(2, round(radius * 0.055))
+        if base_container == "hexagon":
+            points = polygon_points(cx, cy, radius, 6)
+            edge.line(points + [points[0]], fill=(*accent, 255), width=width_px, joint="curve")
+        else:
+            edge.ellipse((cx - radius, cy - radius, cx + radius, cy + radius), outline=(*accent, 255), width=width_px)
+        return image, ImageDraw.Draw(image), cx, cy, radius
+
     mask = Image.new("L", size, 0)
     mask_draw = ImageDraw.Draw(mask)
-    if container == "hexagon":
+    if base_container == "hexagon":
         mask_draw.polygon(polygon_points(cx, cy, radius, 6), fill=255)
     else:
         mask_draw.ellipse((cx - radius, cy - radius, cx + radius, cy + radius), fill=255)
@@ -80,7 +92,7 @@ def draw_container(size: tuple[int, int], accent: tuple[int, int, int], containe
 
     edge = Image.new("RGBA", size, (0, 0, 0, 0))
     edge_draw = ImageDraw.Draw(edge)
-    if container == "hexagon":
+    if base_container == "hexagon":
         edge_draw.line(polygon_points(cx, cy, radius, 6) + [polygon_points(cx, cy, radius, 6)[0]], fill=(255, 255, 255, 220), width=max(2, round(radius * 0.045)), joint="curve")
     else:
         edge_draw.ellipse((cx - radius, cy - radius, cx + radius, cy + radius), outline=(255, 255, 255, 220), width=max(2, round(radius * 0.045)))
@@ -320,14 +332,15 @@ def make_icon(asset: dict[str, Any], path: Path) -> dict[str, Any]:
     accent = hex_rgb(asset.get("accent"), (31, 102, 202))
     foreground = (*hex_rgb(asset.get("foreground"), (255, 255, 255)), 255)
     container = str(asset.get("container") or "hexagon").lower()
-    if container not in {"circle", "hexagon", "none"}:
+    if container not in {"circle", "hexagon", "circle_outline", "hexagon_outline", "none"}:
         container = "hexagon"
     image, draw, cx, cy, radius = draw_container(size, accent, container)
     drawer = DRAWERS[normalized_semantic(asset.get("semantic"))]
     # A transparent pictogram placed inside an already-native frame must use the
     # frame colour. White artwork is appropriate only when it sits on a filled badge.
-    symbol_color = foreground if container != "none" else (*accent, 255)
-    drawer(draw, cx, cy, radius * (0.9 if container != "none" else 1.28), symbol_color)
+    outlined_or_transparent = container in {"none", "circle_outline", "hexagon_outline"}
+    symbol_color = (*accent, 255) if outlined_or_transparent else foreground
+    drawer(draw, cx, cy, radius * (1.02 if outlined_or_transparent else 0.9), symbol_color)
     path.parent.mkdir(parents=True, exist_ok=True)
     image.save(path, "PNG", optimize=True)
     alpha = image.getchannel("A")
