@@ -433,6 +433,18 @@ class CodexRunner:
     @staticmethod
     def _is_retriable_request_failure(stdout: str, stderr: str) -> bool:
         diagnostic = f"{stdout}\n{stderr}".strip().lower()
+        # A response-format/schema rejection cannot be resolved by asking the
+        # upstream service again. Check it before generic transport keywords:
+        # Codex can report both a schema error and a later reconnect attempt.
+        non_retriable_markers = (
+            "invalid schema for response_format",
+            "invalid_json_schema",
+            "response_format schema",
+            "schema validation error",
+            "must be fixed before retrying",
+        )
+        if any(marker in diagnostic for marker in non_retriable_markers):
+            return False
         return (
             not diagnostic
             or len(diagnostic) < 80

@@ -620,6 +620,12 @@ class FeishuEventTests(unittest.TestCase):
         self.assertTrue(BOT.CodexRunner._is_retriable_request_failure("", ""))
         self.assertTrue(BOT.CodexRunner._is_retriable_request_failure("", "rate limit exceeded"))
         self.assertFalse(BOT.CodexRunner._is_retriable_request_failure("", "The reconstruction schema omitted a required assets field and must be fixed before retrying."))
+        self.assertFalse(
+            BOT.CodexRunner._is_retriable_request_failure(
+                "",
+                "Invalid schema for response_format 'codex_output_schema': Missing 'layer'. ERROR: Reconnecting... 1/5",
+            )
+        )
 
     def test_codex_output_preserves_gb18030_error_diagnostics(self) -> None:
         self.assertEqual(BOT.CodexRunner._decode_codex_output("请求过于频繁".encode("gb18030")), "请求过于频繁")
