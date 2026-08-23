@@ -109,7 +109,7 @@
     "asset": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "crop", "x", "y", "w", "h", "reason", "asset_mode", "semantic", "accent", "foreground", "container"],
+      "required": ["id", "crop", "x", "y", "w", "h", "reason", "asset_mode", "semantic", "accent", "foreground", "container", "layer", "clip_path_px", "mask_feather_px"],
       "properties": {
         "id": {"type": "string"},
         "crop": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
@@ -125,16 +125,26 @@
         "container": {"type": "string", "enum": ["circle", "hexagon", "none"]},
         "layer": {"type": "string", "enum": ["base", "foreground"]},
         "clip_path_px": {
-          "type": "array",
-          "minItems": 3,
-          "items": {
-            "type": "array",
-            "minItems": 2,
-            "maxItems": 2,
-            "items": {"type": "number"}
-          }
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {"type": "number"}
+              }
+            }
+          ]
         },
-        "mask_feather_px": {"type": "number", "minimum": 0, "maximum": 4}
+        "mask_feather_px": {
+          "anyOf": [
+            {"type": "null"},
+            {"type": "number", "minimum": 0, "maximum": 4}
+          ]
+        }
       }
     }
   },

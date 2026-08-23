@@ -53,6 +53,13 @@ class FastSpecTests(unittest.TestCase):
             self.assertEqual(picture["path"], "crops/ornament.png")
             self.assertEqual(crops["crops"], [{"id": "ornament", "bbox": [10, 20, 80, 90]}])
 
+    def test_fast_response_schema_requires_nullable_visual_mask_fields(self) -> None:
+        schema = json.loads((SCRIPTS.parent / "references" / "fast-spec-response.schema.json").read_text(encoding="utf-8"))
+        asset = schema["$defs"]["asset"]
+        self.assertTrue(set(asset["properties"]).issubset(set(asset["required"])))
+        self.assertEqual(asset["properties"]["clip_path_px"]["anyOf"][0]["type"], "null")
+        self.assertEqual(asset["properties"]["mask_feather_px"]["anyOf"][0]["type"], "null")
+
     def test_fast_runner_creates_editable_pptx(self) -> None:
         from PIL import Image
 
